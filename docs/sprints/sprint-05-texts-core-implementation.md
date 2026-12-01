@@ -89,6 +89,8 @@ deleted nodes are never read; books with no body row migrate with an empty body.
 PubReader's third-party library (licence, size, asset handling); Voyant needing a publicly fetchable
 URL (WAF behaviour on each environment is unverified).
 
+**Post-migration content cleanup (decided 2026-12-01, Than):** the D7 subcollection "Mysql Update Test" (D7 nid 67770) and its only item, an `asset_link` to "A Brief History of Data Science" (D7 nid 67771), look like a test left by the D7 MySQL upgrade (both created 2025-03-13 by D7 uid 105). They migrate as-is, faithful to D7; after the production migration, confirm with that user and have an editor delete them in D11 (find them by `field_legacy_site = texts` + `field_legacy_nid`). The book it links to and its collection "Essays in Data Science" are real content and stay.
+
 ## References
 
 See the **Relates to** line above. Pattern sources: `mandala_migrations` (`D7AvNode`, `D7AvFile`,
