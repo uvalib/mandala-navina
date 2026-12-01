@@ -6,9 +6,7 @@
 **Priority:** Medium — Sprint 1 (Images) is mostly public collections, so low blast radius today;
 becomes real once private-collection content needs to be viewable via the React app's detail view
 **Owner:** unassigned
-**Cutover review:** pending (flagged 2026-10-27). The question for the review: does anything at cutover
-need private-collection asset detail views in the React app? If yes, build the direction in
-[Spike 12](../spikes/spike-12-authenticated-asset-fetch.md); if no, record this as a known limitation.
+**Cutover review:** decided 2026-12-01 — before-cutover (owner assigned when the work is picked up): the group (Than, Yuji, Xiaoming) wants logged-in members to see private-collection asset detail in the React app at go-live, consistent with the Phase B decision (#436); mechanism = Spike 12 Option B (solr-proxy writes `mandala_solr_sid:{sid}` → uid into the shared ADR 014 Redis, Drupal reads it).
 
 ## What we found
 
@@ -85,6 +83,15 @@ instance `mandala_solr_visibility` already writes `mandala_solr_fq:{uid}` into (
 already-proven infrastructure instead of a fourth trust relationship. **Still not
 implemented and still not recommended to build now** — low blast radius stands
 (Images is mostly public collections); revisit when a real consumer needs it.
+
+**Decision (2026-12-01, group: Than, Yuji, Xiaoming): build before cutover, using
+[Spike 12](../spikes/spike-12-authenticated-asset-fetch.md) Option B.** Supersedes the
+2026-08-12 "defer" and the 2026-09-04 "not recommended to build now" above; Option 2 (known
+limitation) is dropped. Reason: Phase B (#436) and private Texts collections make
+private-collection detail views a go-live need. Work spans solr-proxy (write the sid key with a
+TTL matching the session), `mandala-wp-proxy` (forward the sid), and `mandala_node_api` (resolve
+the sid from Redis, fail closed to anonymous). Spike 12's open items (TTL, proof in a live run)
+are part of the build.
 
 ## Cross-references
 

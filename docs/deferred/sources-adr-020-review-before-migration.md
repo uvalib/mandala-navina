@@ -5,7 +5,7 @@
 **Issue:** #386
 **Priority:** High — a gate: blocks the start of the Sources migration and Sources build
 **Owner:** n/a (resolved)
-**Cutover review:** pending
+**Cutover review:** decided 2026-12-01 — dropped: resolved 2026-11-13 (Yuji and Xiaoming approved ADR 020, #386 closed); it was a gate on starting the Sources migration, not a cutover item.
 
 ## Instruction to Claude (read this at session start, and before any Sources migration or build work)
 
