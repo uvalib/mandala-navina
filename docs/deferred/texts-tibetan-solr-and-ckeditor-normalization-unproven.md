@@ -5,7 +5,7 @@
 **Issue:** #388
 **Priority:** Medium. Does not block Spike 13 or the start of Sprint 5; must be answered before Texts acceptance (Sprint 5 TX24).
 **Owner:** Than
-**Cutover review:** pending
+**Cutover review:** decided 2026-12-01 — before-cutover (owner: Than): Texts acceptance (Sprint 5 TX24) needs it, and Texts goes live at cutover.
 
 ## What is unproven
 
