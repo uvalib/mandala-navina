@@ -11,11 +11,12 @@ migration_tags:
   - 'Mandala Texts'
   - 'Sprint 5 TX14'
 migration_group: mandala_texts
-label: 'Texts: OG book -> collection memberships -> group_node:book relationships'
+label: 'Texts: OG book and asset_link -> collection memberships -> group_node relationships'
 source:
   plugin: d7_image_group_membership
   member_types:
     - book
+    - asset_link
   constants:
     group_node_prefix: 'group_node:'
 process:
@@ -28,7 +29,9 @@ process:
     no_stub: true
   entity_id:
     plugin: migration_lookup
-    migration: d7_texts_book
+    migration:
+      - d7_texts_book
+      - d7_texts_asset_link
     source: etid
     no_stub: true
   plugin_id:
@@ -44,4 +47,5 @@ migration_dependencies:
     - d7_texts_collections
     - d7_texts_subcollections
     - d7_texts_book
+    - d7_texts_asset_link
 include: null
