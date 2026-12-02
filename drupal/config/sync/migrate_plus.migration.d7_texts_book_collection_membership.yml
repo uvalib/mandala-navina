@@ -1,0 +1,51 @@
+uuid: 5220e6cd-750b-4422-a235-f64fb8698285
+langcode: en
+status: true
+dependencies: {  }
+id: d7_texts_book_collection_membership
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - 'Mandala Texts'
+  - 'Sprint 5 TX14'
+migration_group: mandala_texts
+label: 'Texts: OG book and asset_link -> collection memberships -> group_node relationships'
+source:
+  plugin: d7_image_group_membership
+  member_types:
+    - book
+    - asset_link
+  constants:
+    group_node_prefix: 'group_node:'
+process:
+  gid:
+    plugin: migration_lookup
+    migration:
+      - d7_texts_collections
+      - d7_texts_subcollections
+    source: gid
+    no_stub: true
+  entity_id:
+    plugin: migration_lookup
+    migration:
+      - d7_texts_book
+      - d7_texts_asset_link
+    source: etid
+    no_stub: true
+  plugin_id:
+    plugin: concat
+    source:
+      - constants/group_node_prefix
+      - member_type
+destination:
+  plugin: mandala_group_relationship
+idMap: {  }
+migration_dependencies:
+  required:
+    - d7_texts_collections
+    - d7_texts_subcollections
+    - d7_texts_book
+    - d7_texts_asset_link
+include: null
