@@ -1,0 +1,43 @@
+uuid: 2456e7bf-e90e-49d0-afa2-246a38a2d0cb
+langcode: en
+status: true
+dependencies: {  }
+id: d7_texts_book_group_alignment
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - 'Mandala Texts'
+  - 'Sprint 5 TX7'
+migration_group: mandala_texts
+label: "Texts: book nodes join their book's groups (one book, one set of groups)"
+source:
+  plugin: d7_texts_book_group_alignment
+  constants:
+    plugin_id: 'group_node:book'
+process:
+  gid:
+    plugin: migration_lookup
+    migration:
+      - d7_texts_collections
+      - d7_texts_subcollections
+    source: gid
+    no_stub: true
+  entity_id:
+    plugin: migration_lookup
+    migration: d7_texts_book
+    source: nid
+    no_stub: true
+  plugin_id: constants/plugin_id
+destination:
+  plugin: mandala_group_relationship
+idMap: {  }
+migration_dependencies:
+  required:
+    - d7_texts_book
+    - d7_texts_book_outline
+    - d7_texts_collections
+    - d7_texts_subcollections
+    - d7_texts_book_collection_membership
+include: null
