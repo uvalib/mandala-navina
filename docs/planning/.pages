@@ -30,6 +30,7 @@ nav:
   - "B3: Masonry Gallery Production Reference": b3-masonry-gallery-production-reference.md
   - "Uniform Asset-Endpoint Access: the _entity_access convention": entity-access-endpoint-convention.md
   - "T2 plan: transcript entities": t2-transcript-entities-plan.md
+  - "T4 plan: transcript core indexing": t4-transcript-core-indexing-plan.md
   - "T5 plan: transcript migration": t5-transcript-migration-plan.md
   - "T5: the 68 replaced-file transcripts (ids only)": t5-replaced-file-transcripts-68.md
   - "TX4: Texts kmassets naming + orphan sweep": tx4-texts-kmassets-and-orphan-sweep.md
