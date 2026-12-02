@@ -1,0 +1,159 @@
+# T4 plan: index transcript units into `mandala-av-transcripts`
+
+**Status:** plan; decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phases
+1-6 not started. Sprint 4 task T4.
+**Owner:** Yuji.
+**Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
+T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
+**Unblocks:** T8 (transcript search UI), the React viewer on D11 at cutover, T6 editor saves reaching Solr, and
+the first test of the T9 access filter on real units.
+
+Background and decisions this plan builds on, not reopened here:
+[Spike 11](../spikes/spike-11-av-transcript-replication.md) (questions 6 and 7, and "Search features D7 offers"),
+[T2 plan](t2-transcript-entities-plan.md), [T5 plan](t5-transcript-migration-plan.md),
+[ADR 019](../adr/019-av-transcript-lifecycle-soft-delete-and-existence-rule.md),
+[core definition](../../solr/mandala-av-transcripts/README.md),
+[replica lag note](../deferred/transcript-core-replica-lag-review.md),
+[queue triage note](../deferred/transcript-index-queue-triage.md),
+[tier analyzers note](../deferred/transcript-tier-analyzers-and-language-fields.md).
+
+## Why T4 is needed
+
+D7's AV site writes one Solr document per unit into its `mandala-av` core. Two readers depend on those documents:
+the React app's transcript viewer (it queries `is_trid:<trid>` sorted by `fts_start`, through the visibility proxy)
+and D7's own transcript search. When D7 stops writing at cutover, that core goes stale and is retired. Yuji and Than
+decided on 2026-10-02 that the React viewer must keep working on D11, so D11 has to produce documents in the same
+shape, in its own core.
+
+What already exists, and what T4 adds:
+
+| Piece | State |
+|---|---|
+| `mandala-av-transcripts` core (schema, `solrconfig.xml`) on the staging master and replica | done (#327) |
+| `trid_i` on kmassets AV documents, so the client can find a node's transcript id | done (T9, #340, #420) |
+| The proxy's join filter: a unit is visible only when its node's kmassets document is | done (T9, #315); tested only on synthetic units |
+| Transcript data in the database | done (T5; 5,343 transcripts, 243,005 units on dev-0) |
+| **Code that writes units from Drupal into the core** | **T4, this plan** |
+
+The core is empty today. The Drupal-side viewer (T3) reads the database and does not need T4.
+
+## Already decided (Spike 11, T2)
+
+- **One document per unit.** No transcript-level document: the client selects everything matching `is_trid`, so any
+  other document carrying `is_trid` would reach it.
+- **Ids.** Solr `id` = `tcu-11-{unit id}` (deterministic, so a re-save overwrites). `entity_id` = unit id (D7's
+  `tcuid`, preserved by T5), used for the `#tcu/{id}` deep link. `is_trid` = transcript id (D7's `trid`, preserved;
+  an int, to match kmassets `trid_i` in the join). `nid` = the D11 node id.
+- **No titles on documents.** Titles are looked up from Drupal by `nid` at render time (decided 2026-10-14).
+- **No access fields on documents.** Access is the proxy's join to kmassets (option C). A unit with no kmassets
+  document is never returned.
+- **Field mapping is nearly direct.** `av_tcu.tiers` and `av_tcu.speakers` are JSON objects keyed by the Solr field
+  names D7 used (`content_bod`, `dzo_bod`, `ts_content_eng`, `ss_speaker`, `ss_speaker_bod`, ...), NFC-normalised by
+  T5. Each key becomes a field of the same name. `start` and `end` become `fts_start` and `fts_end`.
+- **Write path.** A new sink modelled on `KmassetDirectSink`, with its own core URL setting. A single-unit edit
+  writes that one unit with a short `commitWithin`. A whole-transcript change deletes by `is_trid`, then re-adds the
+  unit set in one batch. Bulk loads post batches of a few hundred and commit once at the end. The core sets
+  `openSearcher=false` on autoCommit on purpose, so the writer's commit is what makes changes visible.
+- **Drupal is the source of truth.** The database save always succeeds. The Solr write is tried synchronously and,
+  on failure, goes onto a retry queue.
+- **Event hooks exist.** T2's `TranscriptChangeNotifier` dispatches `UNIT_SAVED`, `UNIT_DELETED`, `UNITS_REPLACED`,
+  `TRANSCRIPT_SAVED` and `TRANSCRIPT_DELETED` (`mandala_av_transcripts/src/Event/TranscriptEvents.php`). A bulk
+  operation wrapped in `suppressed()` sends one `UNITS_REPLACED` per transcript instead of one event per unit. A
+  subscriber that throws cannot roll back the save; the notifier logs it.
+- **Replica lag** of about 22-23 s (30 s poll) is accepted.
+
+## Decisions taken 2026-12-02 (Yuji)
+
+| # | Question | Decision | Why |
+|---|---|---|---|
+| 1 | Where does the "Transcript Languages" facet (`sm_has_tier`) live? D7 kept it on node documents, which the new core does not have. | **Copy the transcript's tier list onto every unit document as `sm_has_tier`.** Count transcripts, not units, with a JSON facet over `unique(is_trid)`. | T8 queries this core, so the facet belongs here; no new document type (which would break the client's `is_trid` query); the React client ignores extra fields. Cost: a tier-list change rewrites the whole transcript, which `UNITS_REPLACED` already does. |
+| 2 | Which module holds the code? | **`mandala_av_transcripts`, under `src/Index/`.** | It owns the entities and the events. `mandala_kmassets_sync` is about kmassets. |
+| 3 | Index units whose node is unpublished? | **Yes: index every transcript that is not soft-deleted, whatever the node's status.** | The join already hides them (an unpublished node has no kmassets document), so publishing or unpublishing a node never needs a transcript reindex. Soft-deleted transcripts and units are never indexed (ADR 019). |
+| 4 | How much of the [queue triage note](../deferred/transcript-index-queue-triage.md) does T4 cover? | **Its points 1, 2, 4 and 5 (visibility, retry policy, reconcile, runbook). Point 3, alerting, stays deferred.** | A queue without a way to see it or repair from it is not usable. Alerting needs an on-call route that does not exist yet. |
+
+## Phases
+
+| # | Phase | Estimate | What |
+|---|---|---|---|
+| 0 | Capture D7's real output | ~1 h | **Done 2026-12-02**, see "Phase 0 findings". Read-only: fetch the live `mandala-av` unit documents for 5-10 transcripts (one per source format, Tibetan, Dzongkha, a bad-timecode case, an edited one) and save them as test fixtures. Settles what the schema comments do not: what `ss_language` holds, how `fts_duration` is computed, what D7 wrote for a null or inverted `end`, and whether any other field reaches the client. Spike 11 called for this diff; it has not been done. Fixtures must hold no personal data (speaker names are content, but check). |
+| 1 | Document builder | 2-3 h | `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
+| 2 | Sink, setting, drush | 2-3 h | `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
+| 3 | Event subscriber | 2-3 h | `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
+| 4 | Retry queue | 2-3 h | Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
+| 5 | Audit and reconcile | ~2 h | `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
+| 6 | dev-0 run and checks | ~half a day | See "Verification on dev-0". |
+
+Build time about 2-3 days, plus the dev-0 run. Phases 1-5 need DDEV and Kernel tests; phase 0 does not.
+
+## Verification on dev-0
+
+1. `av-transcripts:index-all` over all live transcripts. Record the runtime and rate (DDEV timings are not
+   comparable to dev-0's).
+2. Counts: Solr documents = live units in the database (243,005 at T5, less any since soft-deleted); distinct
+   `is_trid` = live transcripts (5,343 at T5). `av-transcripts:audit` reports nothing.
+3. Shape: diff the new documents against the phase 0 D7 captures, field by field, for the same transcripts.
+4. Access on real data: re-run `scripts/verify-solr-proxy-visibility.py` against the transcript core. T9 was proved
+   only on synthetic units.
+5. Replica: the replica serves the same counts. Measure lag under this bulk load, which the
+   [replica lag note](../deferred/transcript-core-replica-lag-review.md) lists as not measured.
+6. Edit path: change one unit and soft-delete and restore one transcript through the entity API, and confirm each
+   reaches the core.
+7. Facet: the `sm_has_tier` counts over `unique(is_trid)` match the per-tier transcript counts from the database
+   (Spike 11 recorded D7's live counts: `content_bod` 2,891, `ts_content_eng` 2,095, `dzo_bod` 1,787, ...).
+
+## Phase 0 findings (2026-12-02)
+
+**Method (read-only).** Nine public transcripts were chosen at random from dev-0's live, published ones to cover
+every case: source formats xml (2435, 2375), vtt (9976, 14976, 17016, 13836, 12506), txt (8001) and srt (26940);
+Tibetan with English (2375); Dzongkha (14976 and others); inverted units (17016); a last unit with no end (12506); a
+zero-length unit (2435); edited transcripts (13836, 26940, 2375). Each was checked as `public` in the production
+kmassets index before anything was saved. Their unit documents were fetched from the live D7 `mandala-av` core with
+the client's own query (`is_trid:<trid>`, 1,000 rows), and compared field by field with the D11 `av_tcu` rows on
+dev-0. Whole-core checks used Solr facets and function-range filters on the same core.
+
+**Results.**
+
+- **All 283 units match.** Every D7 unit document has a D11 unit with the same id, and the reverse. Timecodes are
+  identical within float precision for every status, including `inverted`, `last_unit_no_end` and
+  `zero_length_other`, so T5 stored exactly what D7 indexed. Tier and speaker text is identical except 34 values
+  that differ only by NFC normalisation (T5 normalised them on purpose). No field is present on one side and not the
+  other.
+- **The builder can emit stored values unchanged.** No D11 unit has a null `end` (the 66 `last_unit_no_end` units
+  store `0.000`, as D7 indexed them), and D7 has no unit without `fts_end`.
+- **`fts_duration` is `fts_end - fts_start`**, negative where the unit is inverted or has no end (970 units in the
+  whole core). The 82 units whose stored duration differs from that by more than a millisecond all start above
+  62,950 s: float32 rounding, not a different rule. Compute in decimal, then let Solr store the float.
+- **`ss_language` is `und` on every one of the 245,159 D7 units.** The client copies it into each segment. Emit the
+  constant `und`.
+- **`content` and `teaser` are always empty** and the client does not read them. Not carried (as the schema
+  already says).
+- **What the client reads** (`kmaps-app/src/legacy/audiovideo.js`, around line 990): `fts_start`, `fts_end`,
+  `fts_duration`, `ss_speaker_bod`, `ss_language`, and the tier fields in its language map. It reads no other
+  speaker field; D11 still writes every `ss_speaker*` field it stores, as D7 did, for search.
+- **The client uses JSONP** (`json.wrf`) and sorts client-side (no `sort` parameter). The proxy already supports
+  JSONP (`Searcher.php`, `json_wrf`). Phase 6 must test the client's exact request through the proxy, JSONP
+  included.
+- **1,000-row cap.** The client asks for 1,000 rows. Five transcripts have more than 1,000 live units (the largest
+  1,380), so 965 units never display in the React viewer. This is the same on D7 today; T4 does not change it.
+  Raise it with whoever owns the React client.
+- **Language facet.** D7's node-level `sm_has_tier` equals D11's `av_transcript.tiers` as a set for all nine
+  transcripts (order differs, which a facet ignores). Decision 1 reproduces it.
+
+**Fixtures.** One JSON file per transcript (D11 input rows, the D7 documents trimmed to the fields above plus ids,
+and D7's `sm_has_tier`) in `mandala_av_transcripts/tests/fixtures/t4-d7-mandala-av/`. They are committed with the
+phase 1 code, not with this plan, because a change under `drupal/` triggers a deploy.
+
+## Open questions
+
+1. Batch size and `commitWithin`: start at 500 and 1,000 ms; tune in phase 6.
+2. The 1,000-row cap in the React client (see phase 0 findings): who owns the fix, and whether it is wanted before
+   cutover.
+
+## Out of scope for T4, needed at cutover
+
+- **Point the React client at the new core:** `REACT_APP_SOLR_TRANSCRIPTS` changes to the proxy's
+  `/solr/mandala-av-transcripts`. A mandala-om change; owner to be agreed (probably Than).
+- **Create the core in production.** Creation on production is not yet confirmed (Spike 11, question 6).
+- **Alerting on a stuck queue** (queue triage note, point 3).
+- **Tier analyzer changes** (English synonyms; see the tier analyzers note).
+- T6 editor saves go through the phase 3 subscriber and need no extra work here.
