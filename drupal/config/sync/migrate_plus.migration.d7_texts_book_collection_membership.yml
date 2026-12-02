@@ -13,7 +13,7 @@ migration_tags:
 migration_group: mandala_texts
 label: 'Texts: OG book and asset_link -> collection memberships -> group_node relationships'
 source:
-  plugin: d7_image_group_membership
+  plugin: d7_texts_group_membership
   member_types:
     - book
     - asset_link
