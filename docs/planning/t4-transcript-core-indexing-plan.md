@@ -1,6 +1,7 @@
 # T4 plan: index transcript units into `mandala-av-transcripts`
 
-**Status:** plan; decisions 1-4 taken 2026-12-02 (Yuji). Nothing built yet. Sprint 4 task T4.
+**Status:** plan; decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phases
+1-6 not started. Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -74,7 +75,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 
 | # | Phase | Estimate | What |
 |---|---|---|---|
-| 0 | Capture D7's real output | ~1 h | Read-only: fetch the live `mandala-av` unit documents for 5-10 transcripts (one per source format, Tibetan, Dzongkha, a bad-timecode case, an edited one) and save them as test fixtures. Settles what the schema comments do not: what `ss_language` holds, how `fts_duration` is computed, what D7 wrote for a null or inverted `end`, and whether any other field reaches the client. Spike 11 called for this diff; it has not been done. Fixtures must hold no personal data (speaker names are content, but check). |
+| 0 | Capture D7's real output | ~1 h | **Done 2026-12-02**, see "Phase 0 findings". Read-only: fetch the live `mandala-av` unit documents for 5-10 transcripts (one per source format, Tibetan, Dzongkha, a bad-timecode case, an edited one) and save them as test fixtures. Settles what the schema comments do not: what `ss_language` holds, how `fts_duration` is computed, what D7 wrote for a null or inverted `end`, and whether any other field reaches the client. Spike 11 called for this diff; it has not been done. Fixtures must hold no personal data (speaker names are content, but check). |
 | 1 | Document builder | 2-3 h | `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
 | 2 | Sink, setting, drush | 2-3 h | `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
 | 3 | Event subscriber | 2-3 h | `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
@@ -100,14 +101,53 @@ Build time about 2-3 days, plus the dev-0 run. Phases 1-5 need DDEV and Kernel t
 7. Facet: the `sm_has_tier` counts over `unique(is_trid)` match the per-tier transcript counts from the database
    (Spike 11 recorded D7's live counts: `content_bod` 2,891, `ts_content_eng` 2,095, `dzo_bod` 1,787, ...).
 
-## Open questions (answered by phase 0 unless noted)
+## Phase 0 findings (2026-12-02)
 
-1. `ss_language`: what D7 put there (a per-unit language, the transcript's main language, or empty).
-2. `fts_duration`: computed as `end - start`, or taken from the source; and what D7 wrote when `end` is null
-   (66 `last_unit_no_end` units) or before `start` (901 `inverted`). T4 indexes timecodes as stored; the client
-   already hides `fts_start = 0` units (MANU-7271).
-3. Whether the client reads any field beyond those in `audiovideo.js` (Spike 11's compatibility test).
-4. Batch size and `commitWithin` value: start at 500 and 1,000 ms; tune in phase 6 (not a phase 0 question).
+**Method (read-only).** Nine public transcripts were chosen at random from dev-0's live, published ones to cover
+every case: source formats xml (2435, 2375), vtt (9976, 14976, 17016, 13836, 12506), txt (8001) and srt (26940);
+Tibetan with English (2375); Dzongkha (14976 and others); inverted units (17016); a last unit with no end (12506); a
+zero-length unit (2435); edited transcripts (13836, 26940, 2375). Each was checked as `public` in the production
+kmassets index before anything was saved. Their unit documents were fetched from the live D7 `mandala-av` core with
+the client's own query (`is_trid:<trid>`, 1,000 rows), and compared field by field with the D11 `av_tcu` rows on
+dev-0. Whole-core checks used Solr facets and function-range filters on the same core.
+
+**Results.**
+
+- **All 283 units match.** Every D7 unit document has a D11 unit with the same id, and the reverse. Timecodes are
+  identical within float precision for every status, including `inverted`, `last_unit_no_end` and
+  `zero_length_other`, so T5 stored exactly what D7 indexed. Tier and speaker text is identical except 34 values
+  that differ only by NFC normalisation (T5 normalised them on purpose). No field is present on one side and not the
+  other.
+- **The builder can emit stored values unchanged.** No D11 unit has a null `end` (the 66 `last_unit_no_end` units
+  store `0.000`, as D7 indexed them), and D7 has no unit without `fts_end`.
+- **`fts_duration` is `fts_end - fts_start`**, negative where the unit is inverted or has no end (970 units in the
+  whole core). The 82 units whose stored duration differs from that by more than a millisecond all start above
+  62,950 s: float32 rounding, not a different rule. Compute in decimal, then let Solr store the float.
+- **`ss_language` is `und` on every one of the 245,159 D7 units.** The client copies it into each segment. Emit the
+  constant `und`.
+- **`content` and `teaser` are always empty** and the client does not read them. Not carried (as the schema
+  already says).
+- **What the client reads** (`kmaps-app/src/legacy/audiovideo.js`, around line 990): `fts_start`, `fts_end`,
+  `fts_duration`, `ss_speaker_bod`, `ss_language`, and the tier fields in its language map. It reads no other
+  speaker field; D11 still writes every `ss_speaker*` field it stores, as D7 did, for search.
+- **The client uses JSONP** (`json.wrf`) and sorts client-side (no `sort` parameter). The proxy already supports
+  JSONP (`Searcher.php`, `json_wrf`). Phase 6 must test the client's exact request through the proxy, JSONP
+  included.
+- **1,000-row cap.** The client asks for 1,000 rows. Five transcripts have more than 1,000 live units (the largest
+  1,380), so 965 units never display in the React viewer. This is the same on D7 today; T4 does not change it.
+  Raise it with whoever owns the React client.
+- **Language facet.** D7's node-level `sm_has_tier` equals D11's `av_transcript.tiers` as a set for all nine
+  transcripts (order differs, which a facet ignores). Decision 1 reproduces it.
+
+**Fixtures.** One JSON file per transcript (D11 input rows, the D7 documents trimmed to the fields above plus ids,
+and D7's `sm_has_tier`) in `mandala_av_transcripts/tests/fixtures/t4-d7-mandala-av/`. They are committed with the
+phase 1 code, not with this plan, because a change under `drupal/` triggers a deploy.
+
+## Open questions
+
+1. Batch size and `commitWithin`: start at 500 and 1,000 ms; tune in phase 6.
+2. The 1,000-row cap in the React client (see phase 0 findings): who owns the fix, and whether it is wanted before
+   cutover.
 
 ## Out of scope for T4, needed at cutover
 
