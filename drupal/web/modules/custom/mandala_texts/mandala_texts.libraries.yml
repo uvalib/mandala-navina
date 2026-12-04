@@ -3,3 +3,12 @@ word-headings:
     js/word-headings.js: {}
   dependencies:
     - core/ckeditor5
+footnotes:
+  js:
+    js/footnotes.js: {}
+  css:
+    component:
+      css/footnotes.css: {}
+  dependencies:
+    - core/drupal
+    - core/once
