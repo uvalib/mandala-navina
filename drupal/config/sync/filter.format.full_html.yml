@@ -6,6 +6,7 @@ dependencies:
     - editor
     - footnotes
     - linkit
+    - mandala_texts
     - mathjax
 _core:
   default_config_hash: vpZysv3RHJjhYzq7O_q5q8mVlHdrSzKELmXyiX6RtV0
@@ -71,3 +72,9 @@ filters:
     settings:
       title: false
       media_substitution: metadata
+  mandala_texts_footnote_links:
+    id: mandala_texts_footnote_links
+    provider: mandala_texts
+    status: true
+    weight: 6
+    settings: {  }

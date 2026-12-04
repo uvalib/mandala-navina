@@ -34,6 +34,17 @@ not per `bid`; keys can be `-b7-1` as well as numbers; the two "outliers" in ite
 and the module's dialog needs the definitions in its own markup. Read S5 before building items 1, 2,
 4 and 5. Than chose variant A (keep the D7 Notes pages in place; no aggregated list).
 
+**Update 2026-12-03 ([Sprint 5](../sprints/sprint-05-texts-core-implementation.md) TX15 part A, built
+on DDEV; the TX15 row has the numbers):** item 1 is built as migration `d7_texts_book_body`, and covers
+**three** footnote schemes, not one: D7's `nb`/`n`, Word paste (`_ftn`/`_edn`) and LibreOffice paste
+(`sdfootnote`/`sdendnote`); the Word scheme alone is in 78 books. Item 2 is replaced by variant A
+(no aggregated list). Item 3 is done and changed the design: CKEditor 5 keeps only `data-value` and
+`data-text` on a citation, so citations are stored as plain `<footnotes>` tags and linked to their
+notes by text when the page is shown (`mandala_texts/footnotes`). Item 5 was settled by S5
+(miscounts). Item 6: the full corpus is scanned; it found Word endnotes nested by unclosed divs,
+now handled. Still open: item 4 (spot-check the uncited notes: 124 over the corpus) and the 38
+citations with no definition anywhere (7 books), which stay as D7 has them.
+
 ## What remains to build (production, Texts migration)
 
 1. **Book-outline-aware transform.** For each citing page, resolve its `nb{N}` citations to their
