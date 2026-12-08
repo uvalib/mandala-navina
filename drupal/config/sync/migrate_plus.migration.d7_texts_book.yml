@@ -87,6 +87,30 @@ process:
     default_value: plain_text
   field_doi: field_doi/0/value
   field_external_pdf: field_external_pdf/0/value
+  field_pdf_version/target_id:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: field_pdf_version/0/fid
+    -
+      plugin: migration_lookup
+      migration: d7_texts_file
+      no_stub: true
+  field_pdf_version/display: field_pdf_version/0/display
+  field_pdf_version/description: field_pdf_version/0/description
+  field_general_featured_image/target_id:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: field_general_featured_image/0/fid
+    -
+      plugin: migration_lookup
+      migration: d7_texts_file
+      no_stub: true
+  field_general_featured_image/alt: field_general_featured_image/0/alt
+  field_general_featured_image/title: field_general_featured_image/0/title
+  field_general_featured_image/width: field_general_featured_image/0/width
+  field_general_featured_image/height: field_general_featured_image/0/height
   field_journal_title: field_journal_title/0/value
   field_journal_issue: field_journal_issue/0/value
   field_journal_volume: field_journal_volume/0/value
@@ -115,5 +139,6 @@ destination:
 idMap: {  }
 migration_dependencies:
   required: {  }
-  optional: {  }
+  optional:
+    - d7_texts_file
 include: null

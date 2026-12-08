@@ -31,9 +31,24 @@ process:
   field_overview/format:
     plugin: default_value
     default_value: basic_html
+  field_featured_image/target_id:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: field_general_featured_image/0/fid
+    -
+      plugin: migration_lookup
+      migration: d7_texts_file
+      no_stub: true
+  field_featured_image/alt: field_general_featured_image/0/alt
+  field_featured_image/title: field_general_featured_image/0/title
+  field_featured_image/width: field_general_featured_image/0/width
+  field_featured_image/height: field_general_featured_image/0/height
 destination:
   plugin: 'entity:group'
   default_bundle: collection
 idMap: {  }
-migration_dependencies: {  }
+migration_dependencies:
+  optional:
+    - d7_texts_file
 include: null
