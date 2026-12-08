@@ -3,6 +3,7 @@
 namespace Drupal\mandala_migrations\Plugin\migrate\source;
 
 use Drupal\mandala_migrations\Texts\D7TextsBodyTransformer;
+use Drupal\mandala_migrations\Texts\D7TextsMediaTransformer;
 use Drupal\migrate\Row;
 
 /**
@@ -20,6 +21,12 @@ use Drupal\migrate\Row;
  * until the next book starts. A node with no outline row is transformed on its
  * own.
  *
+ * Then each page goes through D7TextsMediaTransformer (TX15 part B): D7 files
+ * resolve through d7_texts_file's id map, copied remote images through
+ * d7_texts_remote_image's, both looked up in D11. Optional `remote_hosts`
+ * names the hosts d7_texts_remote_image copies (an image on one of them that
+ * was not copied is counted as unresolved and left as it is).
+ *
  * @MigrateSource(
  *   id = "d7_texts_book_body",
  *   source_module = "node"
@@ -32,6 +39,12 @@ class D7TextsBookBody extends D7TextsNode {
    */
   protected ?int $cachedBid = NULL;
   protected array $cached = [];
+
+  /**
+   * Lookup caches for the media pass.
+   */
+  protected array $filesByFid = [];
+  protected ?array $remoteFiles = NULL;
 
   /**
    * {@inheritdoc}
@@ -59,15 +72,93 @@ class D7TextsBookBody extends D7TextsNode {
     $bid = $this->d11BookId($d7nid);
     if ($bid === NULL) {
       $result = D7TextsBodyTransformer::transformBook([$d7nid => $own]);
-      $row->setSourceProperty('body_transformed', $result['pages'][$d7nid]);
+      $row->setSourceProperty('body_transformed', $this->media($result['pages'][$d7nid]));
       return TRUE;
     }
     if ($bid !== $this->cachedBid) {
-      $this->cached = D7TextsBodyTransformer::transformBook($this->bookPages($bid))['pages'];
+      $this->cached = array_map([$this, 'media'], D7TextsBodyTransformer::transformBook($this->bookPages($bid))['pages']);
       $this->cachedBid = $bid;
     }
     $row->setSourceProperty('body_transformed', $this->cached[$d7nid] ?? $own);
     return TRUE;
+  }
+
+  /**
+   * Runs the media pass over one page.
+   */
+  public function media(string $html): string {
+    if (!function_exists('shanti_kmaps_admin_explorer_url')) {
+      throw new \RuntimeException('d7_texts_book_body needs shanti_kmaps_admin enabled for the place links.');
+    }
+    $icon = \Drupal::service('file_url_generator')->generateString(
+      \Drupal::service('extension.list.module')->getPath('mandala_texts') . '/images/place-icon.svg'
+    );
+    return D7TextsMediaTransformer::transformPage(
+      $html,
+      fn(int $fid) => $this->fileByFid($fid),
+      fn(string $src) => $this->fileByUrl($src),
+      fn(int $id) => shanti_kmaps_admin_explorer_url('places', $id),
+      $icon,
+    )['html'];
+  }
+
+  /**
+   * The D11 copy of a D7 Texts file, through d7_texts_file's id map.
+   */
+  protected function fileByFid(int $fid): ?array {
+    if (!array_key_exists($fid, $this->filesByFid)) {
+      $this->filesByFid[$fid] = $this->d11File(
+        'SELECT f.uri, f.uuid, f.filemime, f.filename FROM {migrate_map_d7_texts_file} m JOIN {file_managed} f ON f.fid = m.destid1 WHERE m.sourceid1 = :s',
+        [':s' => $fid]
+      );
+    }
+    return $this->filesByFid[$fid];
+  }
+
+  /**
+   * The D11 copy of a remote image, through d7_texts_remote_image's id map.
+   *
+   * FALSE when the image's host is not one d7_texts_remote_image copies.
+   */
+  protected function fileByUrl(string $src): array|null|false {
+    $host = strtolower((string) parse_url($src, PHP_URL_HOST));
+    if (!in_array($host, array_map('strtolower', $this->configuration['remote_hosts'] ?? []), TRUE)) {
+      return FALSE;
+    }
+    if ($this->remoteFiles === NULL) {
+      $this->remoteFiles = [];
+      $db = \Drupal::database();
+      if ($db->schema()->tableExists('migrate_map_d7_texts_remote_image')) {
+        foreach ($db->query('SELECT m.sourceid1 AS src, f.uri, f.uuid, f.filemime, f.filename FROM {migrate_map_d7_texts_remote_image} m JOIN {file_managed} f ON f.fid = m.destid1') as $r) {
+          $this->remoteFiles[$r->src] = $this->fileRecord($r);
+        }
+      }
+    }
+    return $this->remoteFiles[$src] ?? NULL;
+  }
+
+  /**
+   * One file row from D11, as the media pass wants it.
+   */
+  protected function d11File(string $sql, array $args): ?array {
+    $db = \Drupal::database();
+    if (!$db->schema()->tableExists('migrate_map_d7_texts_file')) {
+      return NULL;
+    }
+    $r = $db->query($sql, $args)->fetchObject();
+    return $r ? $this->fileRecord($r) : NULL;
+  }
+
+  /**
+   * Url, uuid, mime and filename of a file row.
+   */
+  protected function fileRecord(object $r): array {
+    return [
+      'url' => \Drupal::service('file_url_generator')->generateString($r->uri),
+      'uuid' => $r->uuid,
+      'mime' => $r->filemime,
+      'filename' => $r->filename,
+    ];
   }
 
   /**

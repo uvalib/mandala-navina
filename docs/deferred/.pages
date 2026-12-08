@@ -62,6 +62,7 @@ nav:
   - "Orphaned content → temp review group on migration": orphaned-content-temp-group-on-migration.md
   - "Re-parenting a subcollection does not re-sync visibility or members": subcollection-reparenting-does-not-resync-visibility-or-members.md
   - "Texts footnotes production transform (Spike 4b downstream)": texts-footnotes-production-transform.md
+  - "Texts: inline media left as D7 has it (editor list)": texts-inline-media-left-as-d7.md
   - "Texts: Tibetan through Solr and CKEditor 5 unproven": texts-tibetan-solr-and-ckeditor-normalization-unproven.md
   - "Texts: Voyant hand-off check once Texts is on dev-0 (post-migration)": texts-voyant-handoff-check-post-migration.md
   - "solr-proxy CI/CD pipeline (COMPLETE 2026-08-12)": solr-proxy-has-no-cicd-pipeline.md
