@@ -59,25 +59,28 @@ iframes, of which 136 point at Visuals, in **42 pages of 35 books** (one page un
 
 | Kind | Configs | Iframes |
 |---|---|---|
-| YouTube, oEmbed resolves | 104 | 122 |
+| YouTube, oEmbed resolves | 106 | 127 |
 | Vimeo, oEmbed resolves | 3 | 3 |
 | YouTube, gone or embedding off (5761: 403, 5851: 404) | 2 | 2 |
 | Vimeo, gone (5821: 404) | 1 | 1 |
-| Private on Visuals (`shivaDataWrapper("private" : true)`: 5411, 5416) | 2 | 5 |
 | WordCloud of a Gutenberg ebook (5391), in book "Test" (47126) | 1 | 2 |
 | ComboChart from a Google sheet (235), in unpublished book "New Text" (39306) | 1 | 1 |
 
+- **Fetch each config by the iframe's full path.** Four iframes reference a config as
+  `json/N-<key>`, not `json/N`. Two of those configs (5411, 5416, used by 5 iframes in the
+  three "Curated Guide to Yoga Therapy" books) are private on Visuals: fetched by bare id
+  they return `shivaDataWrapper("private" : true)`, and fetched by the full path they return
+  the config. Both are public YouTube videos (the same ones as configs 6051 and 6056). The
+  key is already in every reader's page, but it is not written here.
 - **Video sources come in four forms:** full YouTube URLs (`watch?v=`, `youtu.be/`, some with
   `time_continue=`), bare 11-character YouTube ids, `v=ID` fragments (one with `&t=1s`), and
   bare numbers, which are Vimeo ids (3 of 4 resolve on Vimeo's oEmbed). The conversion has
   to normalize all four.
 - **Start times:** two configs set one (5476 `"3.36"`, 5536 `"6.51"`, meaning minutes.seconds:
   5476's URL also carries `time_continue=216`, i.e. 3:36). No config sets an end time.
-- **The 107 live videos are all YouTube or Vimeo**, the two providers D11's existing
+- **The 109 live videos (130 iframes) are all YouTube or Vimeo**, the two providers D11's existing
   `remote_video` media type already allows.
-- **What fits neither:** the 5 private iframes (books 53311, 53391, 53951, three copies of
-  "Curated Guide to Yoga Therapy"; their content can't be read without Visuals access), the
-  3 dead videos (books 58661, 58926, 60806), and two test books (the Gutenberg word cloud
+- **What fits neither (6 iframes):** the 3 dead videos (books 58661, 58926, 60806), and two test books (the Gutenberg word cloud
   and the Google-sheet chart).
 - **D11 side:** `remote_video` exists; `full_html` has no `media_embed` filter and its CKEditor
   toolbar no media button, so `<drupal-media>` in bodies needs that config added.
