@@ -4,7 +4,8 @@
 **Raised during:** Session 2026-12-07 (Than, solo), while scoping Sprint 5 TX12 (Texts files)
 **Issue:** [#444](https://github.com/uvalib/mandala-navina/issues/444)
 **Priority:** High for the staging and production full migration: the fix must be in place before it runs, so that no migration can overwrite another's entities or files
-**Owner:** Yuji
+**Owner:** n/a (resolved)
+**Resolved:** 2026-12-08 -- fixed in PR #450 (ADR 022) and repaired on DDEV and dev-0
 
 ## Observation
 
@@ -40,3 +41,30 @@ Sprint 5 TX12 (`d7_texts_file`, 2026-12-07) already follows the approach: new fi
 `migration_lookup` from the book, collection and subcollection fields, files under
 `public://texts/`. D7 Texts fids 75, 102 and 856 are AV transcripts in D11, so keeping
 fids would have hit the same problem.
+
+## Resolved 2026-12-08
+
+Decided by Yuji, Than and Xiaoming in a joint session; recorded as
+[ADR 022](../adr/022-migrations-assign-new-ids-and-per-site-file-directories.md). All
+three suggestions were adopted.
+
+- **PR #450:** `d7_av_files` and `d7_images_collection_featured_image` no longer keep
+  D7 fids, and they copy into `public://av/` and `public://images/` through a
+  `destination_uri` `str_replace`. Adds the static guard
+  (`scripts/check-migration-file-ids.py`, section 3b of `session-close-check.sh`) and the
+  after-run guard (`scripts/check-migration-id-collisions.php`).
+- **Repair (DDEV, then dev-0 after the deploy):** only the 9 colliding featured-image map
+  rows were deleted (a rollback would have deleted AV's files). They were re-imported
+  with new fids under `public://images/`, and the 9 groups were updated with
+  `mim d7_images_collections/_subcollections --update --idlist`. dev-0 had the same 9
+  rows and the same D7 ids as DDEV. Verified on dev-0: no collisions are left, the 9
+  groups point at `public://images/…`, and AV's 9 transcripts are intact.
+- Existing AV files kept their fids and paths: the id map keeps them. A later
+  `--update` moves a file into `public://av/` and keeps its fid (tested on DDEV, fid 91).
+- The issue's table called nodes 115613 and the others "collection nodes"; they are
+  actually the AV video nodes that hold those transcripts.
+- **Follow-up:** the after-run guard can't run on dev-0 or staging as is, because
+  `.dockerignore` keeps `scripts/` out of the image. See
+  [migration-id-collision-check-not-in-image.md](migration-id-collision-check-not-in-image.md).
+- **On dev-0, `drush sqlq` needs `--extra=--skip-ssl-verify-server-cert`.** Without it,
+  the RDS certificate fails with a self-signed-certificate error.
