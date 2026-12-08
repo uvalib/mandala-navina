@@ -20,7 +20,7 @@ database, no DDEV -- and fails if any migration whose destination is
      after-run check covers actual results).
 
 Rule: docs/adr (per-site D7 ids and file directories). After-run
-counterpart: scripts/check-migration-id-collisions.php.
+counterpart: `drush mandala:migration-id-collisions` (mandala_migrations).
 
 Usage: ./scripts/check-migration-file-ids.py   (exit 0 clean, 1 on failure)
 
