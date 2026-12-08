@@ -1,13 +1,13 @@
 # Spike 14: Convert Texts' Visuals embeds into self-contained D11 embeds
-**Status:** Pending (planned 2026-12-08, the step after Sprint 5 TX15 part B)
+**Status:** In progress (step 1 done 2026-12-08)
 **Date:** 2026-12
 **Branch/commit:** none yet
 **Owner:** Than
 
 ## Why
 
-D7 Texts bodies embed SHIVA content from the **Visuals** site: 136 `<iframe>`s in 42 books
-(2026-11-20 dump), all `go.htm?m=//visuals…/data/json/N`. 118 use the old
+D7 Texts bodies embed SHIVA content from the **Visuals** site: 136 `<iframe>`s in 42 pages
+of 35 books (2026-11-20 dump), all `go.htm?m=//visuals…/data/json/N`. 118 use the old
 `visuals.shanti.virginia.edu` host, which still redirects to
 `visuals.mandala.library.virginia.edu`. The team decided on 2026-08-25 to **retire Visuals,
 not migrate it**, so these books lose their embeds when Visuals goes. Each SHIVA config is a
@@ -50,7 +50,37 @@ To do.
 
 ## Findings
 
-To do.
+### Step 1: what the 136 iframes show (2026-12-08)
+
+Read from `field_data_field_book_content` (current bodies) in the local D7 Texts DB: 138
+iframes, of which 136 point at Visuals, in **42 pages of 35 books** (one page unpublished).
+118 use the old `visuals.shanti` host. They use **114 distinct SHIVA configs**, all fetched
+(once per second). Each config is JSONP (`shivaDataWrapper({...})`), not plain JSON.
+
+| Kind | Configs | Iframes |
+|---|---|---|
+| YouTube, oEmbed resolves | 104 | 122 |
+| Vimeo, oEmbed resolves | 3 | 3 |
+| YouTube, gone or embedding off (5761: 403, 5851: 404) | 2 | 2 |
+| Vimeo, gone (5821: 404) | 1 | 1 |
+| Private on Visuals (`shivaDataWrapper("private" : true)`: 5411, 5416) | 2 | 5 |
+| WordCloud of a Gutenberg ebook (5391), in book "Test" (47126) | 1 | 2 |
+| ComboChart from a Google sheet (235), in unpublished book "New Text" (39306) | 1 | 1 |
+
+- **Video sources come in four forms:** full YouTube URLs (`watch?v=`, `youtu.be/`, some with
+  `time_continue=`), bare 11-character YouTube ids, `v=ID` fragments (one with `&t=1s`), and
+  bare numbers, which are Vimeo ids (3 of 4 resolve on Vimeo's oEmbed). The conversion has
+  to normalize all four.
+- **Start times:** two configs set one (5476 `"3.36"`, 5536 `"6.51"`, meaning minutes.seconds:
+  5476's URL also carries `time_continue=216`, i.e. 3:36). No config sets an end time.
+- **The 107 live videos are all YouTube or Vimeo**, the two providers D11's existing
+  `remote_video` media type already allows.
+- **What fits neither:** the 5 private iframes (books 53311, 53391, 53951, three copies of
+  "Curated Guide to Yoga Therapy"; their content can't be read without Visuals access), the
+  3 dead videos (books 58661, 58926, 60806), and two test books (the Gutenberg word cloud
+  and the Google-sheet chart).
+- **D11 side:** `remote_video` exists; `full_html` has no `media_embed` filter and its CKEditor
+  toolbar no media button, so `<drupal-media>` in bodies needs that config added.
 
 ## What this does NOT establish
 
