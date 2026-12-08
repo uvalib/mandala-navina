@@ -78,7 +78,7 @@ iframes, of which 136 point at Visuals, in **42 pages of 35 books** (one page un
   to normalize all four.
 - **Start times:** two configs set one (5476 `"3.36"`, 5536 `"6.51"`, meaning minutes.seconds:
   5476's URL also carries `time_continue=216`, i.e. 3:36). No config sets an end time.
-- **The 109 live videos (130 iframes) are all YouTube or Vimeo**, the two providers D11's existing
+- **The 109 live configs (130 iframes, 101 distinct videos) are all YouTube or Vimeo**, the two providers D11's existing
   `remote_video` media type already allows.
 - **What fits neither (6 iframes):** the 3 dead videos (books 58661, 58926, 60806), and two test books (the Gutenberg word cloud
   and the Google-sheet chart).
