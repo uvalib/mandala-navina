@@ -15,6 +15,8 @@ label: 'Texts: book body transform (footnotes resolved per book, XHTML wrapper s
 source:
   plugin: d7_texts_book_body
   node_type: book
+  remote_hosts:
+    - texts.thlib.org
 process:
   nid:
     -
@@ -40,4 +42,7 @@ migration_dependencies:
   required:
     - d7_texts_book
     - d7_texts_book_outline
+  optional:
+    - d7_texts_file
+    - d7_texts_remote_image
 include: null
