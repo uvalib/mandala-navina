@@ -4,7 +4,8 @@
 **Raised during:** Session 2026-12-08 (Yuji, Than, Xiaoming), repairing issue #444 on dev-0
 **Issue:** #451
 **Priority:** Medium; needed before the staging full migration, whose verification ADR 022 says includes this check
-**Owner:** unassigned
+**Owner:** n/a (resolved)
+**Resolved:** 2026-12-08 -- option 1, `drush mandala:migration-id-collisions` (Than)
 
 ## Observation
 
@@ -35,3 +36,17 @@ script exits only on failure. A drush command would return its status normally.
 
 - On dev-0, `drush sqlq` also needs `--extra=--skip-ssl-verify-server-cert` (RDS
   certificate). A drush command uses Drupal's own connection, so it avoids that problem.
+
+## Resolved 2026-12-08
+
+Option 1, chosen by Than: the check is now the drush command
+**`drush mandala:migration-id-collisions`**
+(`mandala_migrations/src/Drush/Commands/MigrationIdCollisionCommands.php`), and
+`scripts/check-migration-id-collisions.php` is removed. Same logic, allowlist and output.
+It returns 0 when clean and 1 on a collision; tested on DDEV against the clean DB and an
+injected collision. It ships with every deploy, so it runs as-is on dev-0, staging and
+production, through Drupal's own connection (no `sqlq` certificate problem).
+
+ADR 022 (immutable) still names the script. Where ADR 022 says
+`scripts/check-migration-id-collisions.php` (`drush php:script`), read
+`drush mandala:migration-id-collisions`.
