@@ -14,6 +14,8 @@
 #   - config/sync changed this session but not verified against what Drupal
 #     would export (runs scripts/config-check.sh; skipped if config/sync is
 #     untouched or DDEV is not running)
+#   - a file migration that keeps D7 fids or copies outside a per-site
+#     directory (runs scripts/check-migration-file-ids.py; ADR 022)
 #
 # ── KEEP IN SYNC WITH CLAUDE.md ──────────────────────────────────────────
 # This script is the executable form of CLAUDE.md's "Session end ritual".
@@ -138,6 +140,15 @@ elif "$REPO_ROOT/scripts/config-check.sh"; then
   pass "config-check.sh clean"
 else
   fail "config-check.sh found problems in config/sync -- see its output above (export from a live Drupal; do not hand-edit)"
+fi
+echo
+
+# ── 3b. File migrations: no kept D7 fids, per-site directories ─────────
+# ADR 022 / issue #444. Static (reads config/sync as text, no DB), so it
+# runs every time, not only when config changed.
+echo "=== 3b. File migrations keep no D7 fid and copy into a per-site directory (ADR 022) ==="
+if ! "$REPO_ROOT/scripts/check-migration-file-ids.py"; then
+  fail "a file migration breaks ADR 022 -- see FAIL lines above"
 fi
 echo
 
