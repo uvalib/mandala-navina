@@ -17,7 +17,6 @@ source:
   constants:
     source_base_path: 'https://images.mandala.library.virginia.edu/sites/mandala-images.lib.virginia.edu/files/'
 process:
-  fid: fid
   uid:
     plugin: default_value
     default_value: 1
@@ -32,11 +31,17 @@ process:
     source:
       - constants/source_base_path
       - filename
+  destination_uri:
+    plugin: str_replace
+    source: uri
+    regex: true
+    search: '#^public://#'
+    replace: 'public://images/'
   uri:
     plugin: file_copy
     source:
       - '@source_full_path'
-      - uri
+      - '@destination_uri'
 destination:
   plugin: 'entity:file'
 idMap: {  }

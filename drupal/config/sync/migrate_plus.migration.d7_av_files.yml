@@ -24,7 +24,6 @@ source:
   constants:
     source_base_path: ''
 process:
-  fid: fid
   uid:
     plugin: default_value
     default_value: 1
@@ -34,11 +33,17 @@ process:
     plugin: default_value
     default_value: 1
   timestamp: timestamp
+  destination_uri:
+    plugin: str_replace
+    source: uri
+    regex: true
+    search: '#^public://#'
+    replace: 'public://av/'
   uri:
     plugin: file_copy
     source:
       - source_url
-      - uri
+      - '@destination_uri'
 destination:
   plugin: 'entity:file'
 idMap: {  }
