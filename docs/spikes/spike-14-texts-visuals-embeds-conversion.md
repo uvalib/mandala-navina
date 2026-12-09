@@ -1,7 +1,7 @@
 # Spike 14: Convert Texts' Visuals embeds into self-contained D11 embeds
-**Status:** In progress (steps 1 and 2 done 2026-12-08)
+**Status:** ✅ Complete (2026-12-09): passes; the conversion is built into the Texts body migration (TX15)
 **Date:** 2026-12
-**Branch/commit:** none yet
+**Branch/commit:** `feat/spike14-visuals-embeds` (built into TX15)
 **Owner:** Than
 
 ## Why
@@ -46,7 +46,10 @@ that document; anything else is listed for a decision.
 
 ## Demo
 
-To do.
+On DDEV, after `drush migrate:import d7_texts_visuals_video` and
+`drush migrate:import d7_texts_book_body --update`: open D7 page 56526 ("Video Talks and
+Podcasts", resolved by `field_legacy_site` + `field_legacy_nid`). Its 9 Visuals iframes are 9
+`<drupal-media>` videos at 650 wide, none loading anything from Visuals.
 
 ## Findings
 
@@ -121,13 +124,63 @@ Results:
 - **Start times are lost.** The oEmbed formatter has no start-time setting, so the two videos
   with one (5476 at 3:36, 5536 at 6:51) start at 0:00.
 
+### Steps 3 to 5: built into the body migration (2026-12-09)
+
+- **Step 3 (Google documents and sheets) is moot.** The only non-video configs are the
+  Google-sheet chart and the Gutenberg word cloud, both in test books, which Than decided to
+  leave as D7 has them (step 1).
+- **Step 4:** the 6 iframes that fit neither are listed, with D7 nids, in
+  [texts-inline-media-left-as-d7.md](../deferred/texts-inline-media-left-as-d7.md).
+- **Display size (Than, 2026-12-09): 650 wide**, as D7. The `remote_video` default display
+  is now max 650 × 366. Both are needed: YouTube's oEmbed ignores `maxwidth` alone when that
+  would scale up (it answered 356×200), and fits the video in the box when both are given.
+  87 videos render 650×366, 14 (4:3 videos) 488×366. `remote_video` is used nowhere else.
+- **Built:**
+  - `VisualsEmbeds` (new) parses an iframe's config path, keeping any `-<key>`. It decodes
+    the JSONP and normalizes the video source to `https://www.youtube.com/watch?v=ID` or
+    `https://vimeo.com/ID`. It fetches each config once (1 s apart) and keeps it in the
+    key/value store `mandala_migrations.visuals_config`, so later runs do not need Visuals.
+  - New migration **`d7_texts_visuals_video`** (source `d7_texts_visuals_video`) makes
+    `remote_video` media, one row per distinct video URL, so a video that several configs
+    play is one item. The oEmbed name fills from the video title. A video the provider no
+    longer resolves is ignored with a message.
+  - `D7TextsMediaTransformer` step 6 replaces each Visuals iframe whose video was migrated
+    with `<drupal-media data-entity-type="media" data-entity-uuid="…">`. Only the iframe is
+    replaced: D7's wrapper div (`visualplayer assetplayer`, with its float) and caption
+    paragraph stay, for TX20 to style.
+  - `d7_texts_book_body` looks the item up through `d7_texts_visuals_video`'s id map and
+    lists that migration as an optional dependency.
+  - `full_html` gains the `media_embed` filter and the CKEditor 5 `media_media` plugin,
+    exported from the step 2 prototype. The prototype's media item was deleted, and the
+    migration remade it.
+- **Bug found while building:** config 5856's source is `D83VV18Lc5s&t=1s`, a bare id with
+  a tail (step 1 had read it as a `v=` fragment). Found because the migration counted 103
+  videos, not 104. Now parsed and unit tested.
+- **Verified on DDEV:**
+  - 115 config paths fetched, 104 videos: 101 created and 3 ignored with a message (5761,
+    5821, 5851).
+  - **130 `<drupal-media>` in bodies, 6 Visuals iframes left**: 235, 5391 ×2, 5761, 5821
+    and 5851, exactly step 1's split. Every one of the 101 items is placed.
+  - A second `--update` run is byte-identical.
+  - D7 56526 renders all 9 videos.
+  - 5 new unit tests (`VisualsEmbedsTest` and `testVisualsIframe`). The iframe test was
+    shown to fail with the replacement taken out.
+
+**Pass:** every Visuals embed has a working replacement or an agreed fallback (left as D7
+and listed).
+
 ## What this does NOT establish
 
-To do.
+- **Run order on dev-0:** `d7_texts_visuals_video` must run before `d7_texts_book_body`
+  (it is an optional dependency, so `--group` honours it). Its first run needs Visuals up,
+  to fetch the configs. Rolling it back deletes the media, so the bodies' `<drupal-media>`
+  point at nothing until the body migration runs again.
+- **No CKEditor round trip of the built bodies.** Step 2 showed `<drupal-media>` survives a
+  save inside a plain `<div>`. Whether CKEditor 5 keeps the floated `visualplayer` wrapper
+  around it has not been checked by hand.
+- **Responsive width** (a 650-wide iframe on a phone) is TX20's.
 
 ## Deferred notes
 
-- Until this spike decides, TX15 part B leaves the Visuals iframes as D7 has them (they
-  keep working while Visuals is up).
 - Editors cannot insert new media in `full_html` until `media_library` is enabled (step 2).
 - Two videos lose their start time (step 2).

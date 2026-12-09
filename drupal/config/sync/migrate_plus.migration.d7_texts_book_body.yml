@@ -45,4 +45,5 @@ migration_dependencies:
   optional:
     - d7_texts_file
     - d7_texts_remote_image
+    - d7_texts_visuals_video
 include: null

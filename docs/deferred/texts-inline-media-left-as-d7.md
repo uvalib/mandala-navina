@@ -3,7 +3,7 @@
 **Category:** migration-texts
 **Raised during:** Session 2026-12-08 (Than, solo), Sprint 5 TX15 part B
 **Issue:** none
-**Priority:** Low — content clean-up for editors after the Texts migration, except the Visuals embeds, which Spike 14 takes up next
+**Priority:** Low — content clean-up for editors after the Texts migration
 **Owner:** Than
 
 ## Context
@@ -39,12 +39,18 @@ listed rather than removed.
 
 ## Working, left for later
 
-- **Visuals (SHIVA) embeds:** 136 iframes in 42 books, still working while Visuals is up.
-  [Spike 14](../spikes/spike-14-texts-visuals-embeds-conversion.md) tests converting them.
-  D7 nids: 39306, 46656, 46686, 46696, 47126, 48861, 49076, 53346, 53351, 53361, 53426, 53431,
-  53441, 53986, 53991, 53996, 54061, 54746, 56526, 56591, 57936, 57981, 58696, 58736, 58821,
-  58951, 60816, 62806, 62846, 63171, 63211, 63261, 63491, 63621, 63646, 63766, 63781, 66826,
-  67214, 67233, 67244, 67287.
+- **Visuals (SHIVA) embeds:** since
+  [Spike 14](../spikes/spike-14-texts-visuals-embeds-conversion.md) (2026-12-09), 130 of the
+  136 iframes become Remote Video media. Six stay as D7 has them, and once Visuals is
+  retired they show nothing:
+
+  | Config | What | D7 nid (book) |
+  |---|---|---|
+  | 5761 | YouTube video, no longer available | 58696 (58661) |
+  | 5851 | YouTube video, no longer available | 60816 (60806) |
+  | 5821 | Vimeo video, no longer available | 58951 (58926) |
+  | 5391 (2 iframes) | SHIVA word cloud of a Gutenberg ebook | 47126 ("Test") |
+  | 235 | SHIVA ComboChart from a Google sheet | 39306 ("New Text", unpublished) |
 - **D7 39306** embeds another Texts book through D7's old route
   (`texts.shanti.virginia.edu/shanti_texts/node_ajax/11956`): repoint when TX23 builds the
   D11 embed route.
