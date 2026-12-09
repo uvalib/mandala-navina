@@ -37,11 +37,14 @@ class TextSplitterRunner {
     }
     $levels = array_column($node->get('field_split_headings')->getValue(), 'value');
     $body = $node->get('field_book_content');
+    // Read before the intro replaces the body: an empty intro empties the
+    // field, and Drupal drops an empty item, with its format, on save.
+    $format = (string) $body->format;
     $plan = TextSplitter::split((string) $body->value, $levels ?: [1]);
 
     $node->set('field_split_text', FALSE);
     if ($plan['sections']) {
-      $node->set('field_book_content', ['value' => $plan['intro'], 'format' => $body->format]);
+      $node->set('field_book_content', ['value' => $plan['intro'], 'format' => $format]);
       if (empty($node->getBook()['bid'])) {
         $node->setBook(['bid' => 'new', 'pid' => 0, 'weight' => 0]);
       }
@@ -66,7 +69,7 @@ class TextSplitterRunner {
     }
     return [
       'title' => $this->t('Splitting @title into pages', ['@title' => $node->label()]),
-      'operations' => [[[static::class, 'batchCreate'], [(int) $node->id(), $plan['sections']]]],
+      'operations' => [[[static::class, 'batchCreate'], [(int) $node->id(), $plan['sections'], $format]]],
       'finished' => [static::class, 'batchFinished'],
       'progress_message' => '',
     ];
@@ -75,7 +78,7 @@ class TextSplitterRunner {
   /**
    * Batch operation: creates the next CHUNK of pages.
    */
-  public static function batchCreate(int $nid, array $sections, &$context): void {
+  public static function batchCreate(int $nid, array $sections, string $format, &$context): void {
     $storage = \Drupal::entityTypeManager()->getStorage('node');
     $original = $storage->load($nid);
     if (!isset($context['sandbox']['next'])) {
@@ -89,7 +92,7 @@ class TextSplitterRunner {
     for ($i = $context['sandbox']['next']; $i < $end; $i++) {
       $s = $sections[$i];
       $pid = $s['parent'] === NULL ? $nid : $created[$s['parent']];
-      $page = static::createPage($original, $s['title'], $s['html'], $bid, $pid, $s['weight']);
+      $page = static::createPage($original, $s['title'], $s['html'], $format, $bid, $pid, $s['weight']);
       $created[$i] = (int) $page->id();
     }
     $context['sandbox']['next'] = $end;
@@ -100,10 +103,10 @@ class TextSplitterRunner {
   /**
    * Creates one page under $pid.
    */
-  public static function createPage(NodeInterface $original, string $title, string $html, int $bid, int $pid, int $weight): NodeInterface {
+  public static function createPage(NodeInterface $original, string $title, string $html, string $format, int $bid, int $pid, int $weight): NodeInterface {
     $page = $original->createDuplicate();
     $page->setTitle(mb_substr($title, 0, 255));
-    $page->set('field_book_content', ['value' => $html, 'format' => $original->get('field_book_content')->format]);
+    $page->set('field_book_content', ['value' => $html, 'format' => $format]);
     $page->set('field_split_text', FALSE);
     $page->set('field_split_headings', []);
     $page->set('field_legacy_nid', NULL);

@@ -14,7 +14,9 @@
  * on the rendered page. Over all 4,525 migrated citations this finds the
  * transform's own note for 4,366 and a note with identical text (e.g. "Ibid.")
  * for the other 159. The first citation of a note also gets the id the note's
- * back-link points at.
+ * back-link points at. D11-made pages have no notes of their own; their
+ * notes list (NotesList, TX15 part C) supplies .tx-fn-note items, one per
+ * citation, linked the same way.
  *
  * Dialog. One per page, made on first use, with one delegated click handler
  * (the Footnotes module's own dialog repeats per text body and finds it only
@@ -34,7 +36,7 @@
   function noteCopy(note) {
     const copy = note.cloneNode(true);
     copy.removeAttribute('id');
-    copy.querySelectorAll('.tx-fn-backlink, .tx-fn-note').forEach((el) => el.remove());
+    copy.querySelectorAll('.tx-fn-backlink, .tx-fn-note, .footnotes__item-backlinks').forEach((el) => el.remove());
     copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
     return copy;
   }
@@ -51,13 +53,22 @@
         notesByText.get(key).push([index, el]);
       }
     });
+    // Items of a D11 page's notes list (.tx-fn-list) belong to one citation
+    // each, in order: one already taken is skipped, so two citations with the
+    // same text ("Ibid.") reach their own items. Migrated notes are shared as
+    // before.
+    const taken = new Set();
     items.forEach((el, index) => {
       if (!el.classList.contains('js-footnote-citation')) {
         return;
       }
       const candidates = notesByText.get(norm(el.getAttribute('title'))) || [];
-      const after = candidates.find(([i]) => i > index);
+      const after = candidates.find(([i, note]) => i > index && !taken.has(note))
+        || candidates.find(([i]) => i > index);
       const match = after || candidates[candidates.length - 1];
+      if (match && match[1].closest('.tx-fn-list')) {
+        taken.add(match[1]);
+      }
       // The Footnotes filter's hashed id points nowhere useful.
       el.removeAttribute('id');
       if (!match) {
