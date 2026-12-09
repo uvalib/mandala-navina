@@ -41,7 +41,31 @@ class D7TextsMediaTransformerTest extends TestCase {
       },
       fn(int $id) => "https://mandala.example.edu/places/$id/overview",
       '/modules/custom/mandala_texts/images/place-icon.svg',
+      fn(string $src) => str_ends_with($src, 'data/json/6065') ? 'u-video' : NULL,
     );
+  }
+
+  /**
+   * A Visuals video iframe becomes <drupal-media>; wrapper and caption stay.
+   *
+   * @covers ::transformPage
+   */
+  public function testVisualsIframe(): void {
+    $iframe = '<iframe frameborder="0" height="338" id="shivaViewFrame" scrolling="no" src="//visuals.shanti.virginia.edu/sites/all/libraries/SHIVA/go.htm?m=//visuals.shanti.virginia.edu/data/json/6065" style="overflow: hidden;" width="600"></iframe>';
+    $r = $this->transform('<div class="visualplayer assetplayer" data-mandala-id="visuals-6065">' . $iframe . '<p class="viscaption caption">Talk</p></div>');
+    $this->assertSame('<div class="visualplayer assetplayer" data-mandala-id="visuals-6065"><drupal-media data-entity-type="media" data-entity-uuid="u-video"></drupal-media><p class="viscaption caption">Talk</p></div>', $r['html']);
+    $this->assertSame(1, $r['stats']['visuals']);
+    $this->assertSame(0, $r['stats']['visuals_unresolved']);
+
+    // Unresolved (dead video, a chart) stays byte for byte, and is counted.
+    $dead = str_replace('6065', '5761', $iframe);
+    $r = $this->transform('<div>' . $dead . '</div>');
+    $this->assertSame('<div>' . $dead . '</div>', $r['html']);
+    $this->assertSame(1, $r['stats']['visuals_unresolved']);
+
+    // Other iframes are not Visuals.
+    $r = $this->transform('<p><iframe src="https://www.youtube.com/embed/E_ZelOXjPXE"></iframe></p>');
+    $this->assertSame(0, $r['stats']['visuals']);
   }
 
   /**
@@ -163,7 +187,8 @@ class D7TextsMediaTransformerTest extends TestCase {
     $html = "<p>Text with <a href=\"http://www.thlib.org/x\">a link</a> and <iframe src=\"//visuals.shanti.virginia.edu/sites/all/libraries/SHIVA/go.htm?m=//visuals.shanti.virginia.edu/data/json/235\"></iframe></p>\r\n<p>&nbsp;</p>";
     $r = $this->transform($html);
     $this->assertSame($html, $r['html']);
-    $this->assertSame(0, array_sum($r['stats']));
+    // The Visuals chart (config 235) is counted as unresolved, not changed.
+    $this->assertSame(['visuals' => 1, 'visuals_unresolved' => 1], array_filter($r['stats']));
   }
 
   /**

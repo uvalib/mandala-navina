@@ -32,9 +32,15 @@ use Drupal\Component\Utility\Html;
  *    Mandala place page; the icon inside the first link of each pair (D7's
  *    /global/images/world-grid-icon.png, gone from every server) becomes the
  *    icon mandala_texts ships, and its jQuery mouseover handlers go.
+ * 6. Visuals (SHIVA) iframes that play a video migrated by
+ *    d7_texts_visuals_video become `<drupal-media>` elements placing that
+ *    remote_video item (Spike 14, Than 2026-12-08). Only the iframe is
+ *    replaced: D7's wrapper div and caption paragraph stay. Visuals iframes
+ *    that do not resolve (dead videos, the two test books' chart and word
+ *    cloud) stay as D7 has them and are counted.
  *
  * Everything else is left as D7 has it (Than, 2026-12-07: dead media is left
- * and listed), including the Visuals iframes, which Spike 14 will decide on.
+ * and listed).
  * A reference that does not resolve is left as it is and counted.
  *
  * A page with none of this markup is returned unchanged, byte for byte.
@@ -69,16 +75,21 @@ class D7TextsMediaTransformer {
    *   fn(int $featureId): string, the Mandala place page.
    * @param string $placeIcon
    *   URL of the place icon.
+   * @param callable|null $visualsMedia
+   *   fn(string $iframeSrc): ?string, the uuid of the remote_video media item
+   *   that replaces a Visuals iframe, or NULL to leave it. NULL (no callable)
+   *   leaves every Visuals iframe.
    *
    * @return array{html: string, stats: array<string, int>}
    *   The new body, and counts: media_tags, media_tags_unresolved, fid_imgs,
    *   fid_imgs_unresolved, remote_imgs, remote_imgs_unresolved, iiif_moved,
-   *   place_links, place_icons.
+   *   place_links, place_icons, visuals, visuals_unresolved.
    */
-  public static function transformPage(string $html, callable $fileByFid, callable $fileByUrl, callable $placeUrl, string $placeIcon): array {
+  public static function transformPage(string $html, callable $fileByFid, callable $fileByUrl, callable $placeUrl, string $placeIcon, ?callable $visualsMedia = NULL): array {
     $stats = array_fill_keys([
       'media_tags', 'media_tags_unresolved', 'fid_imgs', 'fid_imgs_unresolved',
       'remote_imgs', 'remote_imgs_unresolved', 'iiif_moved', 'place_links', 'place_icons',
+      'visuals', 'visuals_unresolved',
     ], 0);
 
     // 1. Media tags are text, not markup: replace them before parsing.
@@ -98,8 +109,8 @@ class D7TextsMediaTransformer {
       }, $html);
     }
 
-    // 2-4 need the DOM. Cheap pre-check first.
-    if (!preg_match('/data-fid|#iframe=https?:\/\/places\.thlib\.org|<img\b[^>]*\bsrc\s*=\s*["\'](?:https?:)?\/\//i', $html)) {
+    // 2-6 need the DOM. Cheap pre-check first.
+    if (!preg_match('/data-fid|#iframe=https?:\/\/places\.thlib\.org|<img\b[^>]*\bsrc\s*=\s*["\'](?:https?:)?\/\/|SHIVA\/go\.htm/i', $html)) {
       return ['html' => $html, 'stats' => $stats];
     }
     $dom = Html::load($html);
@@ -169,6 +180,25 @@ class D7TextsMediaTransformer {
           }
         }
       }
+      $changed = TRUE;
+    }
+
+    foreach (iterator_to_array($dom->getElementsByTagName('iframe')) as $iframe) {
+      /** @var \DOMElement $iframe */
+      $src = $iframe->getAttribute('src');
+      if (VisualsEmbeds::configPath($src) === NULL) {
+        continue;
+      }
+      $stats['visuals']++;
+      $uuid = $visualsMedia ? $visualsMedia($src) : NULL;
+      if (!$uuid) {
+        $stats['visuals_unresolved']++;
+        continue;
+      }
+      $media = $dom->createElement('drupal-media');
+      $media->setAttribute('data-entity-type', 'media');
+      $media->setAttribute('data-entity-uuid', $uuid);
+      $iframe->parentNode->replaceChild($media, $iframe);
       $changed = TRUE;
     }
 

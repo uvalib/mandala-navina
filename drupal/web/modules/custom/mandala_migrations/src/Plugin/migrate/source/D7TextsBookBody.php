@@ -4,6 +4,7 @@ namespace Drupal\mandala_migrations\Plugin\migrate\source;
 
 use Drupal\mandala_migrations\Texts\D7TextsBodyTransformer;
 use Drupal\mandala_migrations\Texts\D7TextsMediaTransformer;
+use Drupal\mandala_migrations\Texts\VisualsEmbeds;
 use Drupal\migrate\Row;
 
 /**
@@ -25,7 +26,9 @@ use Drupal\migrate\Row;
  * resolve through d7_texts_file's id map, copied remote images through
  * d7_texts_remote_image's, both looked up in D11. Optional `remote_hosts`
  * names the hosts d7_texts_remote_image copies (an image on one of them that
- * was not copied is counted as unresolved and left as it is).
+ * was not copied is counted as unresolved and left as it is). Visuals iframes
+ * become `<drupal-media>` for the remote_video items d7_texts_visuals_video
+ * made (Spike 14), looked up by the video URL of the iframe's SHIVA config.
  *
  * @MigrateSource(
  *   id = "d7_texts_book_body",
@@ -45,6 +48,7 @@ class D7TextsBookBody extends D7TextsNode {
    */
   protected array $filesByFid = [];
   protected ?array $remoteFiles = NULL;
+  protected ?array $visualsVideos = NULL;
 
   /**
    * {@inheritdoc}
@@ -99,7 +103,27 @@ class D7TextsBookBody extends D7TextsNode {
       fn(string $src) => $this->fileByUrl($src),
       fn(int $id) => shanti_kmaps_admin_explorer_url('places', $id),
       $icon,
+      fn(string $src) => $this->visualsMedia($src),
     )['html'];
+  }
+
+  /**
+   * The uuid of the remote_video item for a Visuals iframe, if migrated.
+   */
+  protected function visualsMedia(string $src): ?string {
+    if ($this->visualsVideos === NULL) {
+      $this->visualsVideos = [];
+      $db = \Drupal::database();
+      if ($db->schema()->tableExists('migrate_map_d7_texts_visuals_video')) {
+        $this->visualsVideos = $db->query('SELECT m.sourceid1, md.uuid FROM {migrate_map_d7_texts_visuals_video} m JOIN {media} md ON md.mid = m.destid1')->fetchAllKeyed();
+      }
+    }
+    if (!$this->visualsVideos) {
+      return NULL;
+    }
+    $config = VisualsEmbeds::config((string) VisualsEmbeds::configPath($src));
+    $url = $config ? VisualsEmbeds::videoUrl($config) : NULL;
+    return $url === NULL ? NULL : ($this->visualsVideos[$url] ?? NULL);
   }
 
   /**
