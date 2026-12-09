@@ -50,6 +50,15 @@ and new content, no D7 nid): `mandala_texts` adds a per-page notes list built fr
 citations (`NotesList`), so it is right under the render cache. Migrated pages get no list (variant
 A, Than). Still open: item 4 (the 124 uncited notes).
 
+**Update 2026-12-09 (item 4 done):** all 124 uncited notes reviewed; the
+[Sprint 5](../sprints/sprint-05-texts-core-implementation.md) TX15 row has the breakdown. 96 are
+copies of cited notes in books that hold two copies of their chapters, and 14 had no citation in D7
+either (the "orphan note" convention: unmarked source notes), so both stay as they are. The other 14
+were real wrong links in D7 49446/49621 (mislabeled Word endnotes) and 53946 (a page numbered 1-8
+for notes 48-55); the transform now links them correctly. Unresolved citations drop from 38 in 7
+books to **33 in 6** (D7 books 15641, 16013, 47896, 49621, 51366, 67743), which stay as D7 has
+them. Nothing on this checklist is open now except those 33, which are for editors.
+
 ## What remains to build (production, Texts migration)
 
 1. **Book-outline-aware transform.** For each citing page, resolve its `nb{N}` citations to their
