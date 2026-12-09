@@ -45,6 +45,11 @@ notes by text when the page is shown (`mandala_texts/footnotes`). Item 5 was set
 now handled. Still open: item 4 (spot-check the uncited notes: 124 over the corpus) and the 38
 citations with no definition anywhere (7 books), which stay as D7 has them.
 
+**Update 2026-12-09 (TX15 part C):** Option 3 is built for D11-made pages only (splitter pages
+and new content, no D7 nid): `mandala_texts` adds a per-page notes list built from the page's own
+citations (`NotesList`), so it is right under the render cache. Migrated pages get no list (variant
+A, Than). Still open: item 4 (the 124 uncited notes).
+
 ## What remains to build (production, Texts migration)
 
 1. **Book-outline-aware transform.** For each citing page, resolve its `nb{N}` citations to their

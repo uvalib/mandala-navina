@@ -2,10 +2,15 @@
 
 /**
  * @file
- * Mandala Texts: the splitter's form action on the book node form.
+ * Mandala Texts: the splitter's form action on the book node form, and the
+ * notes list of D11-made book pages.
  */
 
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\mandala_texts\NotesList;
+use Drupal\node\NodeInterface;
 
 /**
  * Implements hook_form_BASE_FORM_ID_alter() for node_form.
@@ -38,4 +43,42 @@ function mandala_texts_splitter_submit(array $form, FormStateInterface $form_sta
   if ($batch) {
     batch_set($batch);
   }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_view() for node.
+ *
+ * TX15 part C: a D11-made book page (no D7 legacy nid) gets a notes list
+ * after its content, built from its own citations (NotesList). Migrated pages
+ * keep their notes where D7 has them (Than, 2026-12-09).
+ */
+function mandala_texts_node_view(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
+  if ($node->bundle() !== 'book'
+    || !$display->getComponent('field_book_content')
+    || !$node->hasField('field_legacy_nid')
+    || !$node->get('field_legacy_nid')->isEmpty()
+    || $node->get('field_book_content')->isEmpty()) {
+    return;
+  }
+  $renderer = \Drupal::service('renderer');
+  $html = NotesList::build(
+    (string) $node->get('field_book_content')->value,
+    'd11-' . $node->id(),
+    function (string $text) use ($renderer): string {
+      $element = [
+        '#type' => 'processed_text',
+        '#text' => $text,
+        '#format' => 'footnote',
+      ];
+      return (string) $renderer->renderInIsolation($element);
+    },
+  );
+  if ($html === '') {
+    return;
+  }
+  $build['mandala_texts_notes'] = [
+    '#markup' => Markup::create($html),
+    '#weight' => ($display->getComponent('field_book_content')['weight'] ?? 0) + 0.5,
+    '#cache' => ['tags' => ['config:filter.format.footnote']],
+  ];
 }
