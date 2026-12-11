@@ -3,7 +3,9 @@
 namespace Drupal\mandala_texts;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Render\RendererInterface;
 use Drupal\footnotes\FootnotesCollection;
+use Drupal\node\NodeInterface;
 
 /**
  * The per-page notes list of a D11-made Texts page (Sprint 5 TX15 part C).
@@ -24,6 +26,34 @@ use Drupal\footnotes\FootnotesCollection;
  * .tx-fn-backlink, whose target id the script puts on the citation.
  */
 class NotesList {
+
+  /**
+   * The list for a book page, or '' when it gets none.
+   *
+   * Only D11-made pages (no D7 legacy nid) get a list. Shared by the page view
+   * (mandala_texts_node_view()) and the whole-book render (BookRenderer).
+   */
+  public static function forNode(NodeInterface $node, RendererInterface $renderer): string {
+    if ($node->bundle() !== 'book'
+      || !$node->hasField('field_legacy_nid')
+      || !$node->get('field_legacy_nid')->isEmpty()
+      || !$node->hasField('field_book_content')
+      || $node->get('field_book_content')->isEmpty()) {
+      return '';
+    }
+    return self::build(
+      (string) $node->get('field_book_content')->value,
+      'd11-' . $node->id(),
+      function (string $text) use ($renderer): string {
+        $element = [
+          '#type' => 'processed_text',
+          '#text' => $text,
+          '#format' => 'footnote',
+        ];
+        return (string) $renderer->renderInIsolation($element);
+      },
+    );
+  }
 
   /**
    * The list's HTML for one body, or '' when it has no citations.
