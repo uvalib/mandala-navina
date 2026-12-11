@@ -1,0 +1,47 @@
+# A book's alternative formats (Sprint 5 TX23, ADR 021 decision 6). Each
+# checks the requested node's own view access (entity-access endpoint
+# convention); the controller also requires the book root to be viewable.
+mandala_texts.text:
+  path: '/texts/{node}/text'
+  defaults:
+    _controller: '\Drupal\mandala_texts\Controller\BookFormatsController::text'
+  requirements:
+    _entity_access: 'node.view'
+    node: \d+
+  options:
+    parameters:
+      node:
+        type: entity:node
+mandala_texts.voyant:
+  path: '/texts/{node}/voyant'
+  defaults:
+    _controller: '\Drupal\mandala_texts\Controller\BookFormatsController::voyant'
+  requirements:
+    _entity_access: 'node.view'
+    node: \d+
+  options:
+    parameters:
+      node:
+        type: entity:node
+mandala_texts.pubreader:
+  path: '/texts/{node}/pubreader'
+  defaults:
+    _controller: '\Drupal\mandala_texts\Controller\BookFormatsController::pubreader'
+  requirements:
+    _entity_access: 'node.view'
+    node: \d+
+  options:
+    parameters:
+      node:
+        type: entity:node
+mandala_texts.embed:
+  path: '/texts/{node}/embed'
+  defaults:
+    _controller: '\Drupal\mandala_texts\Controller\BookFormatsController::embed'
+  requirements:
+    _entity_access: 'node.view'
+    node: \d+
+  options:
+    parameters:
+      node:
+        type: entity:node
