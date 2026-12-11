@@ -166,6 +166,12 @@ Results:
   - 5 new unit tests (`VisualsEmbedsTest` and `testVisualsIframe`). The iframe test was
     shown to fail with the replacement taken out.
 
+- **CKEditor 5 round trip (Than, 2026-12-09, after PR #455 merged):** Than saved the built
+  D7 56526 page unchanged in the editor. All 9 videos and their captions still render. In the
+  stored HTML, the 9 `<drupal-media>` elements, the 9 `visualplayer` wrapper divs and the 9
+  `viscaption` paragraphs all survive. CKEditor only dropped the wrappers' empty `style=""`
+  and put a `&nbsp;` inside each `<drupal-media>`, as it did in step 2.
+
 **Pass:** every Visuals embed has a working replacement or an agreed fallback (left as D7
 and listed).
 
@@ -175,9 +181,6 @@ and listed).
   (it is an optional dependency, so `--group` honours it). Its first run needs Visuals up,
   to fetch the configs. Rolling it back deletes the media, so the bodies' `<drupal-media>`
   point at nothing until the body migration runs again.
-- **No CKEditor round trip of the built bodies.** Step 2 showed `<drupal-media>` survives a
-  save inside a plain `<div>`. Whether CKEditor 5 keeps the floated `visualplayer` wrapper
-  around it has not been checked by hand.
 - **Responsive width** (a 650-wide iframe on a phone) is TX20's.
 
 ## Deferred notes
