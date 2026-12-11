@@ -2,3 +2,12 @@ services:
   mandala_texts.splitter_runner:
     class: Drupal\mandala_texts\TextSplitterRunner
     arguments: ['@entity_type.manager']
+  mandala_texts.book_renderer:
+    class: Drupal\mandala_texts\BookRenderer
+    arguments: ['@entity_type.manager', '@database', '@renderer']
+  mandala_texts.book_json:
+    class: Drupal\mandala_texts\BookJson
+    arguments: ['@entity_type.manager', '@mandala_texts.book_renderer', '@mandala_texts.book_meta', '@account_switcher']
+  mandala_texts.book_meta:
+    class: Drupal\mandala_texts\BookMeta
+    arguments: ['@entity_type.manager', '@renderer']

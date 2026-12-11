@@ -11,6 +11,8 @@ use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\node\NodeInterface;
 use Drupal\shanti_iiif\IiifUrlBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -50,6 +52,7 @@ class NodeJsonController extends ControllerBase implements ContainerInjectionInt
 
   public function __construct(
     protected IiifUrlBuilder $iiifUrlBuilder,
+    protected ?object $bookJson = NULL,
   ) {}
 
   /**
@@ -58,13 +61,18 @@ class NodeJsonController extends ControllerBase implements ContainerInjectionInt
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('shanti_iiif.url_builder'),
+      // Texts books (TX23) are built by mandala_texts, when it is enabled.
+      $container->has('mandala_texts.book_json') ? $container->get('mandala_texts.book_json') : NULL,
     );
   }
 
   /**
    * Returns the node-detail JSON for a single asset.
    */
-  public function view(NodeInterface $node): CacheableJsonResponse {
+  public function view(NodeInterface $node, Request $request): Response {
+    if ($node->bundle() === 'book' && $this->bookJson !== NULL) {
+      return $this->bookJson->response($node, $request);
+    }
     // Only Images (shanti_image) is migrated as of Spike 6 (2026-08-07
     // audit) — Sources/Texts/AV each need their own response shaping when
     // they migrate, per the per-site shape differences that audit found.
