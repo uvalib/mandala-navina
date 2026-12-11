@@ -1,0 +1,176 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 13836,
+  "source_format": "vtt",
+  "has_edits": true,
+  "tiers": [
+   "dzo_bod",
+   "ts_content_eng"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "dzo_bod",
+  "ts_content_eng"
+ ],
+ "units": [
+  {
+   "id": 854706,
+   "start": "9.290",
+   "end": "34.050",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "རབ་གསལ་ལ་གསེར་གྱི་ལ་པ་ཏྲ་ལ་དགའ་བ་ལ། །སྭོ་མཚན་ལྡན་བཞུགས་ས་སོང་དོ་དགའ་བ་ལ། །",
+    "ts_content_eng": "The golden carvings on the window look so cheerful. This is where the Precious One lives."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+   }
+  },
+  {
+   "id": 854711,
+   "start": "34.050",
+   "end": "56.230",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འབྲེལ་ཏེ་དཀའ་ལ་འབྲེལ་མེད་སྐྱིད་ལ། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས་ཤེས། །",
+    "ts_content_eng": "Going apart is hard, to stay together is such a nice feeling. The youthful Kuenzang knows how to walk."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+   }
+  },
+  {
+   "id": 854716,
+   "start": "56.230",
+   "end": "81.050",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "རབ་གསལ་ལ་དངུལ་གྱི་པ་ཏྲ་དགའ་བ་ལ། །སྭོ་དབང་ཆེན་བཞུགས་ས་སོང་དོ་དགའ་བ་ལ། །",
+    "ts_content_eng": "The silver carvings on the window look so cheerful. This is where the Powerful One lives."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+   }
+  },
+  {
+   "id": 854721,
+   "start": "81.050",
+   "end": "103.090",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འབྲེལ་ཏེ་དཀའ་ལ་འབྲེལ་མེད་སྐྱིད་ལ། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས་ཤེས། །",
+    "ts_content_eng": "Going apart is hard, to stay together is such a nice feeling.he youthful Kuenzang knows how to walk."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+   }
+  },
+  {
+   "id": 854726,
+   "start": "103.090",
+   "end": "126.130",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "རབ་གསལ་ལ་གཡུ་ཡི་པ་ཏྲ་དགའ་བ་ལ། །སྭོ་དྲིན་ཆེན་བཞུགས་ས་སོང་དོ་དགའ་བ་ལ། །",
+    "ts_content_eng": "The turquoise carving on the window looks so cheerful. This is where the Benevolent One resides."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+   }
+  },
+  {
+   "id": 854731,
+   "start": "126.130",
+   "end": "173.190",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འབྲེལ་ཏེ་དཀའ་ལ་འབྲེལ་མེད་སྐྱིད་ལ། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས་ཤེས། །",
+    "ts_content_eng": "Going apart is hard, to stay together is such a nice feeling. The youthful Kuenzang knows how to walk."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+   }
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/854706",
+   "entity_id": 854706,
+   "ss_language": "und",
+   "is_trid": 13836,
+   "fts_start": 9.29,
+   "fts_end": 34.05,
+   "fts_duration": 24.76,
+   "dzo_bod": "རབ་གསལ་ལ་གསེར་གྱི་ལ་པ་ཏྲ་ལ་དགའ་བ་ལ། །སྭོ་མཚན་ལྡན་བཞུགས་ས་སོང་དོ་དགའ་བ་ལ། །",
+   "ts_content_eng": "The golden carvings on the window look so cheerful. This is where the Precious One lives.",
+   "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+  },
+  {
+   "id": "f96eqj/tcu/854711",
+   "entity_id": 854711,
+   "ss_language": "und",
+   "is_trid": 13836,
+   "fts_start": 34.05,
+   "fts_end": 56.23,
+   "fts_duration": 22.18,
+   "dzo_bod": "འབྲེལ་ཏེ་དཀའ་ལ་འབྲེལ་མེད་སྐྱིད་ལ། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས་ཤེས། །",
+   "ts_content_eng": "Going apart is hard, to stay together is such a nice feeling. The youthful Kuenzang knows how to walk.",
+   "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+  },
+  {
+   "id": "f96eqj/tcu/854716",
+   "entity_id": 854716,
+   "ss_language": "und",
+   "is_trid": 13836,
+   "fts_start": 56.23,
+   "fts_end": 81.05,
+   "fts_duration": 24.82,
+   "dzo_bod": "རབ་གསལ་ལ་དངུལ་གྱི་པ་ཏྲ་དགའ་བ་ལ། །སྭོ་དབང་ཆེན་བཞུགས་ས་སོང་དོ་དགའ་བ་ལ། །",
+   "ts_content_eng": "The silver carvings on the window look so cheerful. This is where the Powerful One lives.",
+   "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+  },
+  {
+   "id": "f96eqj/tcu/854721",
+   "entity_id": 854721,
+   "ss_language": "und",
+   "is_trid": 13836,
+   "fts_start": 81.05,
+   "fts_end": 103.09,
+   "fts_duration": 22.04,
+   "dzo_bod": "འབྲེལ་ཏེ་དཀའ་ལ་འབྲེལ་མེད་སྐྱིད་ལ། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས་ཤེས། །",
+   "ts_content_eng": "Going apart is hard, to stay together is such a nice feeling.he youthful Kuenzang knows how to walk.",
+   "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+  },
+  {
+   "id": "f96eqj/tcu/854726",
+   "entity_id": 854726,
+   "ss_language": "und",
+   "is_trid": 13836,
+   "fts_start": 103.09,
+   "fts_end": 126.13,
+   "fts_duration": 23.04,
+   "dzo_bod": "རབ་གསལ་ལ་གཡུ་ཡི་པ་ཏྲ་དགའ་བ་ལ། །སྭོ་དྲིན་ཆེན་བཞུགས་ས་སོང་དོ་དགའ་བ་ལ། །",
+   "ts_content_eng": "The turquoise carving on the window looks so cheerful. This is where the Benevolent One resides.",
+   "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+  },
+  {
+   "id": "f96eqj/tcu/854731",
+   "entity_id": 854731,
+   "ss_language": "und",
+   "is_trid": 13836,
+   "fts_start": 126.13,
+   "fts_end": 173.19,
+   "fts_duration": 47.06,
+   "dzo_bod": "འབྲེལ་ཏེ་དཀའ་ལ་འབྲེལ་མེད་སྐྱིད་ལ། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས། །ཀུན་བཟང་གཞོན་པའི་འགྲོ་ཐང་ཤེས་ཤེས། །",
+   "ts_content_eng": "Going apart is hard, to stay together is such a nice feeling. The youthful Kuenzang knows how to walk.",
+   "ss_speaker_dzo": "དབྱངས་འཛོམས། Yangzom"
+  }
+ ]
+}

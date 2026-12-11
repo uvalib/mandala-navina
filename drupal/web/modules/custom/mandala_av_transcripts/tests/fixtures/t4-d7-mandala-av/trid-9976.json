@@ -1,0 +1,438 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 9976,
+  "source_format": "vtt",
+  "has_edits": false,
+  "tiers": [
+   "content_bod"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "content_bod"
+ ],
+ "units": [
+  {
+   "id": 713751,
+   "start": "9.067",
+   "end": "12.145",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཨ་རྩེད།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713756,
+   "start": "12.145",
+   "end": "17.570",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "རྩེ་ན་རྩེ་ན་ཡེད་ཡེ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713761,
+   "start": "17.570",
+   "end": "23.150",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "མགོ་ཡི་ཨ་ལོང་རྩེ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713766,
+   "start": "23.150",
+   "end": "27.521",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "མགོ་ཡི་ཝ་མོ་ལྡེམ་ལྡེམ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713771,
+   "start": "27.521",
+   "end": "30.415",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཤ་ལ་ཡུ་མོ་རྩེ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713776,
+   "start": "30.415",
+   "end": "33.024",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "གཅན་ཚའི་སིལ་ཏོག་ཟ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713781,
+   "start": "33.024",
+   "end": "38.080",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "སིལ་ཏོག་མངར་མོ་རེད།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713786,
+   "start": "38.080",
+   "end": "42.102",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཨ་རྩེད།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713791,
+   "start": "42.102",
+   "end": "46.802",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "རྩེ་ན་རྩེ་ན་ཡེད་ཡེ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713796,
+   "start": "46.802",
+   "end": "52.681",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "སྐེད་ཀྱི་ཨ་ལོང་རྩེ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713801,
+   "start": "52.681",
+   "end": "56.977",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "སྐེད་ཀྱི་སྐེད་དཀྲིས་ལྡེམ་ལྡེམ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713806,
+   "start": "56.977",
+   "end": "60.116",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཤ་ལ་ཡུ་མོ་རྩེ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713811,
+   "start": "60.116",
+   "end": "62.401",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "གཅན་ཚའི་སིལ་ཏོག་ཟ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713816,
+   "start": "62.401",
+   "end": "67.758",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "སིལ་ཏོག་མངར་མོ་རེད།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713821,
+   "start": "67.758",
+   "end": "71.476",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཨ་རྩེད།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713826,
+   "start": "71.476",
+   "end": "76.432",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "རྩེ་ན་རྩེ་ན་ཡེད་ཡེ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713831,
+   "start": "76.432",
+   "end": "82.091",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "རྐང་གི་ཨ་ལོང་རྩེ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713836,
+   "start": "82.091",
+   "end": "86.146",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "རྐང་གི་སག་ལྷམ་ཐག་ཐག"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713841,
+   "start": "86.146",
+   "end": "89.289",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཤ་ལ་ཡུ་མོ་རྩེ་ཡ།"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 713846,
+   "start": "91.827",
+   "end": "135.402",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "སིལ་ཏོག་མངར་མོ་རེད།"
+   },
+   "speakers": {}
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/713751",
+   "entity_id": 713751,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 9.067,
+   "fts_end": 12.145,
+   "fts_duration": 3.078,
+   "content_bod": "ཨ་རྩེད།"
+  },
+  {
+   "id": "f96eqj/tcu/713756",
+   "entity_id": 713756,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 12.145,
+   "fts_end": 17.57,
+   "fts_duration": 5.425,
+   "content_bod": "རྩེ་ན་རྩེ་ན་ཡེད་ཡེ།"
+  },
+  {
+   "id": "f96eqj/tcu/713761",
+   "entity_id": 713761,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 17.57,
+   "fts_end": 23.15,
+   "fts_duration": 5.58,
+   "content_bod": "མགོ་ཡི་ཨ་ལོང་རྩེ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713766",
+   "entity_id": 713766,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 23.15,
+   "fts_end": 27.521,
+   "fts_duration": 4.371,
+   "content_bod": "མགོ་ཡི་ཝ་མོ་ལྡེམ་ལྡེམ།"
+  },
+  {
+   "id": "f96eqj/tcu/713771",
+   "entity_id": 713771,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 27.521,
+   "fts_end": 30.415,
+   "fts_duration": 2.894,
+   "content_bod": "ཤ་ལ་ཡུ་མོ་རྩེ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713776",
+   "entity_id": 713776,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 30.415,
+   "fts_end": 33.024,
+   "fts_duration": 2.609,
+   "content_bod": "གཅན་ཚའི་སིལ་ཏོག་ཟ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713781",
+   "entity_id": 713781,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 33.024,
+   "fts_end": 38.08,
+   "fts_duration": 5.056,
+   "content_bod": "སིལ་ཏོག་མངར་མོ་རེད།"
+  },
+  {
+   "id": "f96eqj/tcu/713786",
+   "entity_id": 713786,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 38.08,
+   "fts_end": 42.102,
+   "fts_duration": 4.022,
+   "content_bod": "ཨ་རྩེད།"
+  },
+  {
+   "id": "f96eqj/tcu/713791",
+   "entity_id": 713791,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 42.102,
+   "fts_end": 46.802,
+   "fts_duration": 4.7,
+   "content_bod": "རྩེ་ན་རྩེ་ན་ཡེད་ཡེ།"
+  },
+  {
+   "id": "f96eqj/tcu/713796",
+   "entity_id": 713796,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 46.802,
+   "fts_end": 52.681,
+   "fts_duration": 5.879,
+   "content_bod": "སྐེད་ཀྱི་ཨ་ལོང་རྩེ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713801",
+   "entity_id": 713801,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 52.681,
+   "fts_end": 56.977,
+   "fts_duration": 4.296,
+   "content_bod": "སྐེད་ཀྱི་སྐེད་དཀྲིས་ལྡེམ་ལྡེམ།"
+  },
+  {
+   "id": "f96eqj/tcu/713806",
+   "entity_id": 713806,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 56.977,
+   "fts_end": 60.116,
+   "fts_duration": 3.139,
+   "content_bod": "ཤ་ལ་ཡུ་མོ་རྩེ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713811",
+   "entity_id": 713811,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 60.116,
+   "fts_end": 62.401,
+   "fts_duration": 2.285,
+   "content_bod": "གཅན་ཚའི་སིལ་ཏོག་ཟ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713816",
+   "entity_id": 713816,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 62.401,
+   "fts_end": 67.758,
+   "fts_duration": 5.357,
+   "content_bod": "སིལ་ཏོག་མངར་མོ་རེད།"
+  },
+  {
+   "id": "f96eqj/tcu/713821",
+   "entity_id": 713821,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 67.758,
+   "fts_end": 71.476,
+   "fts_duration": 3.718,
+   "content_bod": "ཨ་རྩེད།"
+  },
+  {
+   "id": "f96eqj/tcu/713826",
+   "entity_id": 713826,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 71.476,
+   "fts_end": 76.432,
+   "fts_duration": 4.956,
+   "content_bod": "རྩེ་ན་རྩེ་ན་ཡེད་ཡེ།"
+  },
+  {
+   "id": "f96eqj/tcu/713831",
+   "entity_id": 713831,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 76.432,
+   "fts_end": 82.091,
+   "fts_duration": 5.659,
+   "content_bod": "རྐང་གི་ཨ་ལོང་རྩེ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713836",
+   "entity_id": 713836,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 82.091,
+   "fts_end": 86.146,
+   "fts_duration": 4.055,
+   "content_bod": "རྐང་གི་སག་ལྷམ་ཐག་ཐག"
+  },
+  {
+   "id": "f96eqj/tcu/713841",
+   "entity_id": 713841,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 86.146,
+   "fts_end": 89.289,
+   "fts_duration": 3.143,
+   "content_bod": "ཤ་ལ་ཡུ་མོ་རྩེ་ཡ།"
+  },
+  {
+   "id": "f96eqj/tcu/713846",
+   "entity_id": 713846,
+   "ss_language": "und",
+   "is_trid": 9976,
+   "fts_start": 91.827,
+   "fts_end": 135.402,
+   "fts_duration": 43.575,
+   "content_bod": "སིལ་ཏོག་མངར་མོ་རེད།"
+  }
+ ]
+}

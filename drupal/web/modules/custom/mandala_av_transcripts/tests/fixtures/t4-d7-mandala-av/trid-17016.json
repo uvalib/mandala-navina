@@ -1,0 +1,794 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 17016,
+  "source_format": "vtt",
+  "has_edits": false,
+  "tiers": [
+   "dzo_bod",
+   "ts_content_xkf"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "dzo_bod",
+  "ts_content_xkf"
+ ],
+ "units": [
+  {
+   "id": 916051,
+   "start": "11.128",
+   "end": "33.493",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དང་ཕུགས་ཨ་པ་གཅིག་དང་ ཨམ་གཅིག་ བུམོ་གཅིག་སྡོད་སྡོདཔ་མས། བུམོ་གཅིག་སྐྱེས་ཞིནམ་ལས་ ད་རུང་དེའི་ཤུལ་ལས་ ཨའི་གི་ཕོཝ་ནང་ སྐྱེས་ནི་ཡོདཔ་མས། དེ་ལས་ ཨའི་ཉི་མ་ སྦང་ཆང་བཙོ་བཙོཝ་མས། ཆང་བཙོ་སྟེ་ ཨ་པ་དེ་ སྦང་ཆང་སྤུར་ནིའི་དོན་ལུ་ ཤིང་གི་ཤོམ་འདབ་བཏོག་པར་བཏང་བཏངམ་མས།",
+    "ts_content_xkf": "Long ago there lived a father, mother and a daughter. She gave birth to a girl and she was pragnant. Then mother was making \"bang chang\" [a kind of home-brewed wine]. The father went to collect leafs to cover the wine."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916056,
+   "start": "33.493",
+   "end": "54.557",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཤོམ་འདབ་བཏོག་པར་སོང་སྟེ་ ཨ་པ་འདབ་མ་གི་ ཤིང་གུ་འཛེགས་ཏེ་ ཤིང་གུ་ལས་བུད་དེ་ ཤི་ཤིཝ་མས་ཏེ་ ཨ་པ་བྱག་གི་འོག་ལས་མར་བུད་དེ་ དེ་ལས་ ཨའི་ཨ་ལོ་སྐྱེས་ནི་སྦེ་ ན་ཟུག་རྐྱབ་སྟེ་ དྲེགས་ར་མ་ཚུགས་པར་ ཨའི་དེནི་ཤི་ར་ཤི་དོཝ་མས་ཏེ།",
+    "ts_content_xkf": "Went to collect the leafs and he climbed on the leafy tree, he falled from the tree and died. Then mother can't bear the pain of delivery and went dying."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916061,
+   "start": "54.557",
+   "end": "70.893",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་བསྒང་ སླབ་སླབ་མས་ ཨའེ་ ང་ཤི་དོ་ ཨ་པ་འབོ་བར་འགྱོ་གནང་ཇོག་དཱན་ཟེར་ སླབ་སླབ་མས། དང་ཕུགས་འབདན་ ཇོག་དཱན་ཟེར་ སླབ་འོང་མེན་ན་བུམོ་ལུ་ བུམོ་ཨ་པ་འབོ་བར་འགྱོཝ་ད་ ང་ཤི་ར་ ཤི་ནི་མས་ཟེར་སླབ་སྟེ་ དེ་ལས་ བུམོ་འགྱོ་འགྱོཝ་མས་ཏེ།",
+    "ts_content_xkf": "that time mother told that, \"I am about to die, go and call father? Jodha.\" Long ago jodha meant to daugher. Then the daugher went to call father."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916066,
+   "start": "70.893",
+   "end": "91.760",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཨ་པ་་་ཨའི་ནཝ་མས་ལོ་ཤོག། ཨའི་ནཝ་མས་ཤོག་ཟེར་ སྐད་རྐྱབ་སྟེ་ར་ སྡོད་སྡོདཔ་མས་ བུམོ་གིས་ ཤིང་གི་རྩ་བར་སོང་ཞིནམ་ལས་ ཨ་པ་ཤོག་ ཨའི་ཤི་ནི་མས་ཤོག་ཟེར་ སྐད་རྐྱབ་སྟེ་སྡོདཔ་ད་ ལྟ་མ་འབདཝ་ད་ མར་ལས་འོང་དོ་མས་ཏེ་ ཨ་པ་དེ།",
+    "ts_content_xkf": "Apa.... mother was sick. come mother was sick, she shouted and called father. She went near the tree and said come Apa... mother was dying, after sometime father was coming form down."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916071,
+   "start": "91.760",
+   "end": "110.193",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "གནམ་མ་སྲོ་ཚུན་ཚོད་ ཨ་པ་ལུ་ སྐད་རྐྱབ་སྟེ་ར་ སྡོད་སྡོདཔ་མས་བུམོ་གིས་ ཨ་པ་ར་ཟེར་ དེ་གི་ཤུལ་ལས་ ཨ་པ་དེནི་ རོ་ལོང་དོཝ་མས་ཏེ་ ཨ་པ་རོ་ལོང་སྟེ་ ཨུ་འུ་་་་ཇོག་དཱན་ཨུ་འུ་་་་ ད་འོང་དོ་སྨ་རེ་འོང་དོ་ང་ཟེར་ སླབ་མས་ལོ། དེ་ལས་ ད་འབདན་ ཨ་པ་ཤི་ཤིཝ་ར་ཨིན་པས་སྨ་རེ་ཟེར།",
+    "ts_content_xkf": "Untill nigth she stayed calling father, After a while, father was saying that \"Auu...Jodha Auu..\" i am coming. Then she thought that the father was also dead."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916076,
+   "start": "110.193",
+   "end": "122.427",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "རོ་ལོང་ལོངམ་ར་ཨིན་པས་སྨ་རེ་ཟེར་ བྱོག་ནུག་ཏེ་ བུམོ་དེ་ ཁྱིམ་ནང་ལྷོདཔ་ད་ ད་རུང་ ཨའི་ཡང་གྱོང་སོང་ནུག་ལོ། ཨ་ལོ་ཕོཝ་ནང་སྦེ་ར་ ཨའི་ཤི་སྟེ་ དེ་ལས་ ག་དེ་སྦེ་འབད་ན་ང་ཟེར། ཨ་པ་དང་ ཨའི་གཉིས་ཆ་ར་ རོ་ལོང་མི་གི་ བརྒྱུད་པ་སྡོད་སྡོདཔ་མས་ཏེ།",
+    "ts_content_xkf": "Then she ran away thinking that it was really a vampire and when she reached home, she found out that her mother also dead. As both father and mother had been lineage of vampire, she was left behind not known what to do."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916081,
+   "start": "122.427",
+   "end": "152.753",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ད་ག་དེ་སྦེ་འབད་ནི་ཨིན་ན་ང་ཟེར་ ཡར་ཁྱིམ་ཐོག་གུར་འཛེགས་ཞིནམ་ལས་ ཡུ་བ་ཟེར་ འབྲུ་སྣ་ཚུ་བཙུགས་སའི་ ཚར་ལས་བཟོ་བའི་ ཧོད་དགུ་རྩིག་རྩིགཔ་གི་ནང་འཛུལ་ཏེ་སྡོད་སྡོད་མས། དེ་ལས་ ལྟ་མ་འབདཝ་ད་ ལྷོད་ཅི་ལོ་མས་ ཨ་པ་ལྷོད་དེ་ ཨའི་ལྷོང་ཡི་ལོ་མས། དེ་ལས་ ཨ་པ་དང ་ཨའི་གཉིས་ཆ་ར་ རོ་ལོང་ཡི་ལོ་མས།",
+    "ts_content_xkf": "Then she was left not known what to do and finally she made a mind to climb on the roof where she hide herself inside the pile of nine containers made of cane where people used to store grains in olden days. Then later on she found out that father was waking the dead body of mother after his arrival where both father and mother got awake."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916086,
+   "start": "152.753",
+   "end": "176.890",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "རོ་ལོང་སྟེ་ ཧེ་མ་ར་ ཁོང་ར་གཉིས་འཐབ་ཅི་ལོ་མས། ལྟ་མ་འབདཝ་ད་ མོ་འཚོལཝ་མས་ལོ་མས། ར་ཀ་ར་ཀ་བཏང་འཚོལཝ་མས་ལོ་མས། ཡུདཔ་ཅིག་ལས་ མོ་ཨ་ནཱ་ ཡུ་བའི་ནང་ཡོདཔ་ཤེས་ནུག་ལོ། འཛུལ་ཡོདཔ་ཤེས་ཞིནམ་ལས་ ཨ་པ་གིས་ ལོག་ཅིག་ཁར་ལས་དང་ ཨའི་གི་ལོག་ཅིག་ཁར་ལས་ བྲཱད་བྲཱད་བཏང་ཡུ་བ་དེ་ སྤེད་སྤེདཔ་མས་ཏེ།",
+    "ts_content_xkf": "After their wake, fisrtly there was fight between them and later on they started to search for her with the sound \"RAKA RAKA\" being produced. Within no time, father knew that she was hiding here inside the pile of container and they started to break the container with father from one side and mother from other side with the sound \"DRED DRED\" being produced."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916091,
+   "start": "176.890",
+   "end": "195.715",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཡུ་བ་དེ་བྲཱད་བྲཱད་བཏང་སྤེདཔ་ད་ ཞག་གཅིག་ཀྱི་རིང་ དྲོ་པ་ཆུ་ཚོད་གསུམ་ལུ་ བྱ་པོད་འབོཔ་མས་མེན་ན་ཏེ་ བླ་མ་མཁྱེན་ནོ་ བྱ་པོད་འབོ་བཅུག་ཤིག་ཟེར་ སྨོན་ལམ་བཏབ་སྟེ་ར་ སྡོད་སྡོདཔ་མས་ཏེ་བུམོ་དེ་ ལྟ་མ་འབདཝ་ད་ བྱ་པོད་འབོ་ཡི་ཟེརཝ་མས་ལོ།",
+    "ts_content_xkf": "It took whole night to break the container and even the rooster had crown at around three o'clock in the morning as per the wish and pray of daughter."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916096,
+   "start": "195.715",
+   "end": "207.497",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་བསྒང་ ཡུ་བ་ཕུད་རྡོག་གཅིག་རྐྱངམ་གཅིག་གུ་བཀལ་ནུག་ལོ་ཏེ་ དེ་བསྒང་ བུམ་ཐང་ཁ་རི་པོར་ཅོད་ལ་ཟེར་ ཨ་པ་དང་ ཨའི་ར་ལང་རོ་ལང་བཏང་ ཤི་སོང་ཡི་ལོ་ བྱ་པོད་ལུ་ སླབ་སླབ་མས་ཏེ་ བུམོ་བའཟ་ནི་མ་འཐོབ་ཟེར།",
+    "ts_content_xkf": "At that moment, the container was left with only one. By that time, both father and mother died when rooster has crown and they blamed for the rooster as they could not eat their daughter."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916101,
+   "start": "207.497",
+   "end": "226.223",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་ལས་ གནམ་ཤར་དཀརཝ་ཅིག་ སྐུདཔ་གཅིག་དང་ གྱི་ཅུ་གཅིག་འབག་ བྱ་པོད་ཨེ་ཙི་འོག་བཙུགས་སྦེ་ འགྱོ་ཡི་ལོ་སྟེ་བུམོ་དེ་ ཁྱིམ་ཚང་ཟེརཝ་ག་ཏེ་ཡང་མེདཔ་མས་ཏེ་ ལམ་འཐག་རིང་སར་ཨིན་པས་ཏེ་ མ་པ་ལས་ ཞག་ཉལ་ཡི་ཉལ་ཡི་ འགྱོ་དགོ་པའི་ལམ་ཁར།",
+    "ts_content_xkf": "As soon as the dawn breaks, she ran away from the place carrying one thread and one knife with rooster under armpit to faraway place where there is no neighbour and it has to go with holding night on the way."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916106,
+   "start": "226.223",
+   "end": "244.125",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "སོང་ཞིནམ་ལས་ ཕར་ལྷོདཔ་ད་ གནམ་སྲོ་སོང་ནུག་ད་རུང་ མོ་ག་ཏེ་ཡང་ ཉལ་མ་ཤེས་པར་ དེ་ལས་ རྡོ་ཕུག་ཅིག་གི་ནང་ན་འཛུལ་ཞིནམ་ལས་ ཉལ་ཉལཝ་ཨིན་ལོ་ཞག་གཅིག་ མེན་ཚར་གཅིག་ མོ་ཤིང་གུ་འཛེགས་ཏེ་ ཉལ་ཉལཝ་ཨིན་ལོ།",
+    "ts_content_xkf": "When she reached there, the night falls and she slept one night inside the cave after not known where to sleep. Once she slept on the tree."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916111,
+   "start": "244.125",
+   "end": "271.018",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཤིང་གུ་འཛེགས་ཉལ་ཏེ་ ཞག་གཉིས་ལུས་ལུསཔ་མས་ཏེ་ལམ་ཁར་ དེ་ལས་ མའུ་ལ་ཤིང་གུ་འཛེགས་ཏེ་ པགས་ཀོ་དེ་གྱི་ཅུ་གི་སྦེ་ ཤུབས་ཅི་ཤུབས་ཅི་ར་ ཧིང་སང་ས་སྦེ་ བཟོ་བཞག་བཞགཔ་མས་ཏེ་ མོ་གནམ་ཁར་འཛེགས་ཞིནམ་ལས་ དེ་ལས་ ལྟ་མ་ཁམས་ཅིག་ཁར་ ལྷོད་ཅི་ཟེརཝ་མས། དྲིམ་ཧུམ་ཅི་ ཧུམ་ཅི་ ཧུམ་ཅི་ར།",
+    "ts_content_xkf": "On her way, she left two nights on the tree and she peel off all the barks of the tree where she made it clean. Later on, after she climbed high, there arrived with sniffing."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916116,
+   "start": "271.018",
+   "end": "287.628",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ལྷོད་དེ་ ཨ་ཙི་ཅིག་ཁར་ལས་ ཧེ་མ་ར་ ཨ་པ་འཛེགསཔ་མས་ཟེརཝ་མས་ལོ་ ཡར་འཛེགསཔ་ད་ར་ མར་བབས་འགྱོཝ་མས་ལོ་ འགྱེལ་ཏ་རྐྱབ་དོཝ་མས་ཏེ་ མའུ་ལ་ཤིང་གི་ཤུགས་སྦེ་ར་ འགྱེལ་ཏ་རྐྱབ་འོང་སྦ་ དེ་ལས་ ཨའི་འཛེགསཔ་མས་ཟེརཝ་མས་ལོ། ད་རུང་མར་ བུད་འགྱོ་འགྱོཝ་མས་ད་རུང་།",
+    "ts_content_xkf": "Moment they arrived, father started to climb first and as soon as he climb he falls down by slipping as the trr itself is slippery. Then mother started climb and she too falls down as soon as she climbed."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916121,
+   "start": "287.628",
+   "end": "302.163",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཨ་པ་འཛེགསཔ་མས་ལོ་ དེ་ལས་ ཨ་མ་ཡང་འཛེགས་ ཡར་འཛེགས་ཅི་ར་སྡོད་དོ་མས་ཏེ་ ཞག་གཅིག་ར་སྡོད་སྡོདཔ་མས་ཏེ་ ཤིང་གི་རྩ་བ་ དེ་ལས་ བུམོ་དེནི་ཤིང་གི་ཐོག་ཁར་ཡོད་དོ་མས་ཏེ་ འདྲོག་ཡི་འདྲོག་ཡི་ར་ དེ་ལས་ པེང་པ་ཡུ་རུང་ པེང་པ་ཡུ་རུང་ཟེར་ སྐད་རྐྱབ་རྐྱབ་མས་ཏེ།",
+    "ts_content_xkf": "Then both father and mother started to climb where it took whole night and finally the birds started to chirp with the sound \"PING PING\""
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916126,
+   "start": "302.163",
+   "end": "319.945",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "པེང་པ་ཡུ་རུང་ཡང་ སྐད་རྐྱབ་མས་ལོ། ཨ་པ་དང་ཨའི་ཟེར་ སླབ་སླབ་མས་ བུམོ་གིས་ དང་ཕུགས་ དུས་ཚོད་ཅིག་གི་ བྱ་ཨིན་པས་སྨ་རེ་ཇོག་དཱན་ཟེརཝ་མས་ལོ་ ཨ་པ་དང་ཨའི་གིས་ ད་རུང་ ལྟ་མ་ཨ་ཙི་ཅིག་ལས་ མག་པའི་ཀ་ཀུ་ཟེར་ སྐད་རྐྱབ་མས་ལོ། མག་པ་ཀ་ཀུ་ཡང་སྐད་རྐྱབ་མས་ ཨ་པ་དང་ཨའི་ཟེར་ སླབ་དོ་མས་ ད་རུང་བུམོ་གིས་ ཕངས་སི་སི་བཟོ་ཞིནམ་ལས།",
+    "ts_content_xkf": "When the daughter said to her father and mother that, even the bird called \"PING PA YU RUNG\" is chirping, but they replied: it's a olden days' bird. Again later on, a bird called \"MAK PAI KAKONG\" chirps and she inquired in same way as before in a decent way."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916131,
+   "start": "319.945",
+   "end": "339.215",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་འབདཝ་ད་ དང་ཕུགས་ དུས་ཚོད་ཅིག་གི་ བྱ་ཨིན་པས་ ཇོག་དཱན་ཟེརཝ་མས་ལོ། དེ་ལས་ དྲོ་པ་གནམ་ཤར་དཀར་ནི་འབད་བའི་བསྒང་ལསནི་ ཤིང་པགས་ཀོ་ཤུབས་ཤུབས་དེ་ཡང་ སྐམ་སྐམ་མས་ཏེ་ སྐམ་ཏེ་འཛེགས་ཚུགས་ནི་འབད་དོ་མས་ཏེ་ ཆུ་དག་སྟེ་ དེ་ལས་ འཛེགས་ཚུགས་ནི་ཚུགས་ནི་ར་འབདཝ་ད་ལུ།",
+    "ts_content_xkf": "Again they replied that, it's a bird of olden days JOKDHENMO. When it's about to breaks the dawn, the wtaer of the tree dried up and they were about to climb the tree."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916136,
+   "start": "339.215",
+   "end": "348.130",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "བྱ་པོད་ཀོང་བཏང་འབོ་ཡི་ཟེརཝ་མས། མོ་རའི་ལག་པར་ལས་ དེ་ལས་ བྱ་པོད་འབོཔ་ད་ བུམ་ཐང་ཁ་རི་པོར་ཅོད་ལ་ཟེར་ སླབ་སྟེ་ ཤིང་གི་རྩ་བར་ར་ ར་ལང་རོ་ལོང་བཏང་ཤི་སྟེ་ ལུས་ལུསཝ་མས་ཏེ་ ད་རུང་ ཨ་པ་དང་ ཨའི་གཉིས།",
+    "ts_content_xkf": "The rooster that she was carrying with her started to crawn. When the rooster crawn, again both her father and mother left death under the tree."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916146,
+   "start": "348.130",
+   "end": "351.917",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་ལས་ མར་ས་ཁར་བབས་ཞིནམ་ལས་ འགྱོ་འགྱོཝ་མས་ཏེ་ བུམོ་དེ།",
+    "ts_content_xkf": "Then, she fall from the tree and went from the place."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916161,
+   "start": "351.917",
+   "end": "353.223",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ག་ཅི་ཨིན་ན་བུམ་ཐང་ཁ་རི་ཟེར?",
+    "ts_content_xkf": "What is mean by \"BUMTHANGKHARI\" ?"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཞིབ་འཚོལ་པ་ཡེ་ཤེས་དབང་ཕྱུག་",
+    "ss_speaker_xkf": "Researcher Yeshi Wangchuk"
+   }
+  },
+  {
+   "id": 916166,
+   "start": "353.223",
+   "end": "370.625",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ག་ཅི་བུམ་ཐང་ཁ་རི་པོ་ཅོད་ལ་ཨིན་ན་ མ་ཤེས་ཏེ་ བྱ་པོད་ལུ་ སླབ་དོ་འདྲས་མེན་ན་ཏེ་ རྩིགཔ་ཟ་སྟེ་ དེ་ལས་ ཨ་པ་དང་ ཨའི་ཤི་སྟེ་ལུས་ བུམོ་འདི་འགྱོ་འགྱོཝ་མས་ཏེ་ སོང་ཞིནམ་ལས་ ཕར་་་་་ལྷོདཔ་ད་ལུསན་ ད་རུང་ གཡུས་ཁ་ལྷོད་མ་ཚུགས་པས། བླ་མ་མཁྱེན་ནོ་གཡུས་ཁ་ལྷོད་མ་ཚུགས་པར་།",
+    "ts_content_xkf": "I don't know what is the actual meaning on \"BUMTHANGKHARI\" but I guess it's refering to rooster. As father and mother was left death, she kept on going with her anger but she could not reached to the village. She took refuge to god as she could not get to the village."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916176,
+   "start": "370.625",
+   "end": "382.423",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ག་ཏེ་ཡང་ ཉལ་མ་ཤེས་པར་ རྡོ་གི་དོང་ཅིག་གི་སྦུག་ལུ་འཛུལ་ཞིནམ་ལས་ ཉལ་སྡོད་ནུག་ལོ་ མོ་གིས་ དེ་བསྒང་ ལོག་ཅིག་ཁར་ལས་ ཨ་པ་གིས་ ལྕེ་གིས་བལྡགཝ་མས་ལོ། ལོག་ཅིག་ཁར་ལས་ ཨའི་གིས་ ལྕེ་གིས་བལྡགཝ་མས་ལོ་རྡོ་དེནི་ ལྟ་མ་ཕྱི་རུ་ ཁམས་ཅིག་ཁར་ལུནི་ལྷོད་ནུག་ལོ་ ཨ་པ་དང་ཨའི་གཉིས།",
+    "ts_content_xkf": "As she could not made to the village, she did  not know where to sleep and finally she slept inside the hole of stone. That time, she saw that father was leaking one side of the hole and mother from other side. Later both father and mother arrived there."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916186,
+   "start": "382.423",
+   "end": "398.862",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཕར་ཨ་པ་གིས་ལོག་ཅིག་ལས་སེབ་སེབ་ ཨའི་གིས་ལོག་ཅིག་ལས་ སེབ་སེབ་བཏང་ རྡོ་ར་འབད་རུང་ ལྕེ་བལྡགཝ་མས་ལོ་མེན་ན་ ཤ་ཁྲག་ཕུང་པོ་མེད་ནི་དེ་གིས་ འདྲེ་ལུ་བསྒྱུར་ཚར་ཚརཝ་འབད་ནི་དེ་གིས་ དེ་ལས་ བལྡགཝ་མས་ལོ་ཏེ་ རྡོ་ཡང་ལྕེ་གིས་བལྡག་ཡི་ར།",
+    "ts_content_xkf": "Father from one side and mother from other side kept on leaking the stone, because they are no more made of flesh as they have already turned into monster."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916196,
+   "start": "398.862",
+   "end": "413.698",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་ལས་ མོ་འདྲོག་སྟེ་ ཤི་ར་ཤི་དོཝ་མས་ཏེ་ བྱ་པོད་འབོ་བཅུག་ཤིག་ བྱ་པོད་འབོ་བཅུག་ཤིག་ཟེར་ སྨོན་ལམ་བཏབ་སྡོད་སྡོདཔ་མས་ཏེ་ དེ་འབདཝ་ད་ བྱ་པོད་མ་འབོ་བའི་ཧེ་མ་ར་ ཨ་པ་གིས་ བུམོ་གི་ བཟའ་ལྟབ་ལོག་ཅིག་ལེབ་བཏང་ བཏོག་འབག་འགྱོ་འགྱོཝ་ཨིན་ལོ།",
+    "ts_content_xkf": "Then she thought that, now she is going to die and she started to frighten more. Then she pray for her rooster to crow, but before the rooster crow, father had already cut and taken her one side of the cheek."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916206,
+   "start": "413.698",
+   "end": "0.000",
+   "end_original": null,
+   "timecode_status": "inverted",
+   "tiers": {
+    "dzo_bod": "ཆོས་འཛོམས་",
+    "ts_content_xkf": "Chozom:"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 916216,
+   "start": "0.000",
+   "end": "422.768",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་བསྒང་ ཀྲིག་ཀྲི་བྱ་པོད་ཏོང་བཏང་འབོ་འབོཔ་ཨིན་ལོ། དེ་བསྒང་ ཨ་པ་དང་ ཨའི་དེ་ བུམ་ཐང་ཁ་རི་པོར་ཅོད་ལ་ཟེར་ ད་རུང་ར་ལང་རོ་ལང་བཏང་ ཤི་སྟེ་ལུས་ལུསཔ་ཨིན་ལོ།",
+    "ts_content_xkf": "Interviewer:    Exactly at that time, the rooster crowed and again both father and mother left death in the place."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 916226,
+   "start": "422.768",
+   "end": "448.760",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དེ་ལས་ བུམོ་དེ་ ལོངམ་ཅིག་འགྱོ་འགྱོཝ་མས་ཏེ་ ད་རུང་ཐོནམ་ཅིག་འགྱོཝ་ད་ ཕྱི་རུ་འབདཝ་ད་ གཡུས་ཁར་ལྷོད་དེ་ དེ་ལས་ གཡུས་ཅིག་གི་ནང་ ལྷོད་དེ་ རོགས་ཀྱིས་ ཕྱི་རུ་བུམོ་འབད་སར་འོང་ར་འོང་ཟེར་ དེ་ལས་ བུམོ་དེ་ ཨིབ་བཞག་ཞིནམ་ལས།",
+    "ts_content_xkf": "Then she went again as soon as she wake and finally she reached to the village when the dusk falls. She was kept hiding by her friends thinking that they are going to come in search of her."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  },
+  {
+   "id": 916236,
+   "start": "448.760",
+   "end": "185.292",
+   "end_original": null,
+   "timecode_status": "inverted",
+   "tiers": {
+    "dzo_bod": "ཁྱིམ་ཅིག་ནང་འཛུལ་བཅུག་སྟེ་ དེ་ལས་ སྒོ་སྒྲིང་སྒྲིང་བསྡམས་ཞིན་ན་ ཁྱིམ་དང་སྦྲགས་ཏེ་ག་ར་མེ་བཏང་ད་ནུག་ཏེ་ དེ་ལས་ རྐྱངམ་ཅིག་བུམོ་དེ་ བློ་བདེ་ཏོག་ཏོ་སྦེ་ ཐལ་ཐལཝ་མས་ཏེ་ དེ་ལས ་དེམ་ཅིག་སྦེ་རྫོགས་ནུག་ དང་ཕུའི་གཏམ་ ད་ལྟོ་སྲུང་།",
+    "ts_content_xkf": "They are let to enter in one of the house and they are being locked tightly from outside where finally set to the fire including the house. From that moment only, she could live peacefully."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "ཆོས་འཛོམས་",
+    "ss_speaker_xkf": "Chozom"
+   }
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/916051",
+   "entity_id": 916051,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 11.128,
+   "fts_end": 33.493,
+   "fts_duration": 22.365,
+   "dzo_bod": "དང་ཕུགས་ཨ་པ་གཅིག་དང་ ཨམ་གཅིག་ བུམོ་གཅིག་སྡོད་སྡོདཔ་མས། བུམོ་གཅིག་སྐྱེས་ཞིནམ་ལས་ ད་རུང་དེའི་ཤུལ་ལས་ ཨའི་གི་ཕོཝ་ནང་ སྐྱེས་ནི་ཡོདཔ་མས། དེ་ལས་ ཨའི་ཉི་མ་ སྦང་ཆང་བཙོ་བཙོཝ་མས། ཆང་བཙོ་སྟེ་ ཨ་པ་དེ་ སྦང་ཆང་སྤུར་ནིའི་དོན་ལུ་ ཤིང་གི་ཤོམ་འདབ་བཏོག་པར་བཏང་བཏངམ་མས།",
+   "ts_content_xkf": "Long ago there lived a father, mother and a daughter. She gave birth to a girl and she was pragnant. Then mother was making \"bang chang\" [a kind of home-brewed wine]. The father went to collect leafs to cover the wine.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916056",
+   "entity_id": 916056,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 33.493,
+   "fts_end": 54.557,
+   "fts_duration": 21.064,
+   "dzo_bod": "ཤོམ་འདབ་བཏོག་པར་སོང་སྟེ་ ཨ་པ་འདབ་མ་གི་ ཤིང་གུ་འཛེགས་ཏེ་ ཤིང་གུ་ལས་བུད་དེ་ ཤི་ཤིཝ་མས་ཏེ་ ཨ་པ་བྱག་གི་འོག་ལས་མར་བུད་དེ་ དེ་ལས་ ཨའི་ཨ་ལོ་སྐྱེས་ནི་སྦེ་ ན་ཟུག་རྐྱབ་སྟེ་ དྲེགས་ར་མ་ཚུགས་པར་ ཨའི་དེནི་ཤི་ར་ཤི་དོཝ་མས་ཏེ།",
+   "ts_content_xkf": "Went to collect the leafs and he climbed on the leafy tree, he falled from the tree and died. Then mother can't bear the pain of delivery and went dying.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916061",
+   "entity_id": 916061,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 54.557,
+   "fts_end": 70.893,
+   "fts_duration": 16.336,
+   "dzo_bod": "དེ་བསྒང་ སླབ་སླབ་མས་ ཨའེ་ ང་ཤི་དོ་ ཨ་པ་འབོ་བར་འགྱོ་གནང་ཇོག་དཱན་ཟེར་ སླབ་སླབ་མས། དང་ཕུགས་འབདན་ ཇོག་དཱན་ཟེར་ སླབ་འོང་མེན་ན་བུམོ་ལུ་ བུམོ་ཨ་པ་འབོ་བར་འགྱོཝ་ད་ ང་ཤི་ར་ ཤི་ནི་མས་ཟེར་སླབ་སྟེ་ དེ་ལས་ བུམོ་འགྱོ་འགྱོཝ་མས་ཏེ།",
+   "ts_content_xkf": "that time mother told that, \"I am about to die, go and call father? Jodha.\" Long ago jodha meant to daugher. Then the daugher went to call father.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916066",
+   "entity_id": 916066,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 70.893,
+   "fts_end": 91.76,
+   "fts_duration": 20.867,
+   "dzo_bod": "ཨ་པ་་་ཨའི་ནཝ་མས་ལོ་ཤོག། ཨའི་ནཝ་མས་ཤོག་ཟེར་ སྐད་རྐྱབ་སྟེ་ར་ སྡོད་སྡོདཔ་མས་ བུམོ་གིས་ ཤིང་གི་རྩ་བར་སོང་ཞིནམ་ལས་ ཨ་པ་ཤོག་ ཨའི་ཤི་ནི་མས་ཤོག་ཟེར་ སྐད་རྐྱབ་སྟེ་སྡོདཔ་ད་ ལྟ་མ་འབདཝ་ད་ མར་ལས་འོང་དོ་མས་ཏེ་ ཨ་པ་དེ།",
+   "ts_content_xkf": "Apa.... mother was sick. come mother was sick, she shouted and called father. She went near the tree and said come Apa... mother was dying, after sometime father was coming form down.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916071",
+   "entity_id": 916071,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 91.76,
+   "fts_end": 110.193,
+   "fts_duration": 18.433,
+   "dzo_bod": "གནམ་མ་སྲོ་ཚུན་ཚོད་ ཨ་པ་ལུ་ སྐད་རྐྱབ་སྟེ་ར་ སྡོད་སྡོདཔ་མས་བུམོ་གིས་ ཨ་པ་ར་ཟེར་ དེ་གི་ཤུལ་ལས་ ཨ་པ་དེནི་ རོ་ལོང་དོཝ་མས་ཏེ་ ཨ་པ་རོ་ལོང་སྟེ་ ཨུ་འུ་་་་ཇོག་དཱན་ཨུ་འུ་་་་ ད་འོང་དོ་སྨ་རེ་འོང་དོ་ང་ཟེར་ སླབ་མས་ལོ། དེ་ལས་ ད་འབདན་ ཨ་པ་ཤི་ཤིཝ་ར་ཨིན་པས་སྨ་རེ་ཟེར།",
+   "ts_content_xkf": "Untill nigth she stayed calling father, After a while, father was saying that \"Auu...Jodha Auu..\" i am coming. Then she thought that the father was also dead.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916076",
+   "entity_id": 916076,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 110.193,
+   "fts_end": 122.427,
+   "fts_duration": 12.234,
+   "dzo_bod": "རོ་ལོང་ལོངམ་ར་ཨིན་པས་སྨ་རེ་ཟེར་ བྱོག་ནུག་ཏེ་ བུམོ་དེ་ ཁྱིམ་ནང་ལྷོདཔ་ད་ ད་རུང་ ཨའི་ཡང་གྱོང་སོང་ནུག་ལོ། ཨ་ལོ་ཕོཝ་ནང་སྦེ་ར་ ཨའི་ཤི་སྟེ་ དེ་ལས་ ག་དེ་སྦེ་འབད་ན་ང་ཟེར། ཨ་པ་དང་ ཨའི་གཉིས་ཆ་ར་ རོ་ལོང་མི་གི་ བརྒྱུད་པ་སྡོད་སྡོདཔ་མས་ཏེ།",
+   "ts_content_xkf": "Then she ran away thinking that it was really a vampire and when she reached home, she found out that her mother also dead. As both father and mother had been lineage of vampire, she was left behind not known what to do.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916081",
+   "entity_id": 916081,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 122.427,
+   "fts_end": 152.753,
+   "fts_duration": 30.326,
+   "dzo_bod": "ད་ག་དེ་སྦེ་འབད་ནི་ཨིན་ན་ང་ཟེར་ ཡར་ཁྱིམ་ཐོག་གུར་འཛེགས་ཞིནམ་ལས་ ཡུ་བ་ཟེར་ འབྲུ་སྣ་ཚུ་བཙུགས་སའི་ ཚར་ལས་བཟོ་བའི་ ཧོད་དགུ་རྩིག་རྩིགཔ་གི་ནང་འཛུལ་ཏེ་སྡོད་སྡོད་མས། དེ་ལས་ ལྟ་མ་འབདཝ་ད་ ལྷོད་ཅི་ལོ་མས་ ཨ་པ་ལྷོད་དེ་ ཨའི་ལྷོང་ཡི་ལོ་མས། དེ་ལས་ ཨ་པ་དང ་ཨའི་གཉིས་ཆ་ར་ རོ་ལོང་ཡི་ལོ་མས།",
+   "ts_content_xkf": "Then she was left not known what to do and finally she made a mind to climb on the roof where she hide herself inside the pile of nine containers made of cane where people used to store grains in olden days. Then later on she found out that father was waking the dead body of mother after his arrival where both father and mother got awake.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916086",
+   "entity_id": 916086,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 152.753,
+   "fts_end": 176.89,
+   "fts_duration": 24.137,
+   "dzo_bod": "རོ་ལོང་སྟེ་ ཧེ་མ་ར་ ཁོང་ར་གཉིས་འཐབ་ཅི་ལོ་མས། ལྟ་མ་འབདཝ་ད་ མོ་འཚོལཝ་མས་ལོ་མས། ར་ཀ་ར་ཀ་བཏང་འཚོལཝ་མས་ལོ་མས། ཡུདཔ་ཅིག་ལས་ མོ་ཨ་ནཱ་ ཡུ་བའི་ནང་ཡོདཔ་ཤེས་ནུག་ལོ། འཛུལ་ཡོདཔ་ཤེས་ཞིནམ་ལས་ ཨ་པ་གིས་ ལོག་ཅིག་ཁར་ལས་དང་ ཨའི་གི་ལོག་ཅིག་ཁར་ལས་ བྲཱད་བྲཱད་བཏང་ཡུ་བ་དེ་ སྤེད་སྤེདཔ་མས་ཏེ།",
+   "ts_content_xkf": "After their wake, fisrtly there was fight between them and later on they started to search for her with the sound \"RAKA RAKA\" being produced. Within no time, father knew that she was hiding here inside the pile of container and they started to break the container with father from one side and mother from other side with the sound \"DRED DRED\" being produced.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916091",
+   "entity_id": 916091,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 176.89,
+   "fts_end": 195.715,
+   "fts_duration": 18.825,
+   "dzo_bod": "ཡུ་བ་དེ་བྲཱད་བྲཱད་བཏང་སྤེདཔ་ད་ ཞག་གཅིག་ཀྱི་རིང་ དྲོ་པ་ཆུ་ཚོད་གསུམ་ལུ་ བྱ་པོད་འབོཔ་མས་མེན་ན་ཏེ་ བླ་མ་མཁྱེན་ནོ་ བྱ་པོད་འབོ་བཅུག་ཤིག་ཟེར་ སྨོན་ལམ་བཏབ་སྟེ་ར་ སྡོད་སྡོདཔ་མས་ཏེ་བུམོ་དེ་ ལྟ་མ་འབདཝ་ད་ བྱ་པོད་འབོ་ཡི་ཟེརཝ་མས་ལོ།",
+   "ts_content_xkf": "It took whole night to break the container and even the rooster had crown at around three o'clock in the morning as per the wish and pray of daughter.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916096",
+   "entity_id": 916096,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 195.715,
+   "fts_end": 207.497,
+   "fts_duration": 11.782,
+   "dzo_bod": "དེ་བསྒང་ ཡུ་བ་ཕུད་རྡོག་གཅིག་རྐྱངམ་གཅིག་གུ་བཀལ་ནུག་ལོ་ཏེ་ དེ་བསྒང་ བུམ་ཐང་ཁ་རི་པོར་ཅོད་ལ་ཟེར་ ཨ་པ་དང་ ཨའི་ར་ལང་རོ་ལང་བཏང་ ཤི་སོང་ཡི་ལོ་ བྱ་པོད་ལུ་ སླབ་སླབ་མས་ཏེ་ བུམོ་བའཟ་ནི་མ་འཐོབ་ཟེར།",
+   "ts_content_xkf": "At that moment, the container was left with only one. By that time, both father and mother died when rooster has crown and they blamed for the rooster as they could not eat their daughter.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916101",
+   "entity_id": 916101,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 207.497,
+   "fts_end": 226.223,
+   "fts_duration": 18.726,
+   "dzo_bod": "དེ་ལས་ གནམ་ཤར་དཀརཝ་ཅིག་ སྐུདཔ་གཅིག་དང་ གྱི་ཅུ་གཅིག་འབག་ བྱ་པོད་ཨེ་ཙི་འོག་བཙུགས་སྦེ་ འགྱོ་ཡི་ལོ་སྟེ་བུམོ་དེ་ ཁྱིམ་ཚང་ཟེརཝ་ག་ཏེ་ཡང་མེདཔ་མས་ཏེ་ ལམ་འཐག་རིང་སར་ཨིན་པས་ཏེ་ མ་པ་ལས་ ཞག་ཉལ་ཡི་ཉལ་ཡི་ འགྱོ་དགོ་པའི་ལམ་ཁར།",
+   "ts_content_xkf": "As soon as the dawn breaks, she ran away from the place carrying one thread and one knife with rooster under armpit to faraway place where there is no neighbour and it has to go with holding night on the way.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916106",
+   "entity_id": 916106,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 226.223,
+   "fts_end": 244.125,
+   "fts_duration": 17.902,
+   "dzo_bod": "སོང་ཞིནམ་ལས་ ཕར་ལྷོདཔ་ད་ གནམ་སྲོ་སོང་ནུག་ད་རུང་ མོ་ག་ཏེ་ཡང་ ཉལ་མ་ཤེས་པར་ དེ་ལས་ རྡོ་ཕུག་ཅིག་གི་ནང་ན་འཛུལ་ཞིནམ་ལས་ ཉལ་ཉལཝ་ཨིན་ལོ་ཞག་གཅིག་ མེན་ཚར་གཅིག་ མོ་ཤིང་གུ་འཛེགས་ཏེ་ ཉལ་ཉལཝ་ཨིན་ལོ།",
+   "ts_content_xkf": "When she reached there, the night falls and she slept one night inside the cave after not known where to sleep. Once she slept on the tree.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916111",
+   "entity_id": 916111,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 244.125,
+   "fts_end": 271.018,
+   "fts_duration": 26.893,
+   "dzo_bod": "ཤིང་གུ་འཛེགས་ཉལ་ཏེ་ ཞག་གཉིས་ལུས་ལུསཔ་མས་ཏེ་ལམ་ཁར་ དེ་ལས་ མའུ་ལ་ཤིང་གུ་འཛེགས་ཏེ་ པགས་ཀོ་དེ་གྱི་ཅུ་གི་སྦེ་ ཤུབས་ཅི་ཤུབས་ཅི་ར་ ཧིང་སང་ས་སྦེ་ བཟོ་བཞག་བཞགཔ་མས་ཏེ་ མོ་གནམ་ཁར་འཛེགས་ཞིནམ་ལས་ དེ་ལས་ ལྟ་མ་ཁམས་ཅིག་ཁར་ ལྷོད་ཅི་ཟེརཝ་མས། དྲིམ་ཧུམ་ཅི་ ཧུམ་ཅི་ ཧུམ་ཅི་ར།",
+   "ts_content_xkf": "On her way, she left two nights on the tree and she peel off all the barks of the tree where she made it clean. Later on, after she climbed high, there arrived with sniffing.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916116",
+   "entity_id": 916116,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 271.018,
+   "fts_end": 287.628,
+   "fts_duration": 16.61,
+   "dzo_bod": "ལྷོད་དེ་ ཨ་ཙི་ཅིག་ཁར་ལས་ ཧེ་མ་ར་ ཨ་པ་འཛེགསཔ་མས་ཟེརཝ་མས་ལོ་ ཡར་འཛེགསཔ་ད་ར་ མར་བབས་འགྱོཝ་མས་ལོ་ འགྱེལ་ཏ་རྐྱབ་དོཝ་མས་ཏེ་ མའུ་ལ་ཤིང་གི་ཤུགས་སྦེ་ར་ འགྱེལ་ཏ་རྐྱབ་འོང་སྦ་ དེ་ལས་ ཨའི་འཛེགསཔ་མས་ཟེརཝ་མས་ལོ། ད་རུང་མར་ བུད་འགྱོ་འགྱོཝ་མས་ད་རུང་།",
+   "ts_content_xkf": "Moment they arrived, father started to climb first and as soon as he climb he falls down by slipping as the trr itself is slippery. Then mother started climb and she too falls down as soon as she climbed.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916121",
+   "entity_id": 916121,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 287.628,
+   "fts_end": 302.163,
+   "fts_duration": 14.535,
+   "dzo_bod": "ཨ་པ་འཛེགསཔ་མས་ལོ་ དེ་ལས་ ཨ་མ་ཡང་འཛེགས་ ཡར་འཛེགས་ཅི་ར་སྡོད་དོ་མས་ཏེ་ ཞག་གཅིག་ར་སྡོད་སྡོདཔ་མས་ཏེ་ ཤིང་གི་རྩ་བ་ དེ་ལས་ བུམོ་དེནི་ཤིང་གི་ཐོག་ཁར་ཡོད་དོ་མས་ཏེ་ འདྲོག་ཡི་འདྲོག་ཡི་ར་ དེ་ལས་ པེང་པ་ཡུ་རུང་ པེང་པ་ཡུ་རུང་ཟེར་ སྐད་རྐྱབ་རྐྱབ་མས་ཏེ།",
+   "ts_content_xkf": "Then both father and mother started to climb where it took whole night and finally the birds started to chirp with the sound \"PING PING\"",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916126",
+   "entity_id": 916126,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 302.163,
+   "fts_end": 319.945,
+   "fts_duration": 17.782,
+   "dzo_bod": "པེང་པ་ཡུ་རུང་ཡང་ སྐད་རྐྱབ་མས་ལོ། ཨ་པ་དང་ཨའི་ཟེར་ སླབ་སླབ་མས་ བུམོ་གིས་ དང་ཕུགས་ དུས་ཚོད་ཅིག་གི་ བྱ་ཨིན་པས་སྨ་རེ་ཇོག་དཱན་ཟེརཝ་མས་ལོ་ ཨ་པ་དང་ཨའི་གིས་ ད་རུང་ ལྟ་མ་ཨ་ཙི་ཅིག་ལས་ མག་པའི་ཀ་ཀུ་ཟེར་ སྐད་རྐྱབ་མས་ལོ། མག་པ་ཀ་ཀུ་ཡང་སྐད་རྐྱབ་མས་ ཨ་པ་དང་ཨའི་ཟེར་ སླབ་དོ་མས་ ད་རུང་བུམོ་གིས་ ཕངས་སི་སི་བཟོ་ཞིནམ་ལས།",
+   "ts_content_xkf": "When the daughter said to her father and mother that, even the bird called \"PING PA YU RUNG\" is chirping, but they replied: it's a olden days' bird. Again later on, a bird called \"MAK PAI KAKONG\" chirps and she inquired in same way as before in a decent way.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916131",
+   "entity_id": 916131,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 319.945,
+   "fts_end": 339.215,
+   "fts_duration": 19.27,
+   "dzo_bod": "དེ་འབདཝ་ད་ དང་ཕུགས་ དུས་ཚོད་ཅིག་གི་ བྱ་ཨིན་པས་ ཇོག་དཱན་ཟེརཝ་མས་ལོ། དེ་ལས་ དྲོ་པ་གནམ་ཤར་དཀར་ནི་འབད་བའི་བསྒང་ལསནི་ ཤིང་པགས་ཀོ་ཤུབས་ཤུབས་དེ་ཡང་ སྐམ་སྐམ་མས་ཏེ་ སྐམ་ཏེ་འཛེགས་ཚུགས་ནི་འབད་དོ་མས་ཏེ་ ཆུ་དག་སྟེ་ དེ་ལས་ འཛེགས་ཚུགས་ནི་ཚུགས་ནི་ར་འབདཝ་ད་ལུ།",
+   "ts_content_xkf": "Again they replied that, it's a bird of olden days JOKDHENMO. When it's about to breaks the dawn, the wtaer of the tree dried up and they were about to climb the tree.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916136",
+   "entity_id": 916136,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 339.215,
+   "fts_end": 348.13,
+   "fts_duration": 8.915,
+   "dzo_bod": "བྱ་པོད་ཀོང་བཏང་འབོ་ཡི་ཟེརཝ་མས། མོ་རའི་ལག་པར་ལས་ དེ་ལས་ བྱ་པོད་འབོཔ་ད་ བུམ་ཐང་ཁ་རི་པོར་ཅོད་ལ་ཟེར་ སླབ་སྟེ་ ཤིང་གི་རྩ་བར་ར་ ར་ལང་རོ་ལོང་བཏང་ཤི་སྟེ་ ལུས་ལུསཝ་མས་ཏེ་ ད་རུང་ ཨ་པ་དང་ ཨའི་གཉིས།",
+   "ts_content_xkf": "The rooster that she was carrying with her started to crawn. When the rooster crawn, again both her father and mother left death under the tree.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916146",
+   "entity_id": 916146,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 348.13,
+   "fts_end": 351.917,
+   "fts_duration": 3.787,
+   "dzo_bod": "དེ་ལས་ མར་ས་ཁར་བབས་ཞིནམ་ལས་ འགྱོ་འགྱོཝ་མས་ཏེ་ བུམོ་དེ།",
+   "ts_content_xkf": "Then, she fall from the tree and went from the place.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916161",
+   "entity_id": 916161,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 351.917,
+   "fts_end": 353.223,
+   "fts_duration": 1.306,
+   "dzo_bod": "ག་ཅི་ཨིན་ན་བུམ་ཐང་ཁ་རི་ཟེར?",
+   "ts_content_xkf": "What is mean by \"BUMTHANGKHARI\" ?",
+   "ss_speaker_dzo": "ཞིབ་འཚོལ་པ་ཡེ་ཤེས་དབང་ཕྱུག་",
+   "ss_speaker_xkf": "Researcher Yeshi Wangchuk"
+  },
+  {
+   "id": "f96eqj/tcu/916166",
+   "entity_id": 916166,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 353.223,
+   "fts_end": 370.625,
+   "fts_duration": 17.402,
+   "dzo_bod": "ག་ཅི་བུམ་ཐང་ཁ་རི་པོ་ཅོད་ལ་ཨིན་ན་ མ་ཤེས་ཏེ་ བྱ་པོད་ལུ་ སླབ་དོ་འདྲས་མེན་ན་ཏེ་ རྩིགཔ་ཟ་སྟེ་ དེ་ལས་ ཨ་པ་དང་ ཨའི་ཤི་སྟེ་ལུས་ བུམོ་འདི་འགྱོ་འགྱོཝ་མས་ཏེ་ སོང་ཞིནམ་ལས་ ཕར་་་་་ལྷོདཔ་ད་ལུསན་ ད་རུང་ གཡུས་ཁ་ལྷོད་མ་ཚུགས་པས། བླ་མ་མཁྱེན་ནོ་གཡུས་ཁ་ལྷོད་མ་ཚུགས་པར་།",
+   "ts_content_xkf": "I don't know what is the actual meaning on \"BUMTHANGKHARI\" but I guess it's refering to rooster. As father and mother was left death, she kept on going with her anger but she could not reached to the village. She took refuge to god as she could not get to the village.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916176",
+   "entity_id": 916176,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 370.625,
+   "fts_end": 382.423,
+   "fts_duration": 11.798,
+   "dzo_bod": "ག་ཏེ་ཡང་ ཉལ་མ་ཤེས་པར་ རྡོ་གི་དོང་ཅིག་གི་སྦུག་ལུ་འཛུལ་ཞིནམ་ལས་ ཉལ་སྡོད་ནུག་ལོ་ མོ་གིས་ དེ་བསྒང་ ལོག་ཅིག་ཁར་ལས་ ཨ་པ་གིས་ ལྕེ་གིས་བལྡགཝ་མས་ལོ། ལོག་ཅིག་ཁར་ལས་ ཨའི་གིས་ ལྕེ་གིས་བལྡགཝ་མས་ལོ་རྡོ་དེནི་ ལྟ་མ་ཕྱི་རུ་ ཁམས་ཅིག་ཁར་ལུནི་ལྷོད་ནུག་ལོ་ ཨ་པ་དང་ཨའི་གཉིས།",
+   "ts_content_xkf": "As she could not made to the village, she did  not know where to sleep and finally she slept inside the hole of stone. That time, she saw that father was leaking one side of the hole and mother from other side. Later both father and mother arrived there.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916186",
+   "entity_id": 916186,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 382.423,
+   "fts_end": 398.862,
+   "fts_duration": 16.439,
+   "dzo_bod": "ཕར་ཨ་པ་གིས་ལོག་ཅིག་ལས་སེབ་སེབ་ ཨའི་གིས་ལོག་ཅིག་ལས་ སེབ་སེབ་བཏང་ རྡོ་ར་འབད་རུང་ ལྕེ་བལྡགཝ་མས་ལོ་མེན་ན་ ཤ་ཁྲག་ཕུང་པོ་མེད་ནི་དེ་གིས་ འདྲེ་ལུ་བསྒྱུར་ཚར་ཚརཝ་འབད་ནི་དེ་གིས་ དེ་ལས་ བལྡགཝ་མས་ལོ་ཏེ་ རྡོ་ཡང་ལྕེ་གིས་བལྡག་ཡི་ར།",
+   "ts_content_xkf": "Father from one side and mother from other side kept on leaking the stone, because they are no more made of flesh as they have already turned into monster.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916196",
+   "entity_id": 916196,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 398.862,
+   "fts_end": 413.698,
+   "fts_duration": 14.836,
+   "dzo_bod": "དེ་ལས་ མོ་འདྲོག་སྟེ་ ཤི་ར་ཤི་དོཝ་མས་ཏེ་ བྱ་པོད་འབོ་བཅུག་ཤིག་ བྱ་པོད་འབོ་བཅུག་ཤིག་ཟེར་ སྨོན་ལམ་བཏབ་སྡོད་སྡོདཔ་མས་ཏེ་ དེ་འབདཝ་ད་ བྱ་པོད་མ་འབོ་བའི་ཧེ་མ་ར་ ཨ་པ་གིས་ བུམོ་གི་ བཟའ་ལྟབ་ལོག་ཅིག་ལེབ་བཏང་ བཏོག་འབག་འགྱོ་འགྱོཝ་ཨིན་ལོ།",
+   "ts_content_xkf": "Then she thought that, now she is going to die and she started to frighten more. Then she pray for her rooster to crow, but before the rooster crow, father had already cut and taken her one side of the cheek.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916206",
+   "entity_id": 916206,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 413.698,
+   "fts_end": 0.0,
+   "fts_duration": -413.698,
+   "dzo_bod": "ཆོས་འཛོམས་",
+   "ts_content_xkf": "Chozom:"
+  },
+  {
+   "id": "f96eqj/tcu/916216",
+   "entity_id": 916216,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 0.0,
+   "fts_end": 422.768,
+   "fts_duration": 422.768,
+   "dzo_bod": "དེ་བསྒང་ ཀྲིག་ཀྲི་བྱ་པོད་ཏོང་བཏང་འབོ་འབོཔ་ཨིན་ལོ། དེ་བསྒང་ ཨ་པ་དང་ ཨའི་དེ་ བུམ་ཐང་ཁ་རི་པོར་ཅོད་ལ་ཟེར་ ད་རུང་ར་ལང་རོ་ལང་བཏང་ ཤི་སྟེ་ལུས་ལུསཔ་ཨིན་ལོ།",
+   "ts_content_xkf": "Interviewer:    Exactly at that time, the rooster crowed and again both father and mother left death in the place."
+  },
+  {
+   "id": "f96eqj/tcu/916226",
+   "entity_id": 916226,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 422.768,
+   "fts_end": 448.76,
+   "fts_duration": 25.992,
+   "dzo_bod": "དེ་ལས་ བུམོ་དེ་ ལོངམ་ཅིག་འགྱོ་འགྱོཝ་མས་ཏེ་ ད་རུང་ཐོནམ་ཅིག་འགྱོཝ་ད་ ཕྱི་རུ་འབདཝ་ད་ གཡུས་ཁར་ལྷོད་དེ་ དེ་ལས་ གཡུས་ཅིག་གི་ནང་ ལྷོད་དེ་ རོགས་ཀྱིས་ ཕྱི་རུ་བུམོ་འབད་སར་འོང་ར་འོང་ཟེར་ དེ་ལས་ བུམོ་དེ་ ཨིབ་བཞག་ཞིནམ་ལས།",
+   "ts_content_xkf": "Then she went again as soon as she wake and finally she reached to the village when the dusk falls. She was kept hiding by her friends thinking that they are going to come in search of her.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  },
+  {
+   "id": "f96eqj/tcu/916236",
+   "entity_id": 916236,
+   "ss_language": "und",
+   "is_trid": 17016,
+   "fts_start": 448.76,
+   "fts_end": 185.292,
+   "fts_duration": -263.468,
+   "dzo_bod": "ཁྱིམ་ཅིག་ནང་འཛུལ་བཅུག་སྟེ་ དེ་ལས་ སྒོ་སྒྲིང་སྒྲིང་བསྡམས་ཞིན་ན་ ཁྱིམ་དང་སྦྲགས་ཏེ་ག་ར་མེ་བཏང་ད་ནུག་ཏེ་ དེ་ལས་ རྐྱངམ་ཅིག་བུམོ་དེ་ བློ་བདེ་ཏོག་ཏོ་སྦེ་ ཐལ་ཐལཝ་མས་ཏེ་ དེ་ལས ་དེམ་ཅིག་སྦེ་རྫོགས་ནུག་ དང་ཕུའི་གཏམ་ ད་ལྟོ་སྲུང་།",
+   "ts_content_xkf": "They are let to enter in one of the house and they are being locked tightly from outside where finally set to the fire including the house. From that moment only, she could live peacefully.",
+   "ss_speaker_dzo": "ཆོས་འཛོམས་",
+   "ss_speaker_xkf": "Chozom"
+  }
+ ]
+}

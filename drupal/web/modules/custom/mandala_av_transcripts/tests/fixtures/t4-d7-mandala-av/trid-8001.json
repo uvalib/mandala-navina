@@ -1,0 +1,2350 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 8001,
+  "source_format": "txt",
+  "has_edits": false,
+  "tiers": [
+   "ts_content_gyal",
+   "ts_content_gloss",
+   "ts_content_nep",
+   "ts_content_eng"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "ts_content_gyal",
+  "ts_content_gloss",
+  "ts_content_eng",
+  "ts_content_nep"
+ ],
+ "units": [
+  {
+   "id": 535086,
+   "start": "0.140",
+   "end": "3.250",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I will tell you how the village was settled.",
+    "ts_content_nep": "गाउँ कसरी बन्यो त्यो कुरा अगाडि भन्छु ।",
+    "ts_content_gyal": "nasa khəli tsũtsi tsətã õisõ pimu",
+    "ts_content_gloss": "village come ** here ** ** say COP.NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535091,
+   "start": "3.280",
+   "end": "3.310",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535096,
+   "start": "4.390",
+   "end": "8.520",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "This village,",
+    "ts_content_nep": "यो गाउँ पहिला",
+    "ts_content_gyal": "tsu nasə õisõ",
+    "ts_content_gloss": "this village **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535101,
+   "start": "8.530",
+   "end": "10.250",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "This village was settled by Ghales.",
+    "ts_content_nep": "घलेहरूले बनाएको गाउँ (हो) ।",
+    "ts_content_gyal": "klemai tsũpe nasə",
+    "ts_content_gloss": "house Ghale clan village"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535106,
+   "start": "12.680",
+   "end": "16.030",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then the gurungs came here.",
+    "ts_content_nep": "त्यसपछि अर्को गुरूङ्हरू आएर बसे ।",
+    "ts_content_gyal": "tsərkjali arko təmuməe pəkhal khəira ʈi",
+    "ts_content_gloss": "after other Tamu/Gurung ** come combining stay"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535111,
+   "start": "17.650",
+   "end": "21.660",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then (some people) came from Tibet.",
+    "ts_content_nep": "त्यसपछि तिब्बतबाट आए ।",
+    "ts_content_gyal": "tsərkjali ʈibetro mali juməe",
+    "ts_content_gloss": "after Tibet LOC ** come NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535116,
+   "start": "21.860",
+   "end": "23.270",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Some of them stayed here.",
+    "ts_content_nep": "अलिअलि बसे ।",
+    "ts_content_gyal": "tsekəi tsekəite ʈi",
+    "ts_content_gloss": "some some ** stay"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535121,
+   "start": "23.940",
+   "end": "26.910",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then in this village",
+    "ts_content_nep": "त्यसपछि यो गाउँमा",
+    "ts_content_gyal": "tsəlili tsu nasəri khleməe",
+    "ts_content_gloss": "here ** ** this village -LOC *** -COND NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535126,
+   "start": "27.310",
+   "end": "33.050",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "some more Gurungs came along with some Bhotes (Tibetans) .",
+    "ts_content_nep": "अर्को गुरुङ्हरू त्यसपछि त्यो माथि भोटेहरू आएको भोटेहरू",
+    "ts_content_gyal": "arko təmuməe tsərkjali tu pəirmale jupəe pəiməe",
+    "ts_content_gloss": "other Gurung NOM after stay ** come -NOM ** NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535131,
+   "start": "33.430",
+   "end": "36.800",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "people of three different casts live in this village.",
+    "ts_content_nep": "तिन किसिमका जातको मानिसहरू बस्छन् ।",
+    "ts_content_gyal": "sutho dzhatərpəe miməe ʈim",
+    "ts_content_gloss": "** ** -NOM person -DISC **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535136,
+   "start": "38.960",
+   "end": "41.310",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "After that, in this place,",
+    "ts_content_nep": "त्यसपछि खास गरेर यहाँ",
+    "ts_content_gyal": "tsərkjali khəs ləirə tsuri",
+    "ts_content_gloss": "after ** do -CVB (SEQ) here"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535141,
+   "start": "41.700",
+   "end": "45.810",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "since many Gurungs live here,",
+    "ts_content_nep": "यो गाउँमा धेरै गुरुङ्हरू हुने ठाउँ हुने भएकोले",
+    "ts_content_gyal": "tsu nasəri təmuməe mupəe khlo təpətsi",
+    "ts_content_gloss": "this village -LOC Tamu/Gurung COP.NPST -NOM place happen - NOM - PST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535146,
+   "start": "47.620",
+   "end": "57.500",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "the culture and traditions of gurungs of ancient times can be found",
+    "ts_content_nep": "गुरूङ्हरूको रितिरिवाज, गुरुङहरूको सँस्कृती यसरी पुरानो बेला देखिको",
+    "ts_content_gyal": "təmuməe ritiriwadz təmuməe sə̃skriti hochəli purano bele kjalipəe tã",
+    "ts_content_gloss": "yes - *** -NF -ABS?? old time there -GEN ** DM ** here Tamu/Gurung"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535151,
+   "start": "58.470",
+   "end": "65.380",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "People of this village speak the Gurung language.",
+    "ts_content_nep": "अब यो गाउँमा भाषा गुरुङ् भाषा बोल्छन् ।",
+    "ts_content_gyal": "əbə tsu nasari kwie təmu kwie le pum",
+    "ts_content_gloss": "from.here this village -LOC language -GEN Gurung language -GEN ** **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535156,
+   "start": "65.950",
+   "end": "70.130",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Bhote language is also spoken a little.",
+    "ts_content_nep": "त्यसपछि भोटे भाषा अलिअलि बोल्छन् ।",
+    "ts_content_gyal": "tsərkjali pwe kwi tsektsegadi pum",
+    "ts_content_gloss": "after NOM - TAG language little.bit ** **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535161,
+   "start": "70.960",
+   "end": "76.720",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "People talk in Nepali with those who come from outside (of Manang).",
+    "ts_content_nep": "त्यसपछि बाहिरबाट आउने मान्छेहरूसँग नेपाली भाषा बोल्छन् ।",
+    "ts_content_gyal": "tsərkjəli baeerər tu khəpee mimoti pri nepali kwe pum",
+    "ts_content_gloss": "NOM -LOC Nepali language ** here - *** -PURP -ABS?? ** stay come -"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535166,
+   "start": "77.810",
+   "end": "80.630",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "The people of this place are like this.",
+    "ts_content_nep": "यस्तो हुने यहाँको मान्छेहरू छन् ।",
+    "ts_content_gyal": "hotsə təpəe tsurpəe miməe mu",
+    "ts_content_gloss": "** become -NOM this ** -NOM person ** COP.NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535171,
+   "start": "81.810",
+   "end": "89.880",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "If we look for the culture of the people of this place,",
+    "ts_content_nep": "यहाँको त्यसपछि यहाँको सँस्कृतिको त्यो खोज्यो भन्यो भने",
+    "ts_content_gyal": "tsurpəe tsərkjali tsurpəe sə̃skritiko tsəko məitsi pitsi pisənə",
+    "ts_content_gloss": "person - ** say - ** say ** this ** -NOM after this ** -NOM culture"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535176,
+   "start": "90.210",
+   "end": "95.700",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "we find the culture of Gurngs passed down to generations since long",
+    "ts_content_nep": "पहिला देखि चल्दै आएको गुरुङ्हरुको सँस्कृति पाईन्छ ।",
+    "ts_content_gyal": "təm nəsjõ kjali tsəldi khəbəe təmuməe sə̃skriti jom",
+    "ts_content_gloss": "** DM - *** there here come - NOM -GEN Tamu/Gurung culture get -NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535181,
+   "start": "95.900",
+   "end": "104.150",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "People say to worship when someone of the village dies.",
+    "ts_content_nep": "जस्तै मान्छे मर्दा पुजा (गर्दा) पुजा गर्ने भन्छन् ।",
+    "ts_content_gyal": "dzəstei ki mi simne tõri para ləg pim"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535186,
+   "start": "104.510",
+   "end": "111.800",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "The priests of the gurung community are called Kjabres.",
+    "ts_content_nep": "यहाँ गुरुङहरूले पुजा गर्दा पुरोहित चाहिं क्याब्रे भन्नेहरू हुन्छन् ।",
+    "ts_content_gyal": "tsəri para ləpəri təmuməe puru purit tsə̃i kjəpri pimməe ʈim",
+    "ts_content_gloss": "say -DISC ** here -LOC Bara do - NOM -LOC Tamu/Gurung ** ** PRTCL"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535191,
+   "start": "112.160",
+   "end": "116.700",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "After that the Lamas worship their gods.",
+    "ts_content_nep": "त्यसपछि ती लामाहरूले पुजा गर्छन यहाँ ।",
+    "ts_content_gyal": "tsərkjali tsə kjopremətsi para ləmim tsuri",
+    "ts_content_gloss": "after here lama - ERG Bara do EVID.PST here"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535196,
+   "start": "117.010",
+   "end": "121.120",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then the priests (like Lamas) sit here.",
+    "ts_content_nep": "त्यसपछि पजु (लामा जस्तै) यहाँ बस्छन् ।",
+    "ts_content_gyal": "tsərkjali pətsu pətsuməe ʈimo tsuri",
+    "ts_content_gloss": "after priest priest -DISC stay -NPST here"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535201,
+   "start": "121.710",
+   "end": "125.730",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then the final worship of the funeral is done by the priests.",
+    "ts_content_nep": "त्यसपछि पुजारी जातको मान्छेले मर्दा खेरि अन्तिम सँस्कारको पुजा",
+    "ts_content_gyal": "tsərkjali pətsuməetse sipmop təmni tõri",
+    "ts_content_gloss": "after priest - NOM - ERG die - NOM COP.NPST - NOM become -CVB (SIM)"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535206,
+   "start": "126.680",
+   "end": "132.780",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "While doing the Tonri worship, they call therir priests for the final",
+    "ts_content_nep": "गुरूङ्हरूको तोंरी पुजा आजा गर्दा पुजारीहरूलाई बोलाए पछि उनीहरूले पनि",
+    "ts_content_gyal": "təmuməe pudza adza ləmni tõri putsjuməe uirə putsjuuməe tse ləmem",
+    "ts_content_gloss": "call -CVB (SEQ) prayer come -DISC PERF do** Tamu/Gurung prayer NEG -"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535211,
+   "start": "134.210",
+   "end": "134.220",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535216,
+   "start": "134.220",
+   "end": "139.260",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And nowadays, some people also call Lamas.",
+    "ts_content_nep": "अनि आजभोलि कोही कोहिले लामा पनि बोलाउँछन् ।",
+    "ts_content_gyal": "tima tinaka koi koi tsi ləmməe uiəm",
+    "ts_content_gloss": "and then now a days ** ** ** lama.ERG call - NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535221,
+   "start": "139.860",
+   "end": "146.190",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Lamas do the worshipping for others.",
+    "ts_content_nep": "लामाहरू बोलाएर, लामा लामाहरूले पुजा गरिदिन्छन् ।",
+    "ts_content_gyal": "ləmməe uiərə ləmməe pudza ləmimu ləməə",
+    "ts_content_gloss": "do -DISC call -CVB (SEQ) lama.ERG prayer do - EVID.PST - NPST lama"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535226,
+   "start": "147.060",
+   "end": "148.600",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "They worship for Bara.",
+    "ts_content_nep": "बारा (पुजा) भनेर गरिदिन्छन् ।",
+    "ts_content_gyal": "para pirə ləmimu",
+    "ts_content_gloss": "Bara say -CVB (SEQ) do - EVID.PST - NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535231,
+   "start": "148.650",
+   "end": "150.940",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then they call the Lamas.",
+    "ts_content_nep": "त्यसपछि लामाहरू हाल्छन् ।",
+    "ts_content_gyal": "adzu lili ləmməe tsõm",
+    "ts_content_gloss": "that ** lama.ERG ** COP.NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535236,
+   "start": "151.360",
+   "end": "154.550",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then, some people call Brahmins.",
+    "ts_content_nep": "त्यसपछि कसै कसैले बाहुनहरू बोलाउँछन् ।",
+    "ts_content_gyal": "tsərkjali koi koi təpəe pamməe uim",
+    "ts_content_gloss": "after ** ** become -NOM Brahmins call NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535241,
+   "start": "155.240",
+   "end": "160.440",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "The Brahmins also do worshipping for them.",
+    "ts_content_nep": "बाहुनहरू आएर बाहुनहरूले पुजा आजा त्यो पनि गरिदिन्छन् ।",
+    "ts_content_gyal": "pamməe kherə pamməe pudza adza utsə tsəe ləmim",
+    "ts_content_gloss": "Brahmins come CVB (SEQ) Brahmins prayer NEG - *** that - here ** do"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535246,
+   "start": "161.040",
+   "end": "168.500",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore in this village, people follow the customs of Gurungs.",
+    "ts_content_nep": "त्यही भएर यो गाउँमा खास गरेर गुरुङ्हरूको रितिरिवाज बढि चलाउँछन्।",
+    "ts_content_gyal": "tshətəsi tsu nasəri khas ləeməe təmuməe ritiriwadz bəɖi tsəlemo",
+    "ts_content_gloss": "after - SEQ this village -LOC come - *** do - NOM -DISC Tamu/Gurung"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535251,
+   "start": "168.840",
+   "end": "174.230",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "In addition to this, they also do something of Buddhism.",
+    "ts_content_nep": "त्यसको साथ साथमा बुध्ध धर्मको त्यो गराउँछन्।",
+    "ts_content_gyal": "tsəe sath sathri buddə margiməe utsəe ləmimu",
+    "ts_content_gloss": "** ** ** -LOC Buddhism ** -DISC that - here -GEN do - EVID.PST -"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535256,
+   "start": "174.490",
+   "end": "178.090",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "After that, some rituals of Buddhism also goes on.",
+    "ts_content_nep": "त्यसपछि हिन्दू धर्मको पुजा आजा पनि चल्छ।",
+    "ts_content_gyal": "tsərkjali hindu dhərməe pudza adzae tsəldimo",
+    "ts_content_gloss": "after Hinduism religion.GEN prayer ** ** LOAN COP.NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535261,
+   "start": "178.450",
+   "end": "186.490",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore, three kinds of traditions are in practice here these days.",
+    "ts_content_nep": "त्यही भएर आजकल यहाँ पुजा आजाको धर्मको त्यसमा तिन किसिमको प्रकारको",
+    "ts_content_gyal": "tsətəsi tinaka tsuri pudza adza dərməe utsuri sõtho prəkarərpəe jum",
+    "ts_content_gloss": "therefore three kinds here prayer ** religion that - this -LOC **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535266,
+   "start": "187.650",
+   "end": "190.920",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "After that, I'll also tell you something else,",
+    "ts_content_nep": "त्यसपछि म तपाईंहरूसँग यसको साथ साथमा",
+    "ts_content_gyal": "tsərkjali ŋə keməe tipre tsue sath satheri",
+    "ts_content_gloss": "after 1.SG tell -DISC ** ** with **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535271,
+   "start": "191.170",
+   "end": "193.310",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "about this village.",
+    "ts_content_nep": "यो गाउँको",
+    "ts_content_gyal": "tsu nasərpəe",
+    "ts_content_gloss": "this village -LOC -GEN"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535276,
+   "start": "195.510",
+   "end": "199.510",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I will tell you something related to the economic condition.",
+    "ts_content_nep": "मैले आर्थिक स्थितीको कुरा अलिकति बताउँछु ।",
+    "ts_content_gyal": "arthik isthiti taẽ tsekəti bədem ŋədzi",
+    "ts_content_gloss": "economic state what ** ** 1.SG - PL"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535281,
+   "start": "200.130",
+   "end": "207.580",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "During the time of my ancestors,",
+    "ts_content_nep": "यहाँ पहिला अगाडि हामी भन्दा अगाडिको मान्छे पालोमा",
+    "ts_content_gyal": "tsuri təm osõ ni bhənda õesõpəe miməe pələri",
+    "ts_content_gloss": "here ** *** we say *** NOM person ** before/earlier"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535286,
+   "start": "208.010",
+   "end": "212.050",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "there used to be much trade transactions with Tibet.",
+    "ts_content_nep": "यहाँ तिब्बतसँग निकै ब्यापार हुन्थ्यो यहाँ ।",
+    "ts_content_gyal": "tsuri ʈibbətipre pele tsh0̃ təp mupa tsuri",
+    "ts_content_gloss": "here Tibet ** before business happen - NOM COP.NPST NOM here"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535291,
+   "start": "212.140",
+   "end": "219.540",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "People used to come from Tibet with salts.",
+    "ts_content_nep": "माथि तिब्बतबाट यो गाउँ सम्म तिब्बतका मान्छेहरू नुन ल्याएर आउँथे।",
+    "ts_content_gyal": "tu ʈibbətto mali tsu nasa səmma ʈibbətərpəe miməe tsətsə puirə jup",
+    "ts_content_gloss": "stay Tibet LOC ** this village up to Tibet NOM person -DISC salt take"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535296,
+   "start": "219.540",
+   "end": "219.550",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535301,
+   "start": "219.810",
+   "end": "226.390",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "People from Lanjung, Tanahun, Kaski used to come here to buy salt",
+    "ts_content_nep": "त्यसपछि लमजुङ्, तनहुँ, कास्की, त्यहाँको मान्छेहरू नुन लिन यहाँ आउँथे।",
+    "ts_content_gyal": "tsərkjali ləmdzuŋ tənəhu kaski tsərpəe miməe tsuri tsətsə kipəri khəp",
+    "ts_content_gloss": "after Lamjung Tanahu Kaski here -NOM person -DISC here salt one - NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535306,
+   "start": "226.940",
+   "end": "230.190",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "There used to be much more trade transaction here.",
+    "ts_content_nep": "त्यसपछि यहाँ नुन ब्यापार निकै हुन्थ्यो।",
+    "ts_content_gyal": "tsərkjali tsuri tsədzə tshõ peli təm mupa",
+    "ts_content_gloss": "after here salt business before ** be.PST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535311,
+   "start": "230.790",
+   "end": "238.130",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore, because of the trade of salt, it was easy for them to earn",
+    "ts_content_nep": "त्यसकारण यो नुन व्यापार यो ठाउँको मान्छे(लाई) सजिलोसँग खान लाउन",
+    "ts_content_gyal": "tshətəsi tsə tsətse tshõtsi tsu khlorpəe miməe sədziloli tsəp thup",
+    "ts_content_gloss": "after - SEQ salt salt business ERG this place - LOC -NOM person -DISC"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535316,
+   "start": "238.560",
+   "end": "238.580",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535321,
+   "start": "238.580",
+   "end": "247.340",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore, when Tibet was under the control of China, the salt trade",
+    "ts_content_nep": "त्यसैले तिब्बत यो चिनको अधिनमा गएपछि त्यो नुनको व्यापार यहाँ हरायो ।",
+    "ts_content_gyal": "tima ʈibət tse tsinəe ədinəri jəpəe lisõ tsə tsətsəe tsh0̃ məjəe",
+    "ts_content_gloss": "and then Tibet ** China + GEN ** get NOM ** salt salt -GEN businessbe"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535326,
+   "start": "248.460",
+   "end": "252.960",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "After that the economic condition of this place was weak.",
+    "ts_content_nep": "त्यसपछि यहाँको आर्थिक स्थिति कमजोर भयो ।",
+    "ts_content_gyal": "tsərkjali tsurpəe arthik isthiti tsekəeti kəmdzor təjəe",
+    "ts_content_gloss": "after this - LOC -NOM ** ** ** ** became"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535331,
+   "start": "254.280",
+   "end": "259.010",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "From now on, due to tourism,",
+    "ts_content_nep": "अब देखि यहाँ पर्यटनको",
+    "ts_content_gyal": "tekja tsuri pareʈənnəe",
+    "ts_content_gloss": "nowadays here tourism"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535336,
+   "start": "260.270",
+   "end": "266.290",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "there is a hope that the economic condition will improve (because of",
+    "ts_content_nep": "भाषाले अलिअलि यहाँको आर्थिक स्थिति राम्रो हुन्छ कि भन्ने आशा छ ।",
+    "ts_content_gyal": "kwidzi tseketseketi tsurpəe arthik isthiti tʃhjãp təmki pipəe asa",
+    "ts_content_gloss": "** ** this - LOC -NOM ** ** ** ** say -NOM hope"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535341,
+   "start": "266.560",
+   "end": "268.710",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "People did it.",
+    "ts_content_nep": "जनताले गरे ।",
+    "ts_content_gyal": "dzəntae ləi",
+    "ts_content_gloss": "people + ERG? do -PST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535346,
+   "start": "269.770",
+   "end": "278.520",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Long ago I did not get to go to a school.",
+    "ts_content_nep": "त्यसपछि यहाँ पहिले अब जस्तै मेरै पालोमा मैले पढ्ने ठाउँ पाउँदैनथें।",
+    "ts_content_gyal": "tsərkjali tsur oẽsõ əbə dzəsto ŋəe pələrẽo ŋətsi khepəe khlo ajõp",
+    "ts_content_gloss": "after here *** from.here like.this 1.SG -ERG before 1.SG - ERG read"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535351,
+   "start": "278.740",
+   "end": "285.900",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "There was not a single primary school in Manang.",
+    "ts_content_nep": "यो मनाङ् जिल्ला भरि प्राथमिक विद्यालय एउटा एक्लै पनि थिएन।",
+    "ts_content_gyal": "tsu mənaŋ mənu dzilla bhori prathmik iskul kri khẽ araba",
+    "ts_content_gloss": "this Manang ** district ** primary school one read NEG.COP - NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535356,
+   "start": "285.900",
+   "end": "285.910",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535361,
+   "start": "286.450",
+   "end": "293.030",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "If we went to Lamjung, there was only one school in a place named",
+    "ts_content_nep": "लम्जुङ् गयो भने लम्जुङ्‌मा दुराङाँडा भन्ने ठाउँमा एउटा मात्र माध्यमिक",
+    "ts_content_gyal": "ləmjuŋəri jasjã ləmdzuŋəre duraɖãɖa pipəe khlori hai skul kri khẽ",
+    "ts_content_gloss": "Lamjung -LOC go COND Lamjung -LOC Durada say -NOM place -LOC high"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535366,
+   "start": "293.030",
+   "end": "293.080",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535371,
+   "start": "293.300",
+   "end": "296.580",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore we did not have a chance to read in this place.",
+    "ts_content_nep": "त्यसैले हाम्रो पालामा यो ठाउँमा पढन पाएनौं।",
+    "ts_content_gyal": "tsətəsi ŋe pələri tsu khlori khel ajõ",
+    "ts_content_gloss": "therefore 1.SG -ERG before/earlier this place -LOC read do NEG get"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535376,
+   "start": "297.690",
+   "end": "301.680",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I am the first person of this place to pass the School Leaving",
+    "ts_content_nep": "यो ठाउँको म पहिलो एसएल सी उत्तीर्ण हुने मान्छे हुँ ।",
+    "ts_content_gyal": "tsu khlorpəe ŋa pəilo eselsi pas ləpəe mi",
+    "ts_content_gloss": "this place - LOC -NOM 1.SG before School.Leaving.Certificate pass do"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535381,
+   "start": "302.280",
+   "end": "305.100",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And I got the chance to pass the B.A.",
+    "ts_content_nep": "र मैले बि ए सम्म उत्तिर्ण गर्न पाएँ ।",
+    "ts_content_gyal": "rə ŋədzi bie pas səmmə ləl joĩ",
+    "ts_content_gloss": "and 1.SG - ERG B.A. pass up to do do get -PRF"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535386,
+   "start": "305.150",
+   "end": "307.580",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then I did not get a chance to read in this school.",
+    "ts_content_nep": "अनि मैले यो ठाउँमा पढ्न पाइन ।",
+    "ts_content_gyal": "ʈimə ŋətsi tsu khlori khel ajõ̃̃",
+    "ts_content_gloss": "and then 1.SG - ERG this place -LOC read do NEG get"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535391,
+   "start": "307.860",
+   "end": "312.260",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I studied a bit in Lamjung.",
+    "ts_content_nep": "म लमजुङ्‌मा गएर अलि अलि पढें।",
+    "ts_content_gyal": "ŋə ləmjuŋ jaira tseketseketsi khetsi",
+    "ts_content_gloss": "1.SG Lamjung go combining ** read - PST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535396,
+   "start": "312.540",
+   "end": "314.290",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Then I went to Kathmandu.",
+    "ts_content_nep": "त्यसपछि काठमान्डु गएँ।",
+    "ts_content_gyal": "tsərkjali kəʈhmanɖu jai",
+    "ts_content_gloss": "after KTM go -PST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535401,
+   "start": "314.340",
+   "end": "317.200",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I could study only because my father sent me to study there.",
+    "ts_content_nep": "बाबुले काठमान्डु पठाएर मात्र पढ्न पाएँ।",
+    "ts_content_gyal": "babui kaʈhmanɖu kuimi mətrei ŋətsi khel joĩ",
+    "ts_content_gloss": "father -ERG KTM send EVID.PST only 1.SG - ERG read -PURP get -PRF"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535406,
+   "start": "317.220",
+   "end": "319.510",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Otherwise, we would not get any chance to study here.",
+    "ts_content_nep": "नत्र भए यो ठाउँमा हामीले पढन पाउँदैनथ्यौं।",
+    "ts_content_gyal": "nətrə bisjã tsu khlori ŋitsi khel ajõ",
+    "ts_content_gloss": "** ** this place -LOC 1.PL - ERG read do NEG -PL"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535411,
+   "start": "320.050",
+   "end": "322.840",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Comparing the things of our time and these days,",
+    "ts_content_nep": "मेरो पाला र आजकलको कुरा",
+    "ts_content_gyal": "ŋəe pəl te tinakpe tã",
+    "ts_content_gloss": "1.SG -GEN before and nowadays **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535416,
+   "start": "323.510",
+   "end": "327.470",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "related to education,",
+    "ts_content_nep": "हेर्यो भने आजकल शिक्षाको सम्बन्धमा",
+    "ts_content_gyal": "tsjotsi pisjə tinaka siktshjae səməndhəri",
+    "ts_content_gloss": "** ** nowadays ** **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535421,
+   "start": "327.570",
+   "end": "330.710",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I can see some progress in this field.",
+    "ts_content_nep": "पढ्ने लेख्ने सम्बन्धमा निकै माथि आएको देखें।",
+    "ts_content_gyal": "khebpripəe səmbəndhəri leo tusi khəp mroe",
+    "ts_content_gloss": "** make - EMPH - make - *** -LOC ** ** ** see PRF"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535426,
+   "start": "332.220",
+   "end": "339.520",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "During that time, I was the only one who passed the SLC exams and my",
+    "ts_content_nep": "मेरो पालामा मेरो जमानामा म एक्लै मात्रै त्यहाँ गएर मेरो बुबाले पठाएर",
+    "ts_content_gyal": "ŋəe pələri ŋəe dzəmanari ŋə kriheŋge mətrəi tsərjəerə ŋəe bəbui",
+    "ts_content_gloss": "1.SG -ERG before/earlier 1.SG -ERG time -LOC 1.SG ** only here go"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535431,
+   "start": "339.520",
+   "end": "339.540",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Silence"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535436,
+   "start": "339.890",
+   "end": "348.040",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Whichever house you go in the village these days, there is somebody",
+    "ts_content_nep": "आजकल यो गाउँमा जसको घरमा भए पनि एस एल सी उत्तीर्ण नगरेको मान्छे छैन।",
+    "ts_content_gyal": "tinagə tsu nasari soe ʈĩe pile eselsi pas arəbəe me are",
+    "ts_content_gloss": "nowadays this village -LOC ** ** say -COND School.Leaving.Certificate"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535441,
+   "start": "348.810",
+   "end": "351.820",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "There are many people who have completed ten plus two(high school).",
+    "ts_content_nep": "दश जोड दुई कमसेकम दश जोड दुई धेरैले गरेका छन् ।",
+    "ts_content_gyal": "ʈen pləs ʈu kəmsekəm ʈen pləs ʈu ləbə ləibo",
+    "ts_content_gloss": "ten-plus-two ** ten-plus-two do - NOM do - SEQ - NOM"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535446,
+   "start": "352.120",
+   "end": "357.710",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "In addition to that, there are people who have also completed a PhD.",
+    "ts_content_nep": "त्ययको साथ साथै आजभोली यो गाउँमा पिएचडी पास गर्ने मान्छे पनि छन्।",
+    "ts_content_gyal": "tsəe səthəri tinakə tsu nasari pietsɖi pas ləpəe mi mo",
+    "ts_content_gloss": "** ** nowadays this village -LOC Ph.D. pass do -NOM person COP.NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535451,
+   "start": "358.340",
+   "end": "360.730",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "In addition, there are some doctors.",
+    "ts_content_nep": "साथ साथमा डाक्टर छन्।",
+    "ts_content_gyal": "sath sathri ɖəkʈər mo",
+    "ts_content_gloss": "Also doctor COP.NPST"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535456,
+   "start": "361.020",
+   "end": "363.040",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "There are some engineers.",
+    "ts_content_nep": "आजकल इन्जिनियर निस्के।",
+    "ts_content_gyal": "tinakə indziniər toẽ",
+    "ts_content_gloss": "nowadays engineer become PRF"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535461,
+   "start": "363.330",
+   "end": "368.920",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore if we see the differences of my time and these days, there",
+    "ts_content_nep": "त्यसैले मेरो पालामा र आजकलको कुरा हेर्यो भने, भन्नेहो भने आकास जमिनको",
+    "ts_content_gyal": "tshətəsi ŋəe pəldi tinipəe tã tsjotsi pitsi pisjanəri akas dzəminəe",
+    "ts_content_gloss": "therefore 1.SG -ERG before - LOAN these days what ** say - ** say -"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535466,
+   "start": "371.130",
+   "end": "374.580",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And other thing is",
+    "ts_content_nep": "त्यस पछि अर्को कुरा के हो भने",
+    "ts_content_gyal": "tsərkjali arko tã to pisjanəri",
+    "ts_content_gloss": "after other matter ** say - COND -CVB (SIM) -LOC"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535471,
+   "start": "374.620",
+   "end": "382.930",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "many more people go outside (abroad looking for jobs) rather than",
+    "ts_content_nep": "आजकल यहाँका मान्छेहरू आफ्नो खेतिकिसान त्यसमा भन्दा पढ्ने लेख्ने भएको",
+    "ts_content_gyal": "tinagəe tsurbəe miməe ãphə̃e kheti kisani udzər bənda kheb prib",
+    "ts_content_gloss": "nowadays -GEN this - LOC -NOM person -DISC NOM - *** -GEN field"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  },
+  {
+   "id": 535476,
+   "start": "383.340",
+   "end": "390.280",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Therefore, if we look at it (from the consciousness level), it has",
+    "ts_content_nep": "त्यहि कारणले चेतनाको स्तर हेर्यो भने अहिले पहिलेको भन्दा आजकल धेरै",
+    "ts_content_gyal": "tshətəsi tsetənae istər tsome tõre oisõpəe bənda tinakəe le tusi",
+    "ts_content_gloss": "therefore ** stare/consider ** ** *** NOM comparative nowadays ** **"
+   },
+   "speakers": {
+    "ss_speaker": "SAB"
+   }
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/535086",
+   "entity_id": 535086,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 0.14,
+   "fts_end": 3.25,
+   "fts_duration": 3.11,
+   "ts_content_eng": "I will tell you how the village was settled.",
+   "ts_content_gloss": "village come ** here ** ** say COP.NPST",
+   "ts_content_gyal": "nasa khəli tsũtsi tsətã õisõ pimu",
+   "ts_content_nep": "गाउँ कसरी बन्यो त्यो कुरा अगाडि भन्छु ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535091",
+   "entity_id": 535091,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 3.28,
+   "fts_end": 3.31,
+   "fts_duration": 0.03,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535096",
+   "entity_id": 535096,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 4.39,
+   "fts_end": 8.52,
+   "fts_duration": 4.13,
+   "ts_content_eng": "This village,",
+   "ts_content_gloss": "this village **",
+   "ts_content_gyal": "tsu nasə õisõ",
+   "ts_content_nep": "यो गाउँ पहिला",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535101",
+   "entity_id": 535101,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 8.53,
+   "fts_end": 10.25,
+   "fts_duration": 1.72,
+   "ts_content_eng": "This village was settled by Ghales.",
+   "ts_content_gloss": "house Ghale clan village",
+   "ts_content_gyal": "klemai tsũpe nasə",
+   "ts_content_nep": "घलेहरूले बनाएको गाउँ (हो) ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535106",
+   "entity_id": 535106,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 12.68,
+   "fts_end": 16.03,
+   "fts_duration": 3.35,
+   "ts_content_eng": "Then the gurungs came here.",
+   "ts_content_gloss": "after other Tamu/Gurung ** come combining stay",
+   "ts_content_gyal": "tsərkjali arko təmuməe pəkhal khəira ʈi",
+   "ts_content_nep": "त्यसपछि अर्को गुरूङ्हरू आएर बसे ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535111",
+   "entity_id": 535111,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 17.65,
+   "fts_end": 21.66,
+   "fts_duration": 4.01,
+   "ts_content_eng": "Then (some people) came from Tibet.",
+   "ts_content_gloss": "after Tibet LOC ** come NOM",
+   "ts_content_gyal": "tsərkjali ʈibetro mali juməe",
+   "ts_content_nep": "त्यसपछि तिब्बतबाट आए ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535116",
+   "entity_id": 535116,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 21.86,
+   "fts_end": 23.27,
+   "fts_duration": 1.41,
+   "ts_content_eng": "Some of them stayed here.",
+   "ts_content_gloss": "some some ** stay",
+   "ts_content_gyal": "tsekəi tsekəite ʈi",
+   "ts_content_nep": "अलिअलि बसे ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535121",
+   "entity_id": 535121,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 23.94,
+   "fts_end": 26.91,
+   "fts_duration": 2.97,
+   "ts_content_eng": "Then in this village",
+   "ts_content_gloss": "here ** ** this village -LOC *** -COND NOM",
+   "ts_content_gyal": "tsəlili tsu nasəri khleməe",
+   "ts_content_nep": "त्यसपछि यो गाउँमा",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535126",
+   "entity_id": 535126,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 27.31,
+   "fts_end": 33.05,
+   "fts_duration": 5.74,
+   "ts_content_eng": "some more Gurungs came along with some Bhotes (Tibetans) .",
+   "ts_content_gloss": "other Gurung NOM after stay ** come -NOM ** NOM",
+   "ts_content_gyal": "arko təmuməe tsərkjali tu pəirmale jupəe pəiməe",
+   "ts_content_nep": "अर्को गुरुङ्हरू त्यसपछि त्यो माथि भोटेहरू आएको भोटेहरू",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535131",
+   "entity_id": 535131,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 33.43,
+   "fts_end": 36.8,
+   "fts_duration": 3.37,
+   "ts_content_eng": "people of three different casts live in this village.",
+   "ts_content_gloss": "** ** -NOM person -DISC **",
+   "ts_content_gyal": "sutho dzhatərpəe miməe ʈim",
+   "ts_content_nep": "तिन किसिमका जातको मानिसहरू बस्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535136",
+   "entity_id": 535136,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 38.96,
+   "fts_end": 41.31,
+   "fts_duration": 2.35,
+   "ts_content_eng": "After that, in this place,",
+   "ts_content_gloss": "after ** do -CVB (SEQ) here",
+   "ts_content_gyal": "tsərkjali khəs ləirə tsuri",
+   "ts_content_nep": "त्यसपछि खास गरेर यहाँ",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535141",
+   "entity_id": 535141,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 41.7,
+   "fts_end": 45.81,
+   "fts_duration": 4.11,
+   "ts_content_eng": "since many Gurungs live here,",
+   "ts_content_gloss": "this village -LOC Tamu/Gurung COP.NPST -NOM place happen - NOM - PST",
+   "ts_content_gyal": "tsu nasəri təmuməe mupəe khlo təpətsi",
+   "ts_content_nep": "यो गाउँमा धेरै गुरुङ्हरू हुने ठाउँ हुने भएकोले",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535146",
+   "entity_id": 535146,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 47.62,
+   "fts_end": 57.5,
+   "fts_duration": 9.88,
+   "ts_content_eng": "the culture and traditions of gurungs of ancient times can be found",
+   "ts_content_gloss": "yes - *** -NF -ABS?? old time there -GEN ** DM ** here Tamu/Gurung",
+   "ts_content_gyal": "təmuməe ritiriwadz təmuməe sə̃skriti hochəli purano bele kjalipəe tã",
+   "ts_content_nep": "गुरूङ्हरूको रितिरिवाज, गुरुङहरूको सँस्कृती यसरी पुरानो बेला देखिको",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535151",
+   "entity_id": 535151,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 58.47,
+   "fts_end": 65.38,
+   "fts_duration": 6.91,
+   "ts_content_eng": "People of this village speak the Gurung language.",
+   "ts_content_gloss": "from.here this village -LOC language -GEN Gurung language -GEN ** **",
+   "ts_content_gyal": "əbə tsu nasari kwie təmu kwie le pum",
+   "ts_content_nep": "अब यो गाउँमा भाषा गुरुङ् भाषा बोल्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535156",
+   "entity_id": 535156,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 65.95,
+   "fts_end": 70.13,
+   "fts_duration": 4.18,
+   "ts_content_eng": "Bhote language is also spoken a little.",
+   "ts_content_gloss": "after NOM - TAG language little.bit ** **",
+   "ts_content_gyal": "tsərkjali pwe kwi tsektsegadi pum",
+   "ts_content_nep": "त्यसपछि भोटे भाषा अलिअलि बोल्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535161",
+   "entity_id": 535161,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 70.96,
+   "fts_end": 76.72,
+   "fts_duration": 5.76,
+   "ts_content_eng": "People talk in Nepali with those who come from outside (of Manang).",
+   "ts_content_gloss": "NOM -LOC Nepali language ** here - *** -PURP -ABS?? ** stay come -",
+   "ts_content_gyal": "tsərkjəli baeerər tu khəpee mimoti pri nepali kwe pum",
+   "ts_content_nep": "त्यसपछि बाहिरबाट आउने मान्छेहरूसँग नेपाली भाषा बोल्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535166",
+   "entity_id": 535166,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 77.81,
+   "fts_end": 80.63,
+   "fts_duration": 2.82,
+   "ts_content_eng": "The people of this place are like this.",
+   "ts_content_gloss": "** become -NOM this ** -NOM person ** COP.NPST",
+   "ts_content_gyal": "hotsə təpəe tsurpəe miməe mu",
+   "ts_content_nep": "यस्तो हुने यहाँको मान्छेहरू छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535171",
+   "entity_id": 535171,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 81.81,
+   "fts_end": 89.88,
+   "fts_duration": 8.07,
+   "ts_content_eng": "If we look for the culture of the people of this place,",
+   "ts_content_gloss": "person - ** say - ** say ** this ** -NOM after this ** -NOM culture",
+   "ts_content_gyal": "tsurpəe tsərkjali tsurpəe sə̃skritiko tsəko məitsi pitsi pisənə",
+   "ts_content_nep": "यहाँको त्यसपछि यहाँको सँस्कृतिको त्यो खोज्यो भन्यो भने",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535176",
+   "entity_id": 535176,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 90.21,
+   "fts_end": 95.7,
+   "fts_duration": 5.49,
+   "ts_content_eng": "we find the culture of Gurngs passed down to generations since long",
+   "ts_content_gloss": "** DM - *** there here come - NOM -GEN Tamu/Gurung culture get -NPST",
+   "ts_content_gyal": "təm nəsjõ kjali tsəldi khəbəe təmuməe sə̃skriti jom",
+   "ts_content_nep": "पहिला देखि चल्दै आएको गुरुङ्हरुको सँस्कृति पाईन्छ ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535181",
+   "entity_id": 535181,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 95.9,
+   "fts_end": 104.15,
+   "fts_duration": 8.25,
+   "ts_content_eng": "People say to worship when someone of the village dies.",
+   "ts_content_gyal": "dzəstei ki mi simne tõri para ləg pim",
+   "ts_content_nep": "जस्तै मान्छे मर्दा पुजा (गर्दा) पुजा गर्ने भन्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535186",
+   "entity_id": 535186,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 104.51,
+   "fts_end": 111.8,
+   "fts_duration": 7.29,
+   "ts_content_eng": "The priests of the gurung community are called Kjabres.",
+   "ts_content_gloss": "say -DISC ** here -LOC Bara do - NOM -LOC Tamu/Gurung ** ** PRTCL",
+   "ts_content_gyal": "tsəri para ləpəri təmuməe puru purit tsə̃i kjəpri pimməe ʈim",
+   "ts_content_nep": "यहाँ गुरुङहरूले पुजा गर्दा पुरोहित चाहिं क्याब्रे भन्नेहरू हुन्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535191",
+   "entity_id": 535191,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 112.16,
+   "fts_end": 116.7,
+   "fts_duration": 4.54,
+   "ts_content_eng": "After that the Lamas worship their gods.",
+   "ts_content_gloss": "after here lama - ERG Bara do EVID.PST here",
+   "ts_content_gyal": "tsərkjali tsə kjopremətsi para ləmim tsuri",
+   "ts_content_nep": "त्यसपछि ती लामाहरूले पुजा गर्छन यहाँ ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535196",
+   "entity_id": 535196,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 117.01,
+   "fts_end": 121.12,
+   "fts_duration": 4.11,
+   "ts_content_eng": "Then the priests (like Lamas) sit here.",
+   "ts_content_gloss": "after priest priest -DISC stay -NPST here",
+   "ts_content_gyal": "tsərkjali pətsu pətsuməe ʈimo tsuri",
+   "ts_content_nep": "त्यसपछि पजु (लामा जस्तै) यहाँ बस्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535201",
+   "entity_id": 535201,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 121.71,
+   "fts_end": 125.73,
+   "fts_duration": 4.02,
+   "ts_content_eng": "Then the final worship of the funeral is done by the priests.",
+   "ts_content_gloss": "after priest - NOM - ERG die - NOM COP.NPST - NOM become -CVB (SIM)",
+   "ts_content_gyal": "tsərkjali pətsuməetse sipmop təmni tõri",
+   "ts_content_nep": "त्यसपछि पुजारी जातको मान्छेले मर्दा खेरि अन्तिम सँस्कारको पुजा",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535206",
+   "entity_id": 535206,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 126.68,
+   "fts_end": 132.78,
+   "fts_duration": 6.1,
+   "ts_content_eng": "While doing the Tonri worship, they call therir priests for the final",
+   "ts_content_gloss": "call -CVB (SEQ) prayer come -DISC PERF do** Tamu/Gurung prayer NEG -",
+   "ts_content_gyal": "təmuməe pudza adza ləmni tõri putsjuməe uirə putsjuuməe tse ləmem",
+   "ts_content_nep": "गुरूङ्हरूको तोंरी पुजा आजा गर्दा पुजारीहरूलाई बोलाए पछि उनीहरूले पनि",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535211",
+   "entity_id": 535211,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 134.21,
+   "fts_end": 134.22,
+   "fts_duration": 0.01,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535216",
+   "entity_id": 535216,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 134.22,
+   "fts_end": 139.26,
+   "fts_duration": 5.04,
+   "ts_content_eng": "And nowadays, some people also call Lamas.",
+   "ts_content_gloss": "and then now a days ** ** ** lama.ERG call - NOM",
+   "ts_content_gyal": "tima tinaka koi koi tsi ləmməe uiəm",
+   "ts_content_nep": "अनि आजभोलि कोही कोहिले लामा पनि बोलाउँछन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535221",
+   "entity_id": 535221,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 139.86,
+   "fts_end": 146.19,
+   "fts_duration": 6.33,
+   "ts_content_eng": "Lamas do the worshipping for others.",
+   "ts_content_gloss": "do -DISC call -CVB (SEQ) lama.ERG prayer do - EVID.PST - NPST lama",
+   "ts_content_gyal": "ləmməe uiərə ləmməe pudza ləmimu ləməə",
+   "ts_content_nep": "लामाहरू बोलाएर, लामा लामाहरूले पुजा गरिदिन्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535226",
+   "entity_id": 535226,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 147.06,
+   "fts_end": 148.6,
+   "fts_duration": 1.54,
+   "ts_content_eng": "They worship for Bara.",
+   "ts_content_gloss": "Bara say -CVB (SEQ) do - EVID.PST - NPST",
+   "ts_content_gyal": "para pirə ləmimu",
+   "ts_content_nep": "बारा (पुजा) भनेर गरिदिन्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535231",
+   "entity_id": 535231,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 148.65,
+   "fts_end": 150.94,
+   "fts_duration": 2.29,
+   "ts_content_eng": "Then they call the Lamas.",
+   "ts_content_gloss": "that ** lama.ERG ** COP.NPST",
+   "ts_content_gyal": "adzu lili ləmməe tsõm",
+   "ts_content_nep": "त्यसपछि लामाहरू हाल्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535236",
+   "entity_id": 535236,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 151.36,
+   "fts_end": 154.55,
+   "fts_duration": 3.19,
+   "ts_content_eng": "Then, some people call Brahmins.",
+   "ts_content_gloss": "after ** ** become -NOM Brahmins call NOM",
+   "ts_content_gyal": "tsərkjali koi koi təpəe pamməe uim",
+   "ts_content_nep": "त्यसपछि कसै कसैले बाहुनहरू बोलाउँछन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535241",
+   "entity_id": 535241,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 155.24,
+   "fts_end": 160.44,
+   "fts_duration": 5.2,
+   "ts_content_eng": "The Brahmins also do worshipping for them.",
+   "ts_content_gloss": "Brahmins come CVB (SEQ) Brahmins prayer NEG - *** that - here ** do",
+   "ts_content_gyal": "pamməe kherə pamməe pudza adza utsə tsəe ləmim",
+   "ts_content_nep": "बाहुनहरू आएर बाहुनहरूले पुजा आजा त्यो पनि गरिदिन्छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535246",
+   "entity_id": 535246,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 161.04,
+   "fts_end": 168.5,
+   "fts_duration": 7.46,
+   "ts_content_eng": "Therefore in this village, people follow the customs of Gurungs.",
+   "ts_content_gloss": "after - SEQ this village -LOC come - *** do - NOM -DISC Tamu/Gurung",
+   "ts_content_gyal": "tshətəsi tsu nasəri khas ləeməe təmuməe ritiriwadz bəɖi tsəlemo",
+   "ts_content_nep": "त्यही भएर यो गाउँमा खास गरेर गुरुङ्हरूको रितिरिवाज बढि चलाउँछन्।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535251",
+   "entity_id": 535251,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 168.84,
+   "fts_end": 174.23,
+   "fts_duration": 5.39,
+   "ts_content_eng": "In addition to this, they also do something of Buddhism.",
+   "ts_content_gloss": "** ** ** -LOC Buddhism ** -DISC that - here -GEN do - EVID.PST -",
+   "ts_content_gyal": "tsəe sath sathri buddə margiməe utsəe ləmimu",
+   "ts_content_nep": "त्यसको साथ साथमा बुध्ध धर्मको त्यो गराउँछन्।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535256",
+   "entity_id": 535256,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 174.49,
+   "fts_end": 178.09,
+   "fts_duration": 3.6,
+   "ts_content_eng": "After that, some rituals of Buddhism also goes on.",
+   "ts_content_gloss": "after Hinduism religion.GEN prayer ** ** LOAN COP.NPST",
+   "ts_content_gyal": "tsərkjali hindu dhərməe pudza adzae tsəldimo",
+   "ts_content_nep": "त्यसपछि हिन्दू धर्मको पुजा आजा पनि चल्छ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535261",
+   "entity_id": 535261,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 178.45,
+   "fts_end": 186.49,
+   "fts_duration": 8.04,
+   "ts_content_eng": "Therefore, three kinds of traditions are in practice here these days.",
+   "ts_content_gloss": "therefore three kinds here prayer ** religion that - this -LOC **",
+   "ts_content_gyal": "tsətəsi tinaka tsuri pudza adza dərməe utsuri sõtho prəkarərpəe jum",
+   "ts_content_nep": "त्यही भएर आजकल यहाँ पुजा आजाको धर्मको त्यसमा तिन किसिमको प्रकारको",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535266",
+   "entity_id": 535266,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 187.65,
+   "fts_end": 190.92,
+   "fts_duration": 3.27,
+   "ts_content_eng": "After that, I'll also tell you something else,",
+   "ts_content_gloss": "after 1.SG tell -DISC ** ** with **",
+   "ts_content_gyal": "tsərkjali ŋə keməe tipre tsue sath satheri",
+   "ts_content_nep": "त्यसपछि म तपाईंहरूसँग यसको साथ साथमा",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535271",
+   "entity_id": 535271,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 191.17,
+   "fts_end": 193.31,
+   "fts_duration": 2.14,
+   "ts_content_eng": "about this village.",
+   "ts_content_gloss": "this village -LOC -GEN",
+   "ts_content_gyal": "tsu nasərpəe",
+   "ts_content_nep": "यो गाउँको",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535276",
+   "entity_id": 535276,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 195.51,
+   "fts_end": 199.51,
+   "fts_duration": 4.0,
+   "ts_content_eng": "I will tell you something related to the economic condition.",
+   "ts_content_gloss": "economic state what ** ** 1.SG - PL",
+   "ts_content_gyal": "arthik isthiti taẽ tsekəti bədem ŋədzi",
+   "ts_content_nep": "मैले आर्थिक स्थितीको कुरा अलिकति बताउँछु ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535281",
+   "entity_id": 535281,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 200.13,
+   "fts_end": 207.58,
+   "fts_duration": 7.45,
+   "ts_content_eng": "During the time of my ancestors,",
+   "ts_content_gloss": "here ** *** we say *** NOM person ** before/earlier",
+   "ts_content_gyal": "tsuri təm osõ ni bhənda õesõpəe miməe pələri",
+   "ts_content_nep": "यहाँ पहिला अगाडि हामी भन्दा अगाडिको मान्छे पालोमा",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535286",
+   "entity_id": 535286,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 208.01,
+   "fts_end": 212.05,
+   "fts_duration": 4.04,
+   "ts_content_eng": "there used to be much trade transactions with Tibet.",
+   "ts_content_gloss": "here Tibet ** before business happen - NOM COP.NPST NOM here",
+   "ts_content_gyal": "tsuri ʈibbətipre pele tsh0̃ təp mupa tsuri",
+   "ts_content_nep": "यहाँ तिब्बतसँग निकै ब्यापार हुन्थ्यो यहाँ ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535291",
+   "entity_id": 535291,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 212.14,
+   "fts_end": 219.54,
+   "fts_duration": 7.4,
+   "ts_content_eng": "People used to come from Tibet with salts.",
+   "ts_content_gloss": "stay Tibet LOC ** this village up to Tibet NOM person -DISC salt take",
+   "ts_content_gyal": "tu ʈibbətto mali tsu nasa səmma ʈibbətərpəe miməe tsətsə puirə jup",
+   "ts_content_nep": "माथि तिब्बतबाट यो गाउँ सम्म तिब्बतका मान्छेहरू नुन ल्याएर आउँथे।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535296",
+   "entity_id": 535296,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 219.54,
+   "fts_end": 219.55,
+   "fts_duration": 0.01,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535301",
+   "entity_id": 535301,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 219.81,
+   "fts_end": 226.39,
+   "fts_duration": 6.58,
+   "ts_content_eng": "People from Lanjung, Tanahun, Kaski used to come here to buy salt",
+   "ts_content_gloss": "after Lamjung Tanahu Kaski here -NOM person -DISC here salt one - NOM",
+   "ts_content_gyal": "tsərkjali ləmdzuŋ tənəhu kaski tsərpəe miməe tsuri tsətsə kipəri khəp",
+   "ts_content_nep": "त्यसपछि लमजुङ्, तनहुँ, कास्की, त्यहाँको मान्छेहरू नुन लिन यहाँ आउँथे।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535306",
+   "entity_id": 535306,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 226.94,
+   "fts_end": 230.19,
+   "fts_duration": 3.25,
+   "ts_content_eng": "There used to be much more trade transaction here.",
+   "ts_content_gloss": "after here salt business before ** be.PST",
+   "ts_content_gyal": "tsərkjali tsuri tsədzə tshõ peli təm mupa",
+   "ts_content_nep": "त्यसपछि यहाँ नुन ब्यापार निकै हुन्थ्यो।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535311",
+   "entity_id": 535311,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 230.79,
+   "fts_end": 238.13,
+   "fts_duration": 7.34,
+   "ts_content_eng": "Therefore, because of the trade of salt, it was easy for them to earn",
+   "ts_content_gloss": "after - SEQ salt salt business ERG this place - LOC -NOM person -DISC",
+   "ts_content_gyal": "tshətəsi tsə tsətse tshõtsi tsu khlorpəe miməe sədziloli tsəp thup",
+   "ts_content_nep": "त्यसकारण यो नुन व्यापार यो ठाउँको मान्छे(लाई) सजिलोसँग खान लाउन",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535316",
+   "entity_id": 535316,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 238.56,
+   "fts_end": 238.58,
+   "fts_duration": 0.02,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535321",
+   "entity_id": 535321,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 238.58,
+   "fts_end": 247.34,
+   "fts_duration": 8.76,
+   "ts_content_eng": "Therefore, when Tibet was under the control of China, the salt trade",
+   "ts_content_gloss": "and then Tibet ** China + GEN ** get NOM ** salt salt -GEN businessbe",
+   "ts_content_gyal": "tima ʈibət tse tsinəe ədinəri jəpəe lisõ tsə tsətsəe tsh0̃ məjəe",
+   "ts_content_nep": "त्यसैले तिब्बत यो चिनको अधिनमा गएपछि त्यो नुनको व्यापार यहाँ हरायो ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535326",
+   "entity_id": 535326,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 248.46,
+   "fts_end": 252.96,
+   "fts_duration": 4.5,
+   "ts_content_eng": "After that the economic condition of this place was weak.",
+   "ts_content_gloss": "after this - LOC -NOM ** ** ** ** became",
+   "ts_content_gyal": "tsərkjali tsurpəe arthik isthiti tsekəeti kəmdzor təjəe",
+   "ts_content_nep": "त्यसपछि यहाँको आर्थिक स्थिति कमजोर भयो ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535331",
+   "entity_id": 535331,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 254.28,
+   "fts_end": 259.01,
+   "fts_duration": 4.73,
+   "ts_content_eng": "From now on, due to tourism,",
+   "ts_content_gloss": "nowadays here tourism",
+   "ts_content_gyal": "tekja tsuri pareʈənnəe",
+   "ts_content_nep": "अब देखि यहाँ पर्यटनको",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535336",
+   "entity_id": 535336,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 260.27,
+   "fts_end": 266.29,
+   "fts_duration": 6.02,
+   "ts_content_eng": "there is a hope that the economic condition will improve (because of",
+   "ts_content_gloss": "** ** this - LOC -NOM ** ** ** ** say -NOM hope",
+   "ts_content_gyal": "kwidzi tseketseketi tsurpəe arthik isthiti tʃhjãp təmki pipəe asa",
+   "ts_content_nep": "भाषाले अलिअलि यहाँको आर्थिक स्थिति राम्रो हुन्छ कि भन्ने आशा छ ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535341",
+   "entity_id": 535341,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 266.56,
+   "fts_end": 268.71,
+   "fts_duration": 2.15,
+   "ts_content_eng": "People did it.",
+   "ts_content_gloss": "people + ERG? do -PST",
+   "ts_content_gyal": "dzəntae ləi",
+   "ts_content_nep": "जनताले गरे ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535346",
+   "entity_id": 535346,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 269.77,
+   "fts_end": 278.52,
+   "fts_duration": 8.75,
+   "ts_content_eng": "Long ago I did not get to go to a school.",
+   "ts_content_gloss": "after here *** from.here like.this 1.SG -ERG before 1.SG - ERG read",
+   "ts_content_gyal": "tsərkjali tsur oẽsõ əbə dzəsto ŋəe pələrẽo ŋətsi khepəe khlo ajõp",
+   "ts_content_nep": "त्यसपछि यहाँ पहिले अब जस्तै मेरै पालोमा मैले पढ्ने ठाउँ पाउँदैनथें।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535351",
+   "entity_id": 535351,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 278.74,
+   "fts_end": 285.9,
+   "fts_duration": 7.16,
+   "ts_content_eng": "There was not a single primary school in Manang.",
+   "ts_content_gloss": "this Manang ** district ** primary school one read NEG.COP - NOM",
+   "ts_content_gyal": "tsu mənaŋ mənu dzilla bhori prathmik iskul kri khẽ araba",
+   "ts_content_nep": "यो मनाङ् जिल्ला भरि प्राथमिक विद्यालय एउटा एक्लै पनि थिएन।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535356",
+   "entity_id": 535356,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 285.9,
+   "fts_end": 285.91,
+   "fts_duration": 0.01,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535361",
+   "entity_id": 535361,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 286.45,
+   "fts_end": 293.03,
+   "fts_duration": 6.58,
+   "ts_content_eng": "If we went to Lamjung, there was only one school in a place named",
+   "ts_content_gloss": "Lamjung -LOC go COND Lamjung -LOC Durada say -NOM place -LOC high",
+   "ts_content_gyal": "ləmjuŋəri jasjã ləmdzuŋəre duraɖãɖa pipəe khlori hai skul kri khẽ",
+   "ts_content_nep": "लम्जुङ् गयो भने लम्जुङ्‌मा दुराङाँडा भन्ने ठाउँमा एउटा मात्र माध्यमिक",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535366",
+   "entity_id": 535366,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 293.03,
+   "fts_end": 293.08,
+   "fts_duration": 0.05,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535371",
+   "entity_id": 535371,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 293.3,
+   "fts_end": 296.58,
+   "fts_duration": 3.28,
+   "ts_content_eng": "Therefore we did not have a chance to read in this place.",
+   "ts_content_gloss": "therefore 1.SG -ERG before/earlier this place -LOC read do NEG get",
+   "ts_content_gyal": "tsətəsi ŋe pələri tsu khlori khel ajõ",
+   "ts_content_nep": "त्यसैले हाम्रो पालामा यो ठाउँमा पढन पाएनौं।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535376",
+   "entity_id": 535376,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 297.69,
+   "fts_end": 301.68,
+   "fts_duration": 3.99,
+   "ts_content_eng": "I am the first person of this place to pass the School Leaving",
+   "ts_content_gloss": "this place - LOC -NOM 1.SG before School.Leaving.Certificate pass do",
+   "ts_content_gyal": "tsu khlorpəe ŋa pəilo eselsi pas ləpəe mi",
+   "ts_content_nep": "यो ठाउँको म पहिलो एसएल सी उत्तीर्ण हुने मान्छे हुँ ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535381",
+   "entity_id": 535381,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 302.28,
+   "fts_end": 305.1,
+   "fts_duration": 2.82,
+   "ts_content_eng": "And I got the chance to pass the B.A.",
+   "ts_content_gloss": "and 1.SG - ERG B.A. pass up to do do get -PRF",
+   "ts_content_gyal": "rə ŋədzi bie pas səmmə ləl joĩ",
+   "ts_content_nep": "र मैले बि ए सम्म उत्तिर्ण गर्न पाएँ ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535386",
+   "entity_id": 535386,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 305.15,
+   "fts_end": 307.58,
+   "fts_duration": 2.43,
+   "ts_content_eng": "Then I did not get a chance to read in this school.",
+   "ts_content_gloss": "and then 1.SG - ERG this place -LOC read do NEG get",
+   "ts_content_gyal": "ʈimə ŋətsi tsu khlori khel ajõ̃̃",
+   "ts_content_nep": "अनि मैले यो ठाउँमा पढ्न पाइन ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535391",
+   "entity_id": 535391,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 307.86,
+   "fts_end": 312.26,
+   "fts_duration": 4.4,
+   "ts_content_eng": "I studied a bit in Lamjung.",
+   "ts_content_gloss": "1.SG Lamjung go combining ** read - PST",
+   "ts_content_gyal": "ŋə ləmjuŋ jaira tseketseketsi khetsi",
+   "ts_content_nep": "म लमजुङ्‌मा गएर अलि अलि पढें।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535396",
+   "entity_id": 535396,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 312.54,
+   "fts_end": 314.29,
+   "fts_duration": 1.75,
+   "ts_content_eng": "Then I went to Kathmandu.",
+   "ts_content_gloss": "after KTM go -PST",
+   "ts_content_gyal": "tsərkjali kəʈhmanɖu jai",
+   "ts_content_nep": "त्यसपछि काठमान्डु गएँ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535401",
+   "entity_id": 535401,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 314.34,
+   "fts_end": 317.2,
+   "fts_duration": 2.86,
+   "ts_content_eng": "I could study only because my father sent me to study there.",
+   "ts_content_gloss": "father -ERG KTM send EVID.PST only 1.SG - ERG read -PURP get -PRF",
+   "ts_content_gyal": "babui kaʈhmanɖu kuimi mətrei ŋətsi khel joĩ",
+   "ts_content_nep": "बाबुले काठमान्डु पठाएर मात्र पढ्न पाएँ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535406",
+   "entity_id": 535406,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 317.22,
+   "fts_end": 319.51,
+   "fts_duration": 2.29,
+   "ts_content_eng": "Otherwise, we would not get any chance to study here.",
+   "ts_content_gloss": "** ** this place -LOC 1.PL - ERG read do NEG -PL",
+   "ts_content_gyal": "nətrə bisjã tsu khlori ŋitsi khel ajõ",
+   "ts_content_nep": "नत्र भए यो ठाउँमा हामीले पढन पाउँदैनथ्यौं।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535411",
+   "entity_id": 535411,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 320.05,
+   "fts_end": 322.84,
+   "fts_duration": 2.79,
+   "ts_content_eng": "Comparing the things of our time and these days,",
+   "ts_content_gloss": "1.SG -GEN before and nowadays **",
+   "ts_content_gyal": "ŋəe pəl te tinakpe tã",
+   "ts_content_nep": "मेरो पाला र आजकलको कुरा",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535416",
+   "entity_id": 535416,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 323.51,
+   "fts_end": 327.47,
+   "fts_duration": 3.96,
+   "ts_content_eng": "related to education,",
+   "ts_content_gloss": "** ** nowadays ** **",
+   "ts_content_gyal": "tsjotsi pisjə tinaka siktshjae səməndhəri",
+   "ts_content_nep": "हेर्यो भने आजकल शिक्षाको सम्बन्धमा",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535421",
+   "entity_id": 535421,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 327.57,
+   "fts_end": 330.71,
+   "fts_duration": 3.14,
+   "ts_content_eng": "I can see some progress in this field.",
+   "ts_content_gloss": "** make - EMPH - make - *** -LOC ** ** ** see PRF",
+   "ts_content_gyal": "khebpripəe səmbəndhəri leo tusi khəp mroe",
+   "ts_content_nep": "पढ्ने लेख्ने सम्बन्धमा निकै माथि आएको देखें।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535426",
+   "entity_id": 535426,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 332.22,
+   "fts_end": 339.52,
+   "fts_duration": 7.3,
+   "ts_content_eng": "During that time, I was the only one who passed the SLC exams and my",
+   "ts_content_gloss": "1.SG -ERG before/earlier 1.SG -ERG time -LOC 1.SG ** only here go",
+   "ts_content_gyal": "ŋəe pələri ŋəe dzəmanari ŋə kriheŋge mətrəi tsərjəerə ŋəe bəbui",
+   "ts_content_nep": "मेरो पालामा मेरो जमानामा म एक्लै मात्रै त्यहाँ गएर मेरो बुबाले पठाएर",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535431",
+   "entity_id": 535431,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 339.52,
+   "fts_end": 339.54,
+   "fts_duration": 0.02,
+   "ts_content_eng": "Silence",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535436",
+   "entity_id": 535436,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 339.89,
+   "fts_end": 348.04,
+   "fts_duration": 8.15,
+   "ts_content_eng": "Whichever house you go in the village these days, there is somebody",
+   "ts_content_gloss": "nowadays this village -LOC ** ** say -COND School.Leaving.Certificate",
+   "ts_content_gyal": "tinagə tsu nasari soe ʈĩe pile eselsi pas arəbəe me are",
+   "ts_content_nep": "आजकल यो गाउँमा जसको घरमा भए पनि एस एल सी उत्तीर्ण नगरेको मान्छे छैन।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535441",
+   "entity_id": 535441,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 348.81,
+   "fts_end": 351.82,
+   "fts_duration": 3.01,
+   "ts_content_eng": "There are many people who have completed ten plus two(high school).",
+   "ts_content_gloss": "ten-plus-two ** ten-plus-two do - NOM do - SEQ - NOM",
+   "ts_content_gyal": "ʈen pləs ʈu kəmsekəm ʈen pləs ʈu ləbə ləibo",
+   "ts_content_nep": "दश जोड दुई कमसेकम दश जोड दुई धेरैले गरेका छन् ।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535446",
+   "entity_id": 535446,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 352.12,
+   "fts_end": 357.71,
+   "fts_duration": 5.59,
+   "ts_content_eng": "In addition to that, there are people who have also completed a PhD.",
+   "ts_content_gloss": "** ** nowadays this village -LOC Ph.D. pass do -NOM person COP.NPST",
+   "ts_content_gyal": "tsəe səthəri tinakə tsu nasari pietsɖi pas ləpəe mi mo",
+   "ts_content_nep": "त्ययको साथ साथै आजभोली यो गाउँमा पिएचडी पास गर्ने मान्छे पनि छन्।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535451",
+   "entity_id": 535451,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 358.34,
+   "fts_end": 360.73,
+   "fts_duration": 2.39,
+   "ts_content_eng": "In addition, there are some doctors.",
+   "ts_content_gloss": "Also doctor COP.NPST",
+   "ts_content_gyal": "sath sathri ɖəkʈər mo",
+   "ts_content_nep": "साथ साथमा डाक्टर छन्।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535456",
+   "entity_id": 535456,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 361.02,
+   "fts_end": 363.04,
+   "fts_duration": 2.02,
+   "ts_content_eng": "There are some engineers.",
+   "ts_content_gloss": "nowadays engineer become PRF",
+   "ts_content_gyal": "tinakə indziniər toẽ",
+   "ts_content_nep": "आजकल इन्जिनियर निस्के।",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535461",
+   "entity_id": 535461,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 363.33,
+   "fts_end": 368.92,
+   "fts_duration": 5.59,
+   "ts_content_eng": "Therefore if we see the differences of my time and these days, there",
+   "ts_content_gloss": "therefore 1.SG -ERG before - LOAN these days what ** say - ** say -",
+   "ts_content_gyal": "tshətəsi ŋəe pəldi tinipəe tã tsjotsi pitsi pisjanəri akas dzəminəe",
+   "ts_content_nep": "त्यसैले मेरो पालामा र आजकलको कुरा हेर्यो भने, भन्नेहो भने आकास जमिनको",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535466",
+   "entity_id": 535466,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 371.13,
+   "fts_end": 374.58,
+   "fts_duration": 3.45,
+   "ts_content_eng": "And other thing is",
+   "ts_content_gloss": "after other matter ** say - COND -CVB (SIM) -LOC",
+   "ts_content_gyal": "tsərkjali arko tã to pisjanəri",
+   "ts_content_nep": "त्यस पछि अर्को कुरा के हो भने",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535471",
+   "entity_id": 535471,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 374.62,
+   "fts_end": 382.93,
+   "fts_duration": 8.31,
+   "ts_content_eng": "many more people go outside (abroad looking for jobs) rather than",
+   "ts_content_gloss": "nowadays -GEN this - LOC -NOM person -DISC NOM - *** -GEN field",
+   "ts_content_gyal": "tinagəe tsurbəe miməe ãphə̃e kheti kisani udzər bənda kheb prib",
+   "ts_content_nep": "आजकल यहाँका मान्छेहरू आफ्नो खेतिकिसान त्यसमा भन्दा पढ्ने लेख्ने भएको",
+   "ss_speaker": "SAB"
+  },
+  {
+   "id": "f96eqj/tcu/535476",
+   "entity_id": 535476,
+   "ss_language": "und",
+   "is_trid": 8001,
+   "fts_start": 383.34,
+   "fts_end": 390.28,
+   "fts_duration": 6.94,
+   "ts_content_eng": "Therefore, if we look at it (from the consciousness level), it has",
+   "ts_content_gloss": "therefore ** stare/consider ** ** *** NOM comparative nowadays ** **",
+   "ts_content_gyal": "tshətəsi tsetənae istər tsome tõre oisõpəe bənda tinakəe le tusi",
+   "ts_content_nep": "त्यहि कारणले चेतनाको स्तर हेर्यो भने अहिले पहिलेको भन्दा आजकल धेरै",
+   "ss_speaker": "SAB"
+  }
+ ]
+}

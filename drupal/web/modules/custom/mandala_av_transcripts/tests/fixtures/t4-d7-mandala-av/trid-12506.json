@@ -1,0 +1,722 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 12506,
+  "source_format": "vtt",
+  "has_edits": false,
+  "tiers": [
+   "dzo_bod",
+   "ts_content_eng"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "dzo_bod",
+  "ts_content_eng"
+ ],
+ "units": [
+  {
+   "id": 824901,
+   "start": "9.210",
+   "end": "11.120",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འབྲུག་རྒྱལ་ལྔ་པ་གསེར་ཁྲི་གུ་ལུ་བཞུགས། །",
+    "ts_content_eng": "The fifth king sits on the golden throne"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824906,
+   "start": "11.120",
+   "end": "13.050",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འབྲུག་རྒྱལ་བཞི་པ་གསེར་ཁྲི་གཡས་ལས་བཞུགས། །",
+    "ts_content_eng": "On the right golden throne sits the fourth king"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824911,
+   "start": "13.050",
+   "end": "14.270",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཨ་ཞེ་རྗེ་བཙུན་གསེར་ཁྲི་གཡོན་ལས་བཞུགས། །",
+    "ts_content_eng": "The queen Jetsun sits on the left golden throne"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824916,
+   "start": "14.270",
+   "end": "17.020",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "མངའ་བདག་སྐུ་འཁོར་གསེར་ཁྲི་བསྐོར་ཏེ་བཞུགས། །",
+    "ts_content_eng": "The royal family sits around the golden throne"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824921,
+   "start": "17.020",
+   "end": "18.230",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཟས་ནོར་ལོངས་སྤྱོད་གནམ་གྱི་བང་མཛོད་འདྲ། །",
+    "ts_content_eng": "Foods and wealth simlars the treasures of the sky"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824926,
+   "start": "18.230",
+   "end": "20.150",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ནམ་ཡང་རྫོགས་པ་མེད་པའི་རྟེན་འབྲེལ་བཟང་། །",
+    "ts_content_eng": "Fortunate for ever lasting treasures"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824931,
+   "start": "20.150",
+   "end": "22.090",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "སྲས་དང་སྲོས་མོ་ཉིམ་དང་ཟླ་བ་འདྲ། །",
+    "ts_content_eng": "The prince and princess resembles the sun and moon"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824936,
+   "start": "22.090",
+   "end": "24.110",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཧ་ཡང་སྐུ་ཚེ་རིང་ཅིག་(ཞིང་)དགུང་ལས་མཐོ། །",
+    "ts_content_eng": "May live long and shine high than a sky."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824941,
+   "start": "24.110",
+   "end": "26.040",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ད་རུང་སྐུ་ཚེ་ཉི་ཟླ་གཉིས་དང་མཉམ། །",
+    "ts_content_eng": "Again the life equals the sun and moon,"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824946,
+   "start": "26.040",
+   "end": "27.230",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "མགོནམ་སངས་རྒྱས་སྟོང་གི་སྤྲུལ་པའི་སྐུ། །",
+    "ts_content_eng": "of the lord buddha's emanation body."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824951,
+   "start": "27.230",
+   "end": "29.070",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དཔོན་མཐུ་ཆེན་ངག་དབང་ཆོས་རྒྱལ་གྱི། །",
+    "ts_content_eng": "To the great powerful Ngawang Chhogyal's,"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824956,
+   "start": "29.070",
+   "end": "31.080",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "བདག་སྒོ་གསུམ་གུས་ལ་ཕྱག་འཚལ་ལོ། །",
+    "ts_content_eng": "body, speech and mind(3 media) I postrate."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824961,
+   "start": "31.080",
+   "end": "32.290",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དགུང་ད་རེས་བཀྲ་ཤིས་ཟླ་བའི་ནང་། །",
+    "ts_content_eng": "Today in this sky of auspicious moon"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824966,
+   "start": "32.290",
+   "end": "34.180",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "གསུང་སྙན་ངག་སྡེབ་སྦྱོར་མ་ཚང་རུང། །",
+    "ts_content_eng": "Though my ballad lack verses, poetic and rhetoric"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824971,
+   "start": "34.180",
+   "end": "36.060",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "སྙན་ལེགས་པར་གསོན་ཅིག་[བདེ་ཞིག་གི །?]",
+    "ts_content_eng": "Please listen it carefully."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824976,
+   "start": "36.060",
+   "end": "38.090",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དགུང་མཐོ་བ་གནམ་གྱི་དཀྱིལ་འཁོར་ནང་། །",
+    "ts_content_eng": "In the mandala of high sky"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824981,
+   "start": "38.090",
+   "end": "39.290",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འོད་གསལ་བ་ཁྲི་གདུགས་ཉི་མ་བཞུགས། །",
+    "ts_content_eng": "dwells a clear bright sun"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 824991,
+   "start": "39.290",
+   "end": "41.150",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཕྱི་གླིང་བཞི་མུན་པ་གསལ་བའི་རི། །",
+    "ts_content_eng": "mountain that clear the darkness of four external continents"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825001,
+   "start": "41.150",
+   "end": "43.070",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ནང་འཛམ་གླིང་ཡོངས་ཀྱི་རྒྱན་དུ་ཤར། །",
+    "ts_content_eng": "Shines as a crown of whole inner world"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825011,
+   "start": "43.070",
+   "end": "45.090",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དགྲ་གཟའ་འཛིན་གནོད་པ་མ་བྱུང་བར། །",
+    "ts_content_eng": "Without occurrence of enemy eclipse's harm"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825026,
+   "start": "45.090",
+   "end": "47.040",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "དཀར་སངས་གསེར་གྱིས་གནོན་པའི་རྟེན་འབྲེལ་བཟང་། །",
+    "ts_content_eng": "May be the good auspices of suppression by a bright gold (sun)"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825031,
+   "start": "47.040",
+   "end": "48.250",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འོག་ཀླུ་ཡི་རྡོ་རྗེ་རྒྱ་གྲམ་ཁར། །",
+    "ts_content_eng": "On the crossed vajra of serpent below"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825041,
+   "start": "48.250",
+   "end": "50.150",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ས་པད་མ་འདབ་བརྒྱད་གཡང་ཅིག་ཆགས། །",
+    "ts_content_eng": "Grows a lotus of essence of prosperity."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825051,
+   "start": "50.150",
+   "end": "52.150",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཕྱི་རྩི་ཤིང་ཀུན་གྱི་ལོ་ཐོག་ལེགས། །",
+    "ts_content_eng": "The produce of plant vegetation are good"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825061,
+   "start": "52.150",
+   "end": "54.050",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ནང་གཡུ་ཡི་རི་རྒྱལ་ལྷུན་པོ་བཞུགས། །",
+    "ts_content_eng": "Dwells the mountain tise of turquoise"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825066,
+   "start": "54.050",
+   "end": "55.230",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ས་སྡང་བའི་དགྲ་ཡང་མ་བྱུང་བར། །",
+    "ts_content_eng": "Without the occurrence of warthful enemies"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  },
+  {
+   "id": 825071,
+   "start": "55.230",
+   "end": "0.000",
+   "end_original": null,
+   "timecode_status": "last_unit_no_end",
+   "tiers": {
+    "dzo_bod": "སྟོང་གསུམ་མནྡྲལ་ཕུལ་བའི་རྟེན་འབྲེལ་བཟང་།།   །།",
+    "ts_content_eng": "May be the good auspices of offerings to the 3000 world systems of the universe."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+   }
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/824901",
+   "entity_id": 824901,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 9.21,
+   "fts_end": 11.12,
+   "fts_duration": 1.91,
+   "dzo_bod": "འབྲུག་རྒྱལ་ལྔ་པ་གསེར་ཁྲི་གུ་ལུ་བཞུགས། །",
+   "ts_content_eng": "The fifth king sits on the golden throne",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824906",
+   "entity_id": 824906,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 11.12,
+   "fts_end": 13.05,
+   "fts_duration": 1.93,
+   "dzo_bod": "འབྲུག་རྒྱལ་བཞི་པ་གསེར་ཁྲི་གཡས་ལས་བཞུགས། །",
+   "ts_content_eng": "On the right golden throne sits the fourth king",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824911",
+   "entity_id": 824911,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 13.05,
+   "fts_end": 14.27,
+   "fts_duration": 1.22,
+   "dzo_bod": "ཨ་ཞེ་རྗེ་བཙུན་གསེར་ཁྲི་གཡོན་ལས་བཞུགས། །",
+   "ts_content_eng": "The queen Jetsun sits on the left golden throne",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824916",
+   "entity_id": 824916,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 14.27,
+   "fts_end": 17.02,
+   "fts_duration": 2.75,
+   "dzo_bod": "མངའ་བདག་སྐུ་འཁོར་གསེར་ཁྲི་བསྐོར་ཏེ་བཞུགས། །",
+   "ts_content_eng": "The royal family sits around the golden throne",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824921",
+   "entity_id": 824921,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 17.02,
+   "fts_end": 18.23,
+   "fts_duration": 1.21,
+   "dzo_bod": "ཟས་ནོར་ལོངས་སྤྱོད་གནམ་གྱི་བང་མཛོད་འདྲ། །",
+   "ts_content_eng": "Foods and wealth simlars the treasures of the sky",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824926",
+   "entity_id": 824926,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 18.23,
+   "fts_end": 20.15,
+   "fts_duration": 1.92,
+   "dzo_bod": "ནམ་ཡང་རྫོགས་པ་མེད་པའི་རྟེན་འབྲེལ་བཟང་། །",
+   "ts_content_eng": "Fortunate for ever lasting treasures",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824931",
+   "entity_id": 824931,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 20.15,
+   "fts_end": 22.09,
+   "fts_duration": 1.94,
+   "dzo_bod": "སྲས་དང་སྲོས་མོ་ཉིམ་དང་ཟླ་བ་འདྲ། །",
+   "ts_content_eng": "The prince and princess resembles the sun and moon",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824936",
+   "entity_id": 824936,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 22.09,
+   "fts_end": 24.11,
+   "fts_duration": 2.02,
+   "dzo_bod": "ཧ་ཡང་སྐུ་ཚེ་རིང་ཅིག་(ཞིང་)དགུང་ལས་མཐོ། །",
+   "ts_content_eng": "May live long and shine high than a sky.",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824941",
+   "entity_id": 824941,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 24.11,
+   "fts_end": 26.04,
+   "fts_duration": 1.93,
+   "dzo_bod": "ད་རུང་སྐུ་ཚེ་ཉི་ཟླ་གཉིས་དང་མཉམ། །",
+   "ts_content_eng": "Again the life equals the sun and moon,",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824946",
+   "entity_id": 824946,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 26.04,
+   "fts_end": 27.23,
+   "fts_duration": 1.19,
+   "dzo_bod": "མགོནམ་སངས་རྒྱས་སྟོང་གི་སྤྲུལ་པའི་སྐུ། །",
+   "ts_content_eng": "of the lord buddha's emanation body.",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824951",
+   "entity_id": 824951,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 27.23,
+   "fts_end": 29.07,
+   "fts_duration": 1.84,
+   "dzo_bod": "དཔོན་མཐུ་ཆེན་ངག་དབང་ཆོས་རྒྱལ་གྱི། །",
+   "ts_content_eng": "To the great powerful Ngawang Chhogyal's,",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824956",
+   "entity_id": 824956,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 29.07,
+   "fts_end": 31.08,
+   "fts_duration": 2.01,
+   "dzo_bod": "བདག་སྒོ་གསུམ་གུས་ལ་ཕྱག་འཚལ་ལོ། །",
+   "ts_content_eng": "body, speech and mind(3 media) I postrate.",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824961",
+   "entity_id": 824961,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 31.08,
+   "fts_end": 32.29,
+   "fts_duration": 1.21,
+   "dzo_bod": "དགུང་ད་རེས་བཀྲ་ཤིས་ཟླ་བའི་ནང་། །",
+   "ts_content_eng": "Today in this sky of auspicious moon",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824966",
+   "entity_id": 824966,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 32.29,
+   "fts_end": 34.18,
+   "fts_duration": 1.89,
+   "dzo_bod": "གསུང་སྙན་ངག་སྡེབ་སྦྱོར་མ་ཚང་རུང། །",
+   "ts_content_eng": "Though my ballad lack verses, poetic and rhetoric",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824971",
+   "entity_id": 824971,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 34.18,
+   "fts_end": 36.06,
+   "fts_duration": 1.88,
+   "dzo_bod": "སྙན་ལེགས་པར་གསོན་ཅིག་[བདེ་ཞིག་གི །?]",
+   "ts_content_eng": "Please listen it carefully.",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824976",
+   "entity_id": 824976,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 36.06,
+   "fts_end": 38.09,
+   "fts_duration": 2.03,
+   "dzo_bod": "དགུང་མཐོ་བ་གནམ་གྱི་དཀྱིལ་འཁོར་ནང་། །",
+   "ts_content_eng": "In the mandala of high sky",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824981",
+   "entity_id": 824981,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 38.09,
+   "fts_end": 39.29,
+   "fts_duration": 1.2,
+   "dzo_bod": "འོད་གསལ་བ་ཁྲི་གདུགས་ཉི་མ་བཞུགས། །",
+   "ts_content_eng": "dwells a clear bright sun",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/824991",
+   "entity_id": 824991,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 39.29,
+   "fts_end": 41.15,
+   "fts_duration": 1.86,
+   "dzo_bod": "ཕྱི་གླིང་བཞི་མུན་པ་གསལ་བའི་རི། །",
+   "ts_content_eng": "mountain that clear the darkness of four external continents",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825001",
+   "entity_id": 825001,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 41.15,
+   "fts_end": 43.07,
+   "fts_duration": 1.92,
+   "dzo_bod": "ནང་འཛམ་གླིང་ཡོངས་ཀྱི་རྒྱན་དུ་ཤར། །",
+   "ts_content_eng": "Shines as a crown of whole inner world",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825011",
+   "entity_id": 825011,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 43.07,
+   "fts_end": 45.09,
+   "fts_duration": 2.02,
+   "dzo_bod": "དགྲ་གཟའ་འཛིན་གནོད་པ་མ་བྱུང་བར། །",
+   "ts_content_eng": "Without occurrence of enemy eclipse's harm",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825026",
+   "entity_id": 825026,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 45.09,
+   "fts_end": 47.04,
+   "fts_duration": 1.95,
+   "dzo_bod": "དཀར་སངས་གསེར་གྱིས་གནོན་པའི་རྟེན་འབྲེལ་བཟང་། །",
+   "ts_content_eng": "May be the good auspices of suppression by a bright gold (sun)",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825031",
+   "entity_id": 825031,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 47.04,
+   "fts_end": 48.25,
+   "fts_duration": 1.21,
+   "dzo_bod": "འོག་ཀླུ་ཡི་རྡོ་རྗེ་རྒྱ་གྲམ་ཁར། །",
+   "ts_content_eng": "On the crossed vajra of serpent below",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825041",
+   "entity_id": 825041,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 48.25,
+   "fts_end": 50.15,
+   "fts_duration": 1.9,
+   "dzo_bod": "ས་པད་མ་འདབ་བརྒྱད་གཡང་ཅིག་ཆགས། །",
+   "ts_content_eng": "Grows a lotus of essence of prosperity.",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825051",
+   "entity_id": 825051,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 50.15,
+   "fts_end": 52.15,
+   "fts_duration": 2.0,
+   "dzo_bod": "ཕྱི་རྩི་ཤིང་ཀུན་གྱི་ལོ་ཐོག་ལེགས། །",
+   "ts_content_eng": "The produce of plant vegetation are good",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825061",
+   "entity_id": 825061,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 52.15,
+   "fts_end": 54.05,
+   "fts_duration": 1.9,
+   "dzo_bod": "ནང་གཡུ་ཡི་རི་རྒྱལ་ལྷུན་པོ་བཞུགས། །",
+   "ts_content_eng": "Dwells the mountain tise of turquoise",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825066",
+   "entity_id": 825066,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 54.05,
+   "fts_end": 55.23,
+   "fts_duration": 1.18,
+   "dzo_bod": "ས་སྡང་བའི་དགྲ་ཡང་མ་བྱུང་བར། །",
+   "ts_content_eng": "Without the occurrence of warthful enemies",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  },
+  {
+   "id": "f96eqj/tcu/825071",
+   "entity_id": 825071,
+   "ss_language": "und",
+   "is_trid": 12506,
+   "fts_start": 55.23,
+   "fts_end": 0.0,
+   "fts_duration": -55.23,
+   "dzo_bod": "སྟོང་གསུམ་མནྡྲལ་ཕུལ་བའི་རྟེན་འབྲེལ་བཟང་།།   །།",
+   "ts_content_eng": "May be the good auspices of offerings to the 3000 world systems of the universe.",
+   "ss_speaker_dzo": "རིག་འཛིན་སྒྲོལ་"
+  }
+ ]
+}
