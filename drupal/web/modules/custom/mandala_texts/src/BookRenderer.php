@@ -26,9 +26,16 @@ use Drupal\node\NodeInterface;
  *   which drops a hidden parent with its whole subtree (S3: 1,410 published
  *   D7 pages would vanish). Each page is access-checked on its own.
  * - Sibling order is Book's own key: weight, then title, then nid.
- * - Markup is D7's single_text_body: section/title/content classes,
- *   text-level-<depth>, and newlines between elements (the raw text needs
- *   them to keep words apart, S6).
+ * - Markup is what live D7 serves: the shanti_sarvaka_texts theme's
+ *   single_text_body row template (checked on live D7 14679, 2026-12-11),
+ *   which overrides the view's field rewrite that Spike 13 copied. Each
+ *   section carries the page's language (field_dc_lang_code, else the
+ *   book's) and its KMaps tags, with newlines between elements (the raw
+ *   text needs them to keep words apart, S6).
+ * - A section also gets a second, empty anchor with its D11 nid (Than,
+ *   2026-12-11), so the React reader's #shanti-texts-{Solr id} jumps work
+ *   once Solr ids are D11 nids (TX8), unless that id is another page's D7
+ *   anchor in the same book.
  * - Anchors use the D7 nid (field_legacy_nid), so deep links such as
  *   #shanti-texts-14209 keep working; a D11-made page has no D7 nid and uses
  *   its D11 nid.
@@ -76,7 +83,10 @@ class BookRenderer {
    * @return array
    *   - sections: render array of the page sections (D7 single_text_body).
    *   - contents: render array of the Contents list (D7 single_text_toc).
-   *   - pages: visible pages in outline order, nid => [anchor, depth, node].
+   *   - toc: Contents rows, nid => [anchor, pid, title, lang] (contentsList).
+   *   - pages: visible pages in outline order,
+   *     nid => [anchor, depth, node, lang].
+   *   - lang: the book's language code ('en' when it has none).
    *   - cache: the CacheableMetadata already applied to both render arrays.
    */
   public function build(int $bid): array {
@@ -92,6 +102,13 @@ class BookRenderer {
     $cache = (new CacheableMetadata())
       ->addCacheTags(['bid:' . $bid])
       ->addCacheContexts(self::CACHE_CONTEXTS);
+    // D7 shanti_texts_get_lang_code(): the page's own, else the book's,
+    // else en.
+    $bookLang = (isset($nodes[$bid]) ? self::langCode($nodes[$bid]) : '') ?: 'en';
+    $anchors = [];
+    foreach ($outline as $nid => $depth) {
+      $anchors[self::anchor($nodes[$nid])] = TRUE;
+    }
     $sections = [];
     $pages = [];
     foreach ($outline as $nid => $depth) {
@@ -106,8 +123,10 @@ class BookRenderer {
         continue;
       }
       $anchor = self::anchor($node);
-      $pages[$nid] = ['anchor' => $anchor, 'depth' => $depth, 'node' => $node];
-      $sections[$nid] = $this->section($node, $anchor, $depth);
+      $lang = self::langCode($node) ?: $bookLang;
+      $alias = (string) $nid !== $anchor && !isset($anchors[(string) $nid]) ? (string) $nid : NULL;
+      $pages[$nid] = ['anchor' => $anchor, 'depth' => $depth, 'node' => $node, 'lang' => $lang];
+      $sections[$nid] = $this->section($node, $anchor, $depth, $lang, $alias);
     }
 
     $toc = [];
@@ -117,6 +136,7 @@ class BookRenderer {
           'anchor' => $page['anchor'],
           'pid' => (int) $rows[$nid]['pid'],
           'title' => $titles[$nid],
+          'lang' => $page['lang'],
         ];
       }
     }
@@ -128,7 +148,9 @@ class BookRenderer {
     return [
       'sections' => $sections,
       'contents' => $contents,
+      'toc' => $toc,
       'pages' => $pages,
+      'lang' => $bookLang,
       'cache' => $cache,
     ];
   }
@@ -175,36 +197,76 @@ class BookRenderer {
   }
 
   /**
-   * One page's section, as D7's single_text_body row.
+   * One page's section, as live D7's single_text_body row.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The page.
+   * @param string $anchor
+   *   Its anchor id (D7 nid, else D11 nid).
+   * @param int $depth
+   *   Its outline depth.
+   * @param string $lang
+   *   Its language code.
+   * @param string|null $alias
+   *   A second anchor id (the D11 nid), or NULL for none.
    */
-  protected function section(NodeInterface $node, string $anchor, int $depth): array {
+  protected function section(NodeInterface $node, string $anchor, int $depth, string $lang, ?string $alias = NULL): array {
     $id = Html::escape($anchor);
     $section = [
-      '#prefix' => Markup::create("\n<div class=\"shanti-texts-section\">\n"
-        . '<a name="shanti-texts-' . $id . '"></a>' . "\n"
-        . '<div id="shanti-texts-' . $id . '" class="shanti-texts-section-title text-level-' . $depth . '">'
-        . Html::escape((string) $node->label()) . "</div>\n"
-        . '<div class="shanti-texts-section-content">'),
-      '#suffix' => Markup::create("</div>\n</div>\n"),
+      '#prefix' => Markup::create("\n" . '<a name="shanti-texts-' . $id . '"></a>'
+        . ($alias !== NULL ? '<a name="shanti-texts-' . Html::escape($alias) . '"></a>' : '') . "\n"
+        . '<div id="shanti-texts-' . $id . '-all" class="shanti-texts-section text-level-' . $depth . '"'
+        . ($lang !== '' ? ' lang="' . Html::escape($lang) . '"' : '') . ">\n"
+        . '<div id="shanti-texts-' . $id . '">' . "\n"
+        . '<div class="shanti-texts-section-title text-level-' . $depth . '">'
+        . Html::escape((string) $node->label()) . "</div>\n</div>\n"),
+      '#suffix' => Markup::create("</div>\n"),
+      'content' => [
+        '#prefix' => Markup::create('<div class="shanti-texts-section-content">'),
+        '#suffix' => Markup::create("</div>\n"),
+      ],
     ];
     if ($node->hasField('field_book_content') && !$node->get('field_book_content')->isEmpty()) {
       $item = $node->get('field_book_content')->first();
       // An element, not check_markup(), so the filters' attachments (the
       // footnote dialog library) reach the page.
-      $section['body'] = [
+      $section['content']['body'] = [
         '#type' => 'processed_text',
         '#text' => (string) $item->value,
         '#format' => $item->format,
       ];
       $notes = NotesList::forNode($node, $this->renderer);
       if ($notes !== '') {
-        $section['notes'] = [
+        $section['content']['notes'] = [
           '#markup' => Markup::create($notes),
           '#cache' => ['tags' => ['config:filter.format.footnote']],
         ];
       }
     }
+    // D7 printed the page's Subjects, Places and Terms after its content.
+    $kmaps = [];
+    foreach (['field_kmap_term', 'field_kmap_places', 'field_kmap_terms'] as $field) {
+      if ($node->hasField($field) && !$node->get($field)->isEmpty()) {
+        $kmaps[$field] = $node->get($field)->view(['label' => 'hidden', 'type' => 'kmap_popover_formatter']);
+      }
+    }
+    if ($kmaps) {
+      $section['kmaps'] = $kmaps + [
+        '#prefix' => Markup::create('<div class="shanti-texts-section-kmaps">'),
+        '#suffix' => Markup::create("</div>\n"),
+      ];
+    }
     return $section;
+  }
+
+  /**
+   * A page's own language code (field_dc_lang_code), or ''.
+   */
+  public static function langCode(NodeInterface $node): string {
+    if ($node->hasField('field_dc_lang_code') && !$node->get('field_dc_lang_code')->isEmpty()) {
+      return (string) $node->get('field_dc_lang_code')->value;
+    }
+    return '';
   }
 
   /**
@@ -253,37 +315,54 @@ class BookRenderer {
   }
 
   /**
-   * The Contents list, shaped like D7's single_text_toc (views_tree).
+   * The Contents block for /api/json: root link, then contentsList().
    *
    * @param array $toc
    *   Shown pages below the root, in outline order:
-   *   nid => ['anchor' => string, 'pid' => int, 'title' => string].
+   *   nid => ['anchor' => string, 'pid' => int, 'title' => string,
+   *   'lang' => string (optional)].
    * @param array|null $root
    *   ['anchor' => string, 'title' => string] when the root is shown.
    */
   public static function contents(array $toc, ?array $root): string {
+    $head = '';
+    if ($root !== NULL) {
+      $head = '<div class="shanti-texts-toc-root"><a href="#shanti-texts-' . Html::escape($root['anchor']) . '">'
+        . Html::escape($root['title']) . '</a></div>';
+    }
+    return '<div id="shanti-texts-toc">' . $head . self::contentsList($toc) . '</div>';
+  }
+
+  /**
+   * The Contents list, shaped like live D7's single_text_toc (views_tree).
+   *
+   * A page whose parent is not shown moves to the top level (S4).
+   *
+   * @param array $toc
+   *   As contents().
+   * @param string[] $controls
+   *   Optional HTML after each page's link (the book page's edit buttons),
+   *   keyed by nid.
+   */
+  public static function contentsList(array $toc, array $controls = []): string {
     $byParent = [];
     foreach ($toc as $nid => $row) {
       $byParent[isset($toc[$row['pid']]) ? $row['pid'] : 0][] = $nid;
     }
-    $list = static function (int $parent) use (&$list, $byParent, $toc): string {
+    $list = static function (int $parent) use (&$list, $byParent, $toc, $controls): string {
       if (empty($byParent[$parent])) {
         return '';
       }
       $out = '<ul>';
       foreach ($byParent[$parent] as $nid) {
         $id = Html::escape($toc[$nid]['anchor']);
-        $out .= '<li><a href="#shanti-texts-' . $id . '" id="shanti-texts-toc-' . $id . '">'
-          . Html::escape($toc[$nid]['title']) . '</a>' . $list($nid) . '</li>';
+        $lang = ($toc[$nid]['lang'] ?? '') !== '' ? ' lang="' . Html::escape($toc[$nid]['lang']) . '"' : '';
+        $out .= '<li><a' . $lang . ' href="#shanti-texts-' . $id . '" id="shanti-texts-toc-' . $id . '">'
+          . Html::escape($toc[$nid]['title']) . '</a>' . ($controls[$nid] ?? '') . $list($nid) . '</li>';
       }
       return $out . '</ul>';
     };
-    $head = '';
-    if ($root !== NULL) {
-      $head = '<div class="shanti-texts-toc-root"><a href="#shanti-texts-' . Html::escape($root['anchor']) . '">'
-        . Html::escape($root['title']) . '</a></div>';
-    }
-    return '<div id="shanti-texts-toc">' . $head . $list(0) . '</div>';
+    return $list(0);
   }
 
 }
