@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-11  
 **Participants:** Than Grove, Claude Code  
-**Outcome:** PR #462 (whole-book renderer, TX20 core) and PR #463 (`/api/json` for books, TX23) merged and deployed; issue #461 filed; deferred notes on duplicate-chapter books and Images JSONP. Decisions: JSONP answers as anonymous only (as D7; revisit after migration); sections get a second anchor with the D11 nid. See [ADR 021](../adr/021-texts-whole-book-display.md) and [Sprint 5](../sprints/sprint-05-texts-core-implementation.md).
+**Outcome:** PR #462 (whole-book renderer, TX20 core) and PR #463 (`/api/json` for books, TX23) merged and deployed; issue #461 filed; deferred notes on duplicate-chapter books and Images JSONP. Decisions: JSONP answers as anonymous only (as D7; revisit after migration); sections get a second anchor with the D11 nid. See [ADR 021](../adr/021-texts-book-outline-render-and-routes.md) and [Sprint 5](../sprints/sprint-05-texts-core-implementation.md).
 
 ---
 
