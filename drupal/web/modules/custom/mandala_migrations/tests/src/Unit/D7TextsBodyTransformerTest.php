@@ -152,6 +152,49 @@ class D7TextsBodyTransformerTest extends UnitTestCase {
     $this->assertSame(['First.', 'Second.'], array_map(fn($c) => strip_tags($c[3]), $this->cites($r, 1)));
   }
 
+  /**
+   * D7 49446: endnotes 1-3 sit in div#edn1-3 but are all labeled _edn4.
+   */
+  public function testMislabeledWordNotesTakeTheirDivKey(): void {
+    $r = D7TextsBodyTransformer::transformBook([
+      1 => '<p>A<a href="#_edn1" name="_ednref1">[1]</a> B<a href="#_edn2" name="_ednref2">[2]</a> D<a href="#_edn4" name="_ednref4">[4]</a></p>'
+        . '<div id="edn1"><h2>Footnotes</h2><p><a href="#_ednref4" name="_edn4">[4]</a> One.</p></div>'
+        . '<div id="edn2"><p><a href="#_ednref4" name="_edn4">[4]</a> Two.</p></div>'
+        . '<div id="edn4"><p><a href="#_ednref4" name="_edn4">[4]</a> Four.</p></div>',
+    ]);
+    $this->assertSame(['One.', 'Two.', 'Four.'], array_map(fn($c) => trim(strip_tags($c[3])), $this->cites($r, 1)));
+    $this->assertSame(['citations' => 3, 'resolved' => 3, 'unresolved' => 0, 'definitions' => 3, 'uncited' => 0], $r['stats'][1]);
+  }
+
+  /**
+   * D7 49621: note 1 is bare (no div), labeled _edn4, before the real note 4.
+   */
+  public function testBareMislabeledNoteIsNotLinked(): void {
+    $r = D7TextsBodyTransformer::transformBook([
+      1 => '<p>A<a href="#_edn1" name="_ednref1">[1]</a> B<a href="#_edn2" name="_ednref2">[2]</a> D<a href="#_edn4" name="_ednref4">[4]</a></p>',
+      2 => '<p><a href="#_ednref4" name="_edn4">[4]</a> One.</p>'
+        . '<div id="edn2"><p><a href="#_ednref4" name="_edn4">[4]</a> Two.</p></div>'
+        . '<div id="edn4"><p><a href="#_ednref4" name="_edn4">[4]</a> Four.</p></div>',
+    ]);
+    $this->assertSame(['Two.', 'Four.'], array_map(fn($c) => trim(strip_tags($c[3])), $this->cites($r, 1)));
+    $this->assertStringContainsString('name="_ednref1"', $r['pages'][1], 'Citation 1 stays as D7 has it.');
+    $this->assertSame(1, $r['stats'][2]['uncited']);
+  }
+
+  /**
+   * D7 53946 numbers its citations 1-8 for the book's notes 48-55.
+   */
+  public function testCitationKeyOffset(): void {
+    $r = D7TextsBodyTransformer::transformBook([
+      53871 => '<p>A<a href="#_ftn1" name="_ftnref1">[1]</a></p>',
+      53946 => '<p>B<a href="#_ftn1" name="_ftnref1">[1]</a></p>',
+      53941 => '<div id="ftn1"><p><a href="#_ftnref1" name="_ftn1">[1]</a> Darwin.</p></div>'
+        . '<div id="ftn48"><p><a href="#_ftnref48" name="_ftn48">[48]</a> Weng.</p></div>',
+    ]);
+    $this->assertSame([['txc-53871-ftn1', 'txn-53941-ftn1', '1', '<p>Darwin.</p>']], $this->cites($r, 53871));
+    $this->assertSame([['txc-53946-ftn48', 'txn-53941-ftn48', '1', '<p>Weng.</p>']], $this->cites($r, 53946));
+  }
+
   public function testXhtmlWrapperStripped(): void {
     $r = D7TextsBodyTransformer::transformBook([1 => '<html xmlns="http://www.w3.org/1999/xhtml"><head><title/></head><body><p>Body.</p>']);
     $this->assertSame('<p>Body.</p>', $r['pages'][1]);

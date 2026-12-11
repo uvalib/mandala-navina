@@ -43,6 +43,19 @@ use Drupal\Component\Utility\Html;
 class D7TextsBodyTransformer {
 
   /**
+   * Pages whose citations are numbered off from their notes, by D7 nid.
+   *
+   * Scheme => number added to each citation key on that page. D7 53946
+   * ("Social Impacts and Benefits of Compassion", book 53866) was pasted with
+   * its own Word numbering 1-8, but its notes are 48-55 on the book's notes
+   * page; read in order, each citing sentence matches its note (checked
+   * 2026-12-09). Without this, its citations would open the book's notes 1-8.
+   */
+  const CITATION_KEY_OFFSETS = [
+    53946 => ['ftn' => 47],
+  ];
+
+  /**
    * Transforms one book.
    *
    * @param array<int, string> $pages
@@ -72,6 +85,15 @@ class D7TextsBodyTransformer {
         // A false positive of the pre-check: keep the markup as stored.
         $docs[$nid] = $unwrapped === $html ? NULL : $unwrapped;
         continue;
+      }
+      foreach (self::CITATION_KEY_OFFSETS[$nid] ?? [] as $scheme => $offset) {
+        foreach ($p['cites'] as &$cite) {
+          [$s, $k] = explode(':', $cite['key'], 2);
+          if ($s === $scheme && ctype_digit($k)) {
+            $cite['key'] = $s . ':' . ((int) $k + $offset);
+          }
+        }
+        unset($cite);
       }
       $docs[$nid] = $dom;
       $parsed[$nid] = $p;
@@ -278,7 +300,61 @@ class D7TextsBodyTransformer {
       }
       unset($d);
     }
-    return ['cites' => $cites, 'defs' => $defs];
+    return ['cites' => $cites, 'defs' => self::rekeyByDivId($defs)];
+  }
+
+  /**
+   * Gives a mislabeled Word or LibreOffice definition its div's key.
+   *
+   * D7 49446 (and its copy 49621) has endnotes 1-3 in div#edn1-3, each
+   * labeled name="_edn4": the label is wrong and the div is right. Such a
+   * definition was found outside a div of its own key (container() fell back
+   * to its paragraph). It takes the key of the nearest enclosing div of the
+   * same scheme, keeping its paragraph as container (49446's div#edn1 also
+   * holds the "Footnotes" heading), but only when no other
+   * definition on the page has that key, so a well-formed page never changes.
+   *
+   * One left without a div of its own (49621 starts its endnotes with note 1
+   * bare, labeled _edn4) while another definition of its key sits in that
+   * key's div is marked mislabeled, so no citation resolves to it: citation 4
+   * opens the real note 4, and citation 1 stays as D7 has it.
+   */
+  protected static function rekeyByDivId(array $defs): array {
+    $keys = array_count_values(array_column($defs, 'key'));
+    $inOwnDiv = fn(array $def) => !empty($def['rekeyed']) || $def['container']->getAttribute('id') === str_replace(':', '', $def['key']);
+    foreach ($defs as &$def) {
+      [$scheme] = explode(':', $def['key'], 2);
+      if ($scheme === 'nb' || $inOwnDiv($def)) {
+        continue;
+      }
+      for ($el = $def['def']?->parentNode; $el instanceof \DOMElement; $el = $el->parentNode) {
+        if ($el->tagName === 'div' && preg_match('/^' . $scheme . '(\d+)$/', $el->getAttribute('id'), $m)) {
+          $key = $scheme . ':' . $m[1];
+          if (!isset($keys[$key])) {
+            $keys[$def['key']]--;
+            $keys[$key] = 1;
+            $def['key'] = $key;
+            $def['rekeyed'] = TRUE;
+          }
+          break;
+        }
+      }
+    }
+    unset($def);
+    $ownKeys = [];
+    foreach ($defs as $def) {
+      if (!str_starts_with($def['key'], 'nb:') && $inOwnDiv($def)) {
+        $ownKeys[$def['key']] = TRUE;
+      }
+    }
+    foreach ($defs as &$def) {
+      if (isset($ownKeys[$def['key']]) && !$inOwnDiv($def)) {
+        [$scheme, $k] = explode(':', $def['key'], 2);
+        $def['key'] = $scheme . ':mislabeled-' . $k;
+      }
+    }
+    unset($def);
+    return $defs;
   }
 
   /**
