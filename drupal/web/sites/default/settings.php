@@ -1097,6 +1097,10 @@ if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev
   // container -- with MANDALA_DDEV_SOLR_MASTER_URL. See
   // docs/deferred/solr-cross-environment-write-targets.md.
   $config['mandala_kmassets_sync.settings']['solr_master_url'] = getenv('MANDALA_DDEV_SOLR_MASTER_URL') ?: '';
+  // Same guard for the transcript core (T4): config/sync carries the shared
+  // staging master's mandala-av-transcripts URL, which DDEV must never write
+  // to. Opt in to a local Solr with MANDALA_DDEV_TRANSCRIPTS_SOLR_URL.
+  $config['mandala_av_transcripts.settings']['solr_master_url'] = getenv('MANDALA_DDEV_TRANSCRIPTS_SOLR_URL') ?: '';
 
   // Migrate API source DB connection — points at the secondary 'd7_images'
   // database on the same DDEV MariaDB instance. Used by mandala_migrations
