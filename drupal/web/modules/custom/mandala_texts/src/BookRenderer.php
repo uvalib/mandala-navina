@@ -10,6 +10,7 @@ use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 
 /**
@@ -140,6 +141,37 @@ class BookRenderer {
   public function sectionsHtml(array $built): string {
     $sections = $built['sections'];
     return (string) $this->renderer->renderInIsolation($sections);
+  }
+
+  /**
+   * Renders build()'s Contents to an HTML string.
+   */
+  public function contentsHtml(array $built): string {
+    $contents = $built['contents'];
+    return (string) $this->renderer->renderInIsolation($contents);
+  }
+
+  /**
+   * The Views pane: D7's single_text_views, three links to a book's formats.
+   *
+   * D7's labels, titles and order (PubReader, Voyant, raw text), each opening
+   * in a new tab; the raw-text link is absolute, as D7's. Targets are the
+   * ADR 021 decision 6 routes (TX23), not D7's paths. Markup is Views 7's
+   * unformatted list with no field wrappers.
+   */
+  public static function viewsLinks(int $bid): string {
+    $links = [
+      ['pubreader', 'View in PubReader', 'View book in NIH PubReader', FALSE],
+      ['voyant', 'View in Voyant', 'View book in Voyant tools', FALSE],
+      ['text', 'View as raw text', NULL, TRUE],
+    ];
+    $out = '';
+    foreach ($links as [$format, $label, $title, $absolute]) {
+      $url = Url::fromUserInput('/texts/' . $bid . '/' . $format, ['absolute' => $absolute])->toString();
+      $out .= '<a href="' . Html::escape($url) . '"' . ($title ? ' title="' . $title . '"' : '') . ' target="_blank">' . $label . '</a>';
+    }
+    return '<div class="view view-single-text-views view-id-single_text_views view-display-id-panel_pane_default">'
+      . '<div class="view-content"><div>' . $out . '</div></div></div>';
   }
 
   /**
