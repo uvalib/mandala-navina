@@ -2,8 +2,8 @@
 
 /**
  * @file
- * Mandala Texts: the splitter's form action on the book node form, and the
- * notes list of D11-made book pages.
+ * Mandala Texts: the splitter's form action on the book node form, the
+ * notes list of D11-made book pages, and the book page (TX20).
  */
 
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
@@ -11,6 +11,39 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\mandala_texts\NotesList;
 use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function mandala_texts_theme(): array {
+  return [
+    'mandala_texts_book' => [
+      'variables' => [
+        'body' => [],
+        'title_markup' => '',
+        'root_anchor' => '',
+        'lang' => '',
+        'pdf_url' => NULL,
+        'pdf_icon' => '',
+        'root_controls' => '',
+        'toc' => '',
+        'meta' => '',
+        'views' => '',
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node.
+ *
+ * TX20: the book page shows no "Submitted by" line, as D7.
+ */
+function mandala_texts_preprocess_node(array &$variables): void {
+  if ($variables['node']->bundle() === 'book' && $variables['view_mode'] === 'full') {
+    $variables['display_submitted'] = FALSE;
+  }
+}
 
 /**
  * Implements hook_form_BASE_FORM_ID_alter() for node_form.
@@ -53,6 +86,19 @@ function mandala_texts_splitter_submit(array $form, FormStateInterface $form_sta
  * keep their notes where D7 has them (Than, 2026-12-09).
  */
 function mandala_texts_node_view(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
+  // TX20: a book root's full page is the whole book, as D7 (which also
+  // dropped every other field from the page). Non-root pages are redirected
+  // to their root by BookPageRedirect.
+  if ($node->bundle() === 'book' && $view_mode === 'full'
+    && \Drupal::service('mandala_texts.book_renderer')->bookId($node) === (int) $node->id()) {
+    foreach (array_keys($build) as $key) {
+      if (!str_starts_with((string) $key, '#')) {
+        unset($build[$key]);
+      }
+    }
+    $build['shanti_texts_container'] = \Drupal::service('mandala_texts.book_page')->build($node);
+    return;
+  }
   if (!$display->getComponent('field_book_content')) {
     return;
   }

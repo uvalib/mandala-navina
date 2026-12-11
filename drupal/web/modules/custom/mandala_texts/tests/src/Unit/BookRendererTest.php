@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\mandala_texts\Unit;
 
+use Drupal\mandala_texts\BookPage;
 use Drupal\mandala_texts\BookRenderer;
 use PHPUnit\Framework\TestCase;
 
@@ -66,6 +67,34 @@ class BookRendererTest extends TestCase {
    */
   public function testContentsHiddenRoot(): void {
     $this->assertSame('<div id="shanti-texts-toc"></div>', BookRenderer::contents([], NULL));
+  }
+
+  /**
+   * The book page's list: each link carries lang; controls follow the link.
+   *
+   * @covers ::contentsList
+   */
+  public function testContentsListLangAndControls(): void {
+    $toc = [
+      5 => ['anchor' => '105', 'pid' => 1, 'title' => 'Chapter', 'lang' => 'bo'],
+      4 => ['anchor' => '104', 'pid' => 5, 'title' => 'Section', 'lang' => 'en'],
+    ];
+    $this->assertSame(
+      '<ul><li><a lang="bo" href="#shanti-texts-105" id="shanti-texts-toc-105">Chapter</a><span>C5</span>'
+      . '<ul><li><a lang="en" href="#shanti-texts-104" id="shanti-texts-toc-104">Section</a></li></ul>'
+      . '</li></ul>',
+      BookRenderer::contentsList($toc, [5 => '<span>C5</span>']),
+    );
+  }
+
+  /**
+   * D7's __x__ italics in titles; the rest stays escaped.
+   *
+   * @covers \Drupal\mandala_texts\BookPage::titleMarkup
+   */
+  public function testTitleMarkup(): void {
+    $this->assertSame('A study of <em>Bon</em> &amp; more', BookPage::titleMarkup('A study of __Bon__ & more'));
+    $this->assertSame('Plain &lt;b&gt;', BookPage::titleMarkup('Plain <b>'));
   }
 
 }
