@@ -7,3 +7,4 @@ dependencies:
   - drupal:node
   - book:book
   - footnotes:footnotes
+  - drupal:options
