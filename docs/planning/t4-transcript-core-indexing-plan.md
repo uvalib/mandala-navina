@@ -1,7 +1,8 @@
 # T4 plan: index transcript units into `mandala-av-transcripts`
 
 **Status:** decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phase 1 built
-2026-12-11 (see "Phase 1 findings"); phases 2-6 not started. Sprint 4 task T4.
+2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings"); phases 3-6 not
+started. Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -77,7 +78,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 |---|---|---|---|
 | 0 | Capture D7's real output | ~1 h | **Done 2026-12-02**, see "Phase 0 findings". Read-only: fetch the live `mandala-av` unit documents for 5-10 transcripts (one per source format, Tibetan, Dzongkha, a bad-timecode case, an edited one) and save them as test fixtures. Settles what the schema comments do not: what `ss_language` holds, how `fts_duration` is computed, what D7 wrote for a null or inverted `end`, and whether any other field reaches the client. Spike 11 called for this diff; it has not been done. Fixtures must hold no personal data (speaker names are content, but check). |
 | 1 | Document builder | 2-3 h | **Built 2026-12-11**, see "Phase 1 findings". `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
-| 2 | Sink, setting, drush | 2-3 h | `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
+| 2 | Sink, setting, drush | 2-3 h | **Built 2026-12-11**, see "Phase 2 findings". `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
 | 3 | Event subscriber | 2-3 h | `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
 | 4 | Retry queue | 2-3 h | Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
 | 5 | Audit and reconcile | ~2 h | `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
@@ -169,6 +170,48 @@ loads and no access checks. Soft-deleted rows are the caller's to filter out.
   `tsum`, `und`, `wylie`, `xkf`, `zho`) and 13 speaker fields (`ss_speaker`, and `ss_speaker_` `bod`, `dzo`, `eng`,
   `kjz`, `neh`, `nep`, `phon`, `tsj`, `und`, `wylie`, `xkf`, `zho`), besides `speaker_bod`.
 - **A NULL `end`** is indexed as 0, matching how T5 stored D7's 66 "no end" units; no live unit has a NULL end today.
+
+## Phase 2 findings (2026-12-11)
+
+Built in `mandala_av_transcripts`:
+
+- **`Index\TranscriptSolrSink`**, the only class that talks to the core. A transcript is replaced in **one** update
+  request (`{"delete":{"query":"is_trid:(…)"},"add":…,"add":…}`; Solr applies repeated commands in order), so no
+  commit can land between the delete and the adds and a reader never sees a transcript empty. Writes take an optional
+  `commitWithin`; bulk runs commit once at the end. A Solr error response or a transport failure throws with Solr's
+  message. An empty URL means indexing is off: writes throw rather than silently doing nothing.
+- **`Index\TranscriptIndexer`** reads `av_transcript` and `av_tcu` directly (no access check, decision 3), skips
+  soft-deleted transcripts and units, builds with `TranscriptDocBuilder`, and hands whole transcripts to the sink.
+  `indexAll()` packs transcripts into requests of about 500 units without ever splitting one, then commits once.
+  Indexing a soft-deleted or missing transcript removes its documents.
+- **Setting** `mandala_av_transcripts.settings:solr_master_url` (schema, empty install default, `update_10004` creates
+  it on existing sites). `config/sync` carries the staging master's `mandala-av-transcripts` URL for dev-0, exported
+  from a live DDEV. As with kmassets, that one value applies wherever `config/sync` is imported; a staging or production
+  D11 needs its own (same open item as `docs/deferred/solr-cross-environment-write-targets.md`).
+- **DDEV guard** in `settings.php`: the URL is blanked unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set. Checked: the
+  stored value is the staging URL, the effective value on DDEV is empty, and `av-transcripts:index` refuses.
+- **Drush:** `av-transcripts:index <trid>`, `av-transcripts:index-all [--batch-size=500] [--clear]`,
+  `av-transcripts:delete <trid>`. Each commits at the end.
+- **Nothing writes automatically yet.** Until phase 3's subscriber, the core changes only when someone runs these
+  commands. Deploying this to dev-0 configures the URL there but writes nothing.
+
+**Tests.** `TranscriptSolrSinkTest` (Unit, mocked HTTP: request shape, one-request replace, commit, error and
+transport failures, unconfigured) and `TranscriptIndexerTest` (Kernel: live units only, sequence order, node and tier
+list, soft-deleted and missing transcripts removed, batches never split a transcript, one commit). The module's whole
+suite passes (201 tests); phpcs clean on the new files.
+
+**Real run against a throwaway local Solr 7.7.3** with this repo's core config (`solr/mandala-av-transcripts/conf`),
+from DDEV opted in with `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL`, over the local copy of dev-0:
+
+- `av-transcripts:index-all`: **5,343 transcripts, 243,005 units, 526 requests, one commit, 17 s** (a DDEV number;
+  dev-0 will differ). The core then held 243,005 documents and 5,343 distinct `is_trid`.
+- **112 transcripts compared with the live D7 core** (100 at random plus the fixture ones), using the client's query:
+  4,130 units, **0 differences** in ids or any field the client reads (timecodes at float32, text after NFC).
+- **Language facet** over `unique(is_trid)`: `content_bod` 2,892, `ts_content_eng` 2,095, `dzo_bod` 1,787,
+  `ts_content_wylie` 611, `ts_content_und` 483, `ts_content_nep` 146, `ts_content_zho` 80. Equal to D7's live counts
+  (Spike 11), except `content_bod` 2,892 against 2,891, in line with D7's 5,342 node documents for 5,343 transcripts.
+- `delete` then `index` of one transcript (76 units) removed and restored exactly its documents; indexing it twice left
+  the count unchanged; indexing an unknown id wrote nothing.
 
 ## Open questions
 

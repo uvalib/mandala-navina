@@ -52,6 +52,27 @@ services:
     alias: mandala_av_transcripts.orphan_manager
     public: true
 
+  # The mandala-av-transcripts Solr core (Sprint 4 T4). The builder is a pure
+  # function; the sink is the only thing that talks to Solr; the indexer reads
+  # the database and drives both. See docs/planning/t4-transcript-core-indexing-plan.md.
+  mandala_av_transcripts.doc_builder:
+    class: Drupal\mandala_av_transcripts\Index\TranscriptDocBuilder
+  mandala_av_transcripts.solr_sink:
+    class: Drupal\mandala_av_transcripts\Index\TranscriptSolrSink
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+  mandala_av_transcripts.indexer:
+    class: Drupal\mandala_av_transcripts\Index\TranscriptIndexer
+    arguments:
+      - '@database'
+      - '@mandala_av_transcripts.doc_builder'
+      - '@mandala_av_transcripts.solr_sink'
+  # Class-name alias so AutowireTrait (Drush 13) can resolve it by type hint.
+  Drupal\mandala_av_transcripts\Index\TranscriptIndexer:
+    alias: mandala_av_transcripts.indexer
+    public: true
+
   logger.channel.mandala_av_transcripts:
     parent: logger.channel_base
     arguments:
