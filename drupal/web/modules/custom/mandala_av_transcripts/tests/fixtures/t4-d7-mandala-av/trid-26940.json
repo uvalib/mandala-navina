@@ -1,0 +1,606 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 26940,
+  "source_format": "srt",
+  "has_edits": true,
+  "tiers": [
+   "ts_content_eng"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "ts_content_eng"
+ ],
+ "units": [
+  {
+   "id": 1387182,
+   "start": "0.000",
+   "end": "4.060",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "So, what I want to do in this talk is to make a few simple points, which I think can easily perhaps get lost in the scientific understanding of Esoteric So, what I want to do in this talk is to make a few simple points, which I think can easily perhaps get lost in the scientific understanding of Esoteric Vajrayãna practices, to use the terminology of this conference. "
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387183,
+   "start": "21.140",
+   "end": "59.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I am aware that for some of the Buddhist specialists, particularly here, some of what I say may be obvious, my apologies there. But it may be useful to have some of these things stated explicitly. I think the first point, and this perhaps comes to this business of Esoteric Vajrayãna practices is that Western science doesn’t have a clear category in which to put these categories practices, were still I think, very much working out what’s going on. They, they can, in some generic sense be referred to as meditation."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387184,
+   "start": "59.110",
+   "end": "103.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I shall also speak of, self cultivation or mind body cultivation, and similar terms, which get used perhaps more in the East Asian context. But the understanding of meditation is also not straightforward. If we look at terms in the indigenous languages that correspond to the second generic area, and just such as Sanskrit and Tibetan terms, such as nejang, yoga, gompa, Sanskrit bhavana  or Mental Cultivation are something that we find that what they refer to as the practices and the social contexts in which their practice differ a lot from what we’re familiar with in Western countries as meditation."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387185,
+   "start": "103.290",
+   "end": "133.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And so if your model of meditation is something like Vipassana or the mindfulness-based techniques, which are quite closely related to Vipassana. This is quite a bit different. Historically, in countries such as Tibet or Bhutan, these practices were undertaken by relatively small numbers of people generally as part of the training for a role as a spiritual practitioner."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387186,
+   "start": "133.120",
+   "end": "158.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And in these countries, practitioners and meditation could be but were not necessarily celibate monastics, they were no less training as part of the community, even if they were lay people who might marry and have families. They are expected to be able to exercise spiritual powers of various kinds, such as healing and protection on behalf of their clients."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387187,
+   "start": "158.250",
+   "end": "202.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And we’ll be talking a bit about healing in the conference. And so overall, this was a social role, which was valued by the society as a whole. And it was premised at least in theory, on achieving a level of attainment in meditation practices, such as Tantric Yoga Triana, the esoteric practices we’re talking about here. People were not generally expected to undertake these practices for personal therapeutic reasons. There again, it’s a bit different from the the Westland situation of much meditation versus much meditation practices in the West."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387188,
+   "start": "202.160",
+   "end": "252.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "They were doing it as part of acquiring a valued and respected role of service to the society, which might also carry high social and political status, particularly in the case of reincarnate Lamas who were kind of born to the role, but many practitioners were not in that particular category. So this is the role of the lama or the tantric practitioner. And it generally involves many years of rigorous training. Gilson Rinpoche has talked about two full three year retreats as more or less the minimum through attaining competence as a tantric practitioner. And in a way, that’s when you start the job, start learning on it."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387189,
+   "start": "252.020",
+   "end": "290.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "At the same time, the social context even in Bhutan, which is the only traditional boundary on estate, which has come through the last century, more or less on its own terms, is very different from that in the past. And that’s part of the current vulnerability of these practices, while being a lama or tantric practitioner is still a valued role. In Bhutan, Modern Life offers obviously many other possible careers and choices. Many Bhutanese have studied overseas Bhutan is open in many ways to the outside world."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387190,
+   "start": "290.180",
+   "end": "335.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "It’s still true and I think it’s important that these esoteric practices are part of acquiring skills accomplishing specific abilities, which will ideally be of use to the wider community. And I, and it’s the, in other words that specific abilities are, are quite important. And that’s why I think it makes sense to look at this area as the conference does, not only in terms of achieving consciousness beyond the normal limits of space and time, but also as involving the achievement of levels of performance, cognitive capacities that are not normally accessible by human beings. And I’m quoting from the program."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387191,
+   "start": "335.130",
+   "end": "373.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "The conference is innovative I think in using this framing of  Vajrayãna esoteric practices, as practices to enhance cognition and creativity. And this is an orientation that grows out of various important work and publications in this area. And I think it’s a really significant approach, in particular, because it widens the frame of discussion outwards from the question of the scientific understanding of Buddhahood or awakening, which tends to focus on issues of non dual consciousness, transcendent consciousness and and I think can be quite problematic anyway."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387192,
+   "start": "373.140",
+   "end": "417.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "At the same time, we do need to be aware that these practices are premised on the central goal of awakening or Buddhahood. If the practitioner acquires exceptional abilities, cognitive capacities, levels of creativity, these are seen as things which have been achieved while on the path to the complete awakening of Buddhahood. And this awakening is a normative and ultimate goal as a body of practices as a whole. This is part of the ethical and moral dimension of these practices, the motivation for achieving Buddhahood, the Enlightenment impulse on bodhichitta is essentially universal compassion for the sufferings of living beings."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387193,
+   "start": "417.120",
+   "end": "456.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And this also endorses the social role of the lama, the nagpa, the tantric practitioner, as using the past, they’ve acquired the human benefit or benefits of beings more widely, this ethical dimension is important. And I would say that the practices cannot really be considered independently from it. So how this fits into a scientific approach is a challenge, which perhaps will come up in various vices discussion in the course of the conference. That it, it gives the whole thing a slightly different flavor from a lot of Western scientific research, perhaps."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387194,
+   "start": "456.140",
+   "end": "499.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "A second issue here is that there are numerous specific lineages of esoteric practice in Vajrayana Buddhism, with both major and minor differences between them. These are lineages of initiation, but also of instruction. Note, that term perhaps needs a little bit of unpacking, because it’s, it’s tied up with this question of the key role of the relationship between the teacher and the word lama means teacher, it translates Sanskrit guru, no, it’s come to me many other things too."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387195,
+   "start": "499.180",
+   "end": "547.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And the student, this is a kind of almost a quasi kinship relationship. And this is like this term lineage, which can also refer to family and continuity is used. And so the lama teaches the student, teaches a group of students in a retreat group in a context which we’ll probably be talking about a little as we go along, in the conference. Some of the instruction is written down, as the parts are not. Lineage is regarded as very important, because it provides some security of proper connection with the tradition and proper training. The link between teacher and student is critically important. And part of this is that, while much can be learned by written or verbal instruction, much is also learned by internalizing the example of your teacher. He or she is the model you are following, I think there is a kind of mimetic aspect to a lot of this. And the Buddha is the ultimate example or model which your teacher is, if you'd life, channeling or representing, so which you are accessing through him or her. "
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387197,
+   "start": "585.120",
+   "end": "605.080",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And this is the basis of the lama'i neljor or guru yoga practices which in which you regard your teacher as a form of the Buddha. But the the point I want to focus on here is that generally speaking this gives an emotional component to the practices which is very important too."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387198,
+   "start": "606.080",
+   "end": "633.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And this also, I think links to the the ethical dimension, because the Buddha represents compassion and the ethical dimension of the practices. So again, these aren’t simply cognitive processes, although we may be focusing on their cognitive aspects, matters such as devotion to the teacher, the development of compassion for the sufferings of living beings, and so on, are a critical part of the whole undertaking."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387199,
+   "start": "633.280",
+   "end": "678.110",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "While the generic similarities between lineages, there are also many differences. There are various ways to classify these and I’m not going to go into them here, the situation is made more complex in the teachers may study and acquire teachings from different lineages, and be able to pass these on to their students. It’s thought of as perfectly possible to practice within a single lineage and to achieve everything in effect that Vajrayana Buddhism has to offer. But having access to several lineages and sets of teachings, and having undertaken series practice in several lineages is common."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387200,
+   "start": "678.110",
+   "end": "724.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And the idea is that they are different paths to the common goal of buddahood, but also through teacher means that a particular student may be more suitable for one path than another and so you can leave that student onto a particular path. And so the, the great Tibetan teacher Shakya Shri who was the principal teacher of Gyeltsen Rinpoche previous reincarnation and Gyeltsen Rinpoche's own teachers are also closely linked in many cases to Shakya Shri was known for teaching both Chakchen or Mahãmudra and Dzokchen practices in accordance with the abilities of the particular students. And he wrote texts in both area and so on and passed on in his lineages in both areas."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387201,
+   "start": "724.040",
+   "end": "753.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "Now, these are the lineages that derived from different aspects of the Tibetan tradition, new tantra on the one hand, and the old tantra and or tonal lineages on the other. In practice students on ease and password learn many of the common practices of adrionna Buddhism, including versions probably of tomorrow, and Dream Yoga, along with various healing practices. But it’s worth being aware students are not all doing the same thing here."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387202,
+   "start": "753.260",
+   "end": "766.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And I’d like to go on to talk a little about the question question of what might be involved in the scientific study of a meditation practice."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387203,
+   "start": "766.110",
+   "end": "812.070",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "So the first point, I think, comes out of what I’ve been saying, so far, we have to be really careful about considering practices in isolation, either from other practices, they form part of the regime or curriculum, or from the wider life of a monastic or lay practitioner community, or from this emotional, ethical dimension of the whole business. And in many ways, scientific approaches tend to involve separating, isolating, treating as an isolate. We need I think, to bear in mind that this is only a partial view of what’s going on."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387204,
+   "start": "813.070",
+   "end": "854.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "I think we need to be cautious about whether everybody is doing the same thing, even when they’re in the same lineage and have the same teacher. And even if you’re doing tummo, there are other different traditions of  tummo or Dzokchen, instructions, or words written or spoken, they may also be gestures, there may be physical imitation. People internalize these inevitably, idiosyncratically. They have different bodies, they’ve learned to use them in different ways. Maybe these are obvious points that have some worth, occasionally bearing in mind."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387205,
+   "start": "854.080",
+   "end": "909.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And and finally, I think we need to be cautious about the relationship between what’s happening from a scientific point of view, for example, particularly from the point of view of neuroscience, and what the practitioner is doing in his or her own awareness. The point of the practices the inner transformation, it brings about the instructions may have an oblique relationship to this. So for example, in the whole question of the subtle body concepts and what they they mean, and Lawrence Kim and I have talked a little about this in the past and, and what is actually involved in meditation, you’re meditating on the the chakras. And the internal channels of the body. What does this do? Because the point is, what transformation does it bring about?"
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387206,
+   "start": "909.070",
+   "end": "957.270",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "As much as that there is a subtle body in any simple sense? Do the colors matter of the number of debtors in each of the chakras do due to the debt is that you’re using data to make a difference? I think the tradition would expect that they would. If these things do matter, is this cultural or universal? Is it because you’ve learned it in a particular way? Or are we picking up on on something which is more generic to the human organism? So there’s a whole series of issues here."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387207,
+   "start": "957.270",
+   "end": "996.070",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "As I’ve said, here, the instructions are a guide along the path, not a scientific description. Another comment here, if we’re looking at a process, which follows Tibetan some Bhutanese,  Vajrayãna practitioners, in traditional societies, encompasses body speech and mind, which is, in some ways, shorthand for the, the body mind organism as a whole, then it probably is good to look at that organism as a whole. And I think there’s a question of the loss of neuroscience, focusing on the brain."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387208,
+   "start": "997.070",
+   "end": "1032.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And Maria has has extended that focus very considerably in her work to look at the neuroscience nervous system as a whole and the way in which that reflects the processes are being undertaken here. And I think that’s a really important move, I think it’s important to look at the, the, the organism as a whole and as as many as as many levels as we can. And that’s something I might talk about a bit in some of the discussion of the conference. That’s certainly something I’m quite interested in."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387209,
+   "start": "1033.000",
+   "end": "1074.000",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "ts_content_eng": "And finally, I think it’s worth always being aware of this question of consciousness and how we fit it into our models. Inevitably, many scientific models are reductionist, when it comes to consciousness. And nevertheless, from a Tibetan point of view, what’s happening is largely being driven at the level of consciousness and the mind. And this is obviously a big an open question, which can go in lots of directions, but again, I think it’s something that we should keep in mind, we shouldn’t simply allow them to, to fall out of their awareness."
+   },
+   "speakers": {}
+  },
+  {
+   "id": 1387210,
+   "start": "1074.260",
+   "end": "270.000",
+   "end_original": null,
+   "timecode_status": "inverted",
+   "tiers": {
+    "ts_content_eng": "Okay, well, that’s more or less all I had to say in in this talk, I just saw these might be some useful points to, to bear in mind in looking at these esoteric practices in scientific terms. So I shall close that. I hope it was of some use to some of you"
+   },
+   "speakers": {}
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/1387182",
+   "entity_id": 1387182,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 0.0,
+   "fts_end": 4.06,
+   "fts_duration": 4.06,
+   "ts_content_eng": "So, what I want to do in this talk is to make a few simple points, which I think can easily perhaps get lost in the scientific understanding of Esoteric So, what I want to do in this talk is to make a few simple points, which I think can easily perhaps get lost in the scientific understanding of Esoteric Vajrayãna practices, to use the terminology of this conference. "
+  },
+  {
+   "id": "f96eqj/tcu/1387183",
+   "entity_id": 1387183,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 21.14,
+   "fts_end": 59.0,
+   "fts_duration": 37.86,
+   "ts_content_eng": "I am aware that for some of the Buddhist specialists, particularly here, some of what I say may be obvious, my apologies there. But it may be useful to have some of these things stated explicitly. I think the first point, and this perhaps comes to this business of Esoteric Vajrayãna practices is that Western science doesn’t have a clear category in which to put these categories practices, were still I think, very much working out what’s going on. They, they can, in some generic sense be referred to as meditation."
+  },
+  {
+   "id": "f96eqj/tcu/1387184",
+   "entity_id": 1387184,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 59.11,
+   "fts_end": 103.0,
+   "fts_duration": 43.89,
+   "ts_content_eng": "I shall also speak of, self cultivation or mind body cultivation, and similar terms, which get used perhaps more in the East Asian context. But the understanding of meditation is also not straightforward. If we look at terms in the indigenous languages that correspond to the second generic area, and just such as Sanskrit and Tibetan terms, such as nejang, yoga, gompa, Sanskrit bhavana  or Mental Cultivation are something that we find that what they refer to as the practices and the social contexts in which their practice differ a lot from what we’re familiar with in Western countries as meditation."
+  },
+  {
+   "id": "f96eqj/tcu/1387185",
+   "entity_id": 1387185,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 103.29,
+   "fts_end": 133.0,
+   "fts_duration": 29.71,
+   "ts_content_eng": "And so if your model of meditation is something like Vipassana or the mindfulness-based techniques, which are quite closely related to Vipassana. This is quite a bit different. Historically, in countries such as Tibet or Bhutan, these practices were undertaken by relatively small numbers of people generally as part of the training for a role as a spiritual practitioner."
+  },
+  {
+   "id": "f96eqj/tcu/1387186",
+   "entity_id": 1387186,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 133.12,
+   "fts_end": 158.0,
+   "fts_duration": 24.88,
+   "ts_content_eng": "And in these countries, practitioners and meditation could be but were not necessarily celibate monastics, they were no less training as part of the community, even if they were lay people who might marry and have families. They are expected to be able to exercise spiritual powers of various kinds, such as healing and protection on behalf of their clients."
+  },
+  {
+   "id": "f96eqj/tcu/1387187",
+   "entity_id": 1387187,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 158.25,
+   "fts_end": 202.0,
+   "fts_duration": 43.75,
+   "ts_content_eng": "And we’ll be talking a bit about healing in the conference. And so overall, this was a social role, which was valued by the society as a whole. And it was premised at least in theory, on achieving a level of attainment in meditation practices, such as Tantric Yoga Triana, the esoteric practices we’re talking about here. People were not generally expected to undertake these practices for personal therapeutic reasons. There again, it’s a bit different from the the Westland situation of much meditation versus much meditation practices in the West."
+  },
+  {
+   "id": "f96eqj/tcu/1387188",
+   "entity_id": 1387188,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 202.16,
+   "fts_end": 252.0,
+   "fts_duration": 49.84,
+   "ts_content_eng": "They were doing it as part of acquiring a valued and respected role of service to the society, which might also carry high social and political status, particularly in the case of reincarnate Lamas who were kind of born to the role, but many practitioners were not in that particular category. So this is the role of the lama or the tantric practitioner. And it generally involves many years of rigorous training. Gilson Rinpoche has talked about two full three year retreats as more or less the minimum through attaining competence as a tantric practitioner. And in a way, that’s when you start the job, start learning on it."
+  },
+  {
+   "id": "f96eqj/tcu/1387189",
+   "entity_id": 1387189,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 252.02,
+   "fts_end": 290.0,
+   "fts_duration": 37.98,
+   "ts_content_eng": "At the same time, the social context even in Bhutan, which is the only traditional boundary on estate, which has come through the last century, more or less on its own terms, is very different from that in the past. And that’s part of the current vulnerability of these practices, while being a lama or tantric practitioner is still a valued role. In Bhutan, Modern Life offers obviously many other possible careers and choices. Many Bhutanese have studied overseas Bhutan is open in many ways to the outside world."
+  },
+  {
+   "id": "f96eqj/tcu/1387190",
+   "entity_id": 1387190,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 290.18,
+   "fts_end": 335.0,
+   "fts_duration": 44.82,
+   "ts_content_eng": "It’s still true and I think it’s important that these esoteric practices are part of acquiring skills accomplishing specific abilities, which will ideally be of use to the wider community. And I, and it’s the, in other words that specific abilities are, are quite important. And that’s why I think it makes sense to look at this area as the conference does, not only in terms of achieving consciousness beyond the normal limits of space and time, but also as involving the achievement of levels of performance, cognitive capacities that are not normally accessible by human beings. And I’m quoting from the program."
+  },
+  {
+   "id": "f96eqj/tcu/1387191",
+   "entity_id": 1387191,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 335.13,
+   "fts_end": 373.0,
+   "fts_duration": 37.87,
+   "ts_content_eng": "The conference is innovative I think in using this framing of  Vajrayãna esoteric practices, as practices to enhance cognition and creativity. And this is an orientation that grows out of various important work and publications in this area. And I think it’s a really significant approach, in particular, because it widens the frame of discussion outwards from the question of the scientific understanding of Buddhahood or awakening, which tends to focus on issues of non dual consciousness, transcendent consciousness and and I think can be quite problematic anyway."
+  },
+  {
+   "id": "f96eqj/tcu/1387192",
+   "entity_id": 1387192,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 373.14,
+   "fts_end": 417.0,
+   "fts_duration": 43.86,
+   "ts_content_eng": "At the same time, we do need to be aware that these practices are premised on the central goal of awakening or Buddhahood. If the practitioner acquires exceptional abilities, cognitive capacities, levels of creativity, these are seen as things which have been achieved while on the path to the complete awakening of Buddhahood. And this awakening is a normative and ultimate goal as a body of practices as a whole. This is part of the ethical and moral dimension of these practices, the motivation for achieving Buddhahood, the Enlightenment impulse on bodhichitta is essentially universal compassion for the sufferings of living beings."
+  },
+  {
+   "id": "f96eqj/tcu/1387193",
+   "entity_id": 1387193,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 417.12,
+   "fts_end": 456.0,
+   "fts_duration": 38.88,
+   "ts_content_eng": "And this also endorses the social role of the lama, the nagpa, the tantric practitioner, as using the past, they’ve acquired the human benefit or benefits of beings more widely, this ethical dimension is important. And I would say that the practices cannot really be considered independently from it. So how this fits into a scientific approach is a challenge, which perhaps will come up in various vices discussion in the course of the conference. That it, it gives the whole thing a slightly different flavor from a lot of Western scientific research, perhaps."
+  },
+  {
+   "id": "f96eqj/tcu/1387194",
+   "entity_id": 1387194,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 456.14,
+   "fts_end": 499.0,
+   "fts_duration": 42.86,
+   "ts_content_eng": "A second issue here is that there are numerous specific lineages of esoteric practice in Vajrayana Buddhism, with both major and minor differences between them. These are lineages of initiation, but also of instruction. Note, that term perhaps needs a little bit of unpacking, because it’s, it’s tied up with this question of the key role of the relationship between the teacher and the word lama means teacher, it translates Sanskrit guru, no, it’s come to me many other things too."
+  },
+  {
+   "id": "f96eqj/tcu/1387195",
+   "entity_id": 1387195,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 499.18,
+   "fts_end": 547.0,
+   "fts_duration": 47.82,
+   "ts_content_eng": "And the student, this is a kind of almost a quasi kinship relationship. And this is like this term lineage, which can also refer to family and continuity is used. And so the lama teaches the student, teaches a group of students in a retreat group in a context which we’ll probably be talking about a little as we go along, in the conference. Some of the instruction is written down, as the parts are not. Lineage is regarded as very important, because it provides some security of proper connection with the tradition and proper training. The link between teacher and student is critically important. And part of this is that, while much can be learned by written or verbal instruction, much is also learned by internalizing the example of your teacher. He or she is the model you are following, I think there is a kind of mimetic aspect to a lot of this. And the Buddha is the ultimate example or model which your teacher is, if you'd life, channeling or representing, so which you are accessing through him or her. "
+  },
+  {
+   "id": "f96eqj/tcu/1387197",
+   "entity_id": 1387197,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 585.12,
+   "fts_end": 605.08,
+   "fts_duration": 19.96,
+   "ts_content_eng": "And this is the basis of the lama'i neljor or guru yoga practices which in which you regard your teacher as a form of the Buddha. But the the point I want to focus on here is that generally speaking this gives an emotional component to the practices which is very important too."
+  },
+  {
+   "id": "f96eqj/tcu/1387198",
+   "entity_id": 1387198,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 606.08,
+   "fts_end": 633.0,
+   "fts_duration": 26.92,
+   "ts_content_eng": "And this also, I think links to the the ethical dimension, because the Buddha represents compassion and the ethical dimension of the practices. So again, these aren’t simply cognitive processes, although we may be focusing on their cognitive aspects, matters such as devotion to the teacher, the development of compassion for the sufferings of living beings, and so on, are a critical part of the whole undertaking."
+  },
+  {
+   "id": "f96eqj/tcu/1387199",
+   "entity_id": 1387199,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 633.28,
+   "fts_end": 678.11,
+   "fts_duration": 44.83,
+   "ts_content_eng": "While the generic similarities between lineages, there are also many differences. There are various ways to classify these and I’m not going to go into them here, the situation is made more complex in the teachers may study and acquire teachings from different lineages, and be able to pass these on to their students. It’s thought of as perfectly possible to practice within a single lineage and to achieve everything in effect that Vajrayana Buddhism has to offer. But having access to several lineages and sets of teachings, and having undertaken series practice in several lineages is common."
+  },
+  {
+   "id": "f96eqj/tcu/1387200",
+   "entity_id": 1387200,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 678.11,
+   "fts_end": 724.0,
+   "fts_duration": 45.89,
+   "ts_content_eng": "And the idea is that they are different paths to the common goal of buddahood, but also through teacher means that a particular student may be more suitable for one path than another and so you can leave that student onto a particular path. And so the, the great Tibetan teacher Shakya Shri who was the principal teacher of Gyeltsen Rinpoche previous reincarnation and Gyeltsen Rinpoche's own teachers are also closely linked in many cases to Shakya Shri was known for teaching both Chakchen or Mahãmudra and Dzokchen practices in accordance with the abilities of the particular students. And he wrote texts in both area and so on and passed on in his lineages in both areas."
+  },
+  {
+   "id": "f96eqj/tcu/1387201",
+   "entity_id": 1387201,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 724.04,
+   "fts_end": 753.0,
+   "fts_duration": 28.96,
+   "ts_content_eng": "Now, these are the lineages that derived from different aspects of the Tibetan tradition, new tantra on the one hand, and the old tantra and or tonal lineages on the other. In practice students on ease and password learn many of the common practices of adrionna Buddhism, including versions probably of tomorrow, and Dream Yoga, along with various healing practices. But it’s worth being aware students are not all doing the same thing here."
+  },
+  {
+   "id": "f96eqj/tcu/1387202",
+   "entity_id": 1387202,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 753.26,
+   "fts_end": 766.0,
+   "fts_duration": 12.74,
+   "ts_content_eng": "And I’d like to go on to talk a little about the question question of what might be involved in the scientific study of a meditation practice."
+  },
+  {
+   "id": "f96eqj/tcu/1387203",
+   "entity_id": 1387203,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 766.11,
+   "fts_end": 812.07,
+   "fts_duration": 45.96,
+   "ts_content_eng": "So the first point, I think, comes out of what I’ve been saying, so far, we have to be really careful about considering practices in isolation, either from other practices, they form part of the regime or curriculum, or from the wider life of a monastic or lay practitioner community, or from this emotional, ethical dimension of the whole business. And in many ways, scientific approaches tend to involve separating, isolating, treating as an isolate. We need I think, to bear in mind that this is only a partial view of what’s going on."
+  },
+  {
+   "id": "f96eqj/tcu/1387204",
+   "entity_id": 1387204,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 813.07,
+   "fts_end": 854.0,
+   "fts_duration": 40.93,
+   "ts_content_eng": "I think we need to be cautious about whether everybody is doing the same thing, even when they’re in the same lineage and have the same teacher. And even if you’re doing tummo, there are other different traditions of  tummo or Dzokchen, instructions, or words written or spoken, they may also be gestures, there may be physical imitation. People internalize these inevitably, idiosyncratically. They have different bodies, they’ve learned to use them in different ways. Maybe these are obvious points that have some worth, occasionally bearing in mind."
+  },
+  {
+   "id": "f96eqj/tcu/1387205",
+   "entity_id": 1387205,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 854.08,
+   "fts_end": 909.0,
+   "fts_duration": 54.92,
+   "ts_content_eng": "And and finally, I think we need to be cautious about the relationship between what’s happening from a scientific point of view, for example, particularly from the point of view of neuroscience, and what the practitioner is doing in his or her own awareness. The point of the practices the inner transformation, it brings about the instructions may have an oblique relationship to this. So for example, in the whole question of the subtle body concepts and what they they mean, and Lawrence Kim and I have talked a little about this in the past and, and what is actually involved in meditation, you’re meditating on the the chakras. And the internal channels of the body. What does this do? Because the point is, what transformation does it bring about?"
+  },
+  {
+   "id": "f96eqj/tcu/1387206",
+   "entity_id": 1387206,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 909.07,
+   "fts_end": 957.27,
+   "fts_duration": 48.2,
+   "ts_content_eng": "As much as that there is a subtle body in any simple sense? Do the colors matter of the number of debtors in each of the chakras do due to the debt is that you’re using data to make a difference? I think the tradition would expect that they would. If these things do matter, is this cultural or universal? Is it because you’ve learned it in a particular way? Or are we picking up on on something which is more generic to the human organism? So there’s a whole series of issues here."
+  },
+  {
+   "id": "f96eqj/tcu/1387207",
+   "entity_id": 1387207,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 957.27,
+   "fts_end": 996.07,
+   "fts_duration": 38.8,
+   "ts_content_eng": "As I’ve said, here, the instructions are a guide along the path, not a scientific description. Another comment here, if we’re looking at a process, which follows Tibetan some Bhutanese,  Vajrayãna practitioners, in traditional societies, encompasses body speech and mind, which is, in some ways, shorthand for the, the body mind organism as a whole, then it probably is good to look at that organism as a whole. And I think there’s a question of the loss of neuroscience, focusing on the brain."
+  },
+  {
+   "id": "f96eqj/tcu/1387208",
+   "entity_id": 1387208,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 997.07,
+   "fts_end": 1032.0,
+   "fts_duration": 34.93,
+   "ts_content_eng": "And Maria has has extended that focus very considerably in her work to look at the neuroscience nervous system as a whole and the way in which that reflects the processes are being undertaken here. And I think that’s a really important move, I think it’s important to look at the, the, the organism as a whole and as as many as as many levels as we can. And that’s something I might talk about a bit in some of the discussion of the conference. That’s certainly something I’m quite interested in."
+  },
+  {
+   "id": "f96eqj/tcu/1387209",
+   "entity_id": 1387209,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 1033.0,
+   "fts_end": 1074.0,
+   "fts_duration": 41.0,
+   "ts_content_eng": "And finally, I think it’s worth always being aware of this question of consciousness and how we fit it into our models. Inevitably, many scientific models are reductionist, when it comes to consciousness. And nevertheless, from a Tibetan point of view, what’s happening is largely being driven at the level of consciousness and the mind. And this is obviously a big an open question, which can go in lots of directions, but again, I think it’s something that we should keep in mind, we shouldn’t simply allow them to, to fall out of their awareness."
+  },
+  {
+   "id": "f96eqj/tcu/1387210",
+   "entity_id": 1387210,
+   "ss_language": "und",
+   "is_trid": 26940,
+   "fts_start": 1074.26,
+   "fts_end": 270.0,
+   "fts_duration": -804.26,
+   "ts_content_eng": "Okay, well, that’s more or less all I had to say in in this talk, I just saw these might be some useful points to, to bear in mind in looking at these esoteric practices in scientific terms. So I shall close that. I hope it was of some use to some of you"
+  }
+ ]
+}

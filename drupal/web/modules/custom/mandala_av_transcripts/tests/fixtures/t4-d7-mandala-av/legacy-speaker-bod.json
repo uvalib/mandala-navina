@@ -1,0 +1,40 @@
+{
+ "_about": "T4 phase 1 (2026-12-11): a legacy speaker name. 1,249 units in 21 transcripts (trids 8906-9326) store their Tibetan speaker as \"speaker_bod\", not \"ss_speaker_bod\"; D7 indexed it under that name (1,249 D7 docs carry speaker_bod), so the React client, which reads only ss_speaker_bod, never showed it. D11 reproduces D7. Unit from public transcript 8906 (kmassets visibility public). D11 row from a dev-0 copy; D7 doc from the live mandala-av core, trimmed as in trid-*.json.",
+ "cases": [
+  {
+   "transcript_tiers": [
+    "content_bod",
+    "ts_content_eng"
+   ],
+   "unit": {
+    "id": 672101,
+    "end": "10.099",
+    "start": "8.200",
+    "tiers": {
+     "content_bod": ": འ་རྫི། མ་མཇལ་རྒྱུན་རིང་།",
+     "ts_content_eng": "Oh! Long time no see."
+    },
+    "speakers": {
+     "speaker_bod": "བུད་མེད་༡",
+     "ss_speaker_eng": "Woman 1"
+    },
+    "transcript": 8906,
+    "end_original": null,
+    "timecode_status": "ok"
+   },
+   "d7_doc": {
+    "id": "f96eqj/tcu/672101",
+    "entity_id": 672101,
+    "ss_language": "und",
+    "is_trid": 8906,
+    "fts_start": 8.2,
+    "fts_end": 10.099,
+    "fts_duration": 1.899,
+    "content_bod": ": འ་རྫི། མ་མཇལ་རྒྱུན་རིང་།",
+    "ts_content_eng": "Oh! Long time no see.",
+    "speaker_bod": "བུད་མེད་༡",
+    "ss_speaker_eng": "Woman 1"
+   }
+  }
+ ]
+}

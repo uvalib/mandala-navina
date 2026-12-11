@@ -1,0 +1,330 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 2435,
+  "source_format": "xml",
+  "has_edits": false,
+  "tiers": [
+   "content_bod",
+   "ts_content_wylie"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "content_bod",
+  "ts_content_wylie"
+ ],
+ "units": [
+  {
+   "id": 147512,
+   "start": "6.492",
+   "end": "17.867",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ད་དགེ་འདུན་ཆོས་འཕེལ་གྱི་རི་མོའི་ཚོགས་པ་དེ་ཆིག་སྟོང་དེ་ཉིས་སྟོང་ཨའོ་་་གསུམ་ལོ་ལ་ཨ་ནི་་་ལྷ་ས་བར་སྐོར་ནང་ལ་བཙུགས་པ་རེད།",
+    "ts_content_wylie": "da dge 'dun chos 'phel gyi ri mo'i tshogs pa de chig stong de nyis stong a'o gsum lo la a ni lha sa bar skor nang la btsugs pa red/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147513,
+   "start": "17.892",
+   "end": "37.724",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ད་དེ་གཙོ་བོའི་དེ་དམིགས་ཡུལ་དེ་ག་རད་ཟེ་ན་༿ག་རེ་རེད་ཟེར་ན་༾ཚོགས་པ་དང་དེའི་རི་མོ་རི་མོའི་བཤམས་སྟོན་ཁང་དེ་བརྒྱུད་ནས་ཨ་ནི་་་བོད་ཀྱི་ད་དེང་རབས་ཀྱི་དེང་དུས་ཀྱི་རི་མོ་ཕར་ཕྱི་རོལ་ལ་ཕར་ངོ་སྤྲོད་བྱེད་ཡས་དང་ཨ་ནི་་་དེང་རབས་དེང་དུས་ཀྱི་རི་མོ་དེ་ཨ་ནི་་་ད་ང་ཚོ་གཅིག་ག་རེ་ཟེར་དགོས་རེད།",
+    "ts_content_wylie": "da de gtso bo'i de dmigs yul de ga rad ze na {ga re red zer na }tshogs pa dang de'i ri mo ri mo'i bshams ston khang de brgyud nas a ni bod kyi da deng rabs kyi deng dus kyi ri mo phar phyi rol la phar ngo sprod byed yas dang a ni deng rabs deng dus kyi ri mo de a ni da nga tsho gcig ga re zer dgos red/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147514,
+   "start": "37.748",
+   "end": "55.030",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཕར་ཚུར་ཨོང་་་ཉམས་མྱོང་བརྗ་རེས་བྱེད་ཡག་དང་རི་མོ་བྲིས་པའི་བརྩམས་བྱ་ཕར་ཚུར་ཨ་ནི་་་བསྟན་རེས་དེ་འདྲས་བྱས་བྱས༿ནས་༾། བོད་རང་གི་ཨ་ནི་་་དེང་དུས་ཀྱི་ཨ་ནི་་་རི་མོ་དེ་ཨ་ནི་་་འཕེལ་རྒྱས་བཏང་ཡས་ཀྱི་དེ་འདྲས་ཀྱི་ཨ་ནི་་་དམིགས་ཡུལ་བྱས་བྱས་༿ནས་༾ད་ལྟ་འདུག་ཟེ་ཨ་ནི་་་རི་མོ་བཏོན་དང་བཏོན་བཞིན་པ་རེད།",
+    "ts_content_wylie": "phar tshur ong nyams myong brja res byed yag dang ri mo bris pa'i brtsams bya phar tshur a ni bstan res de 'dras byas byas{nas }/_bod rang gi a ni deng dus kyi a ni ri mo de a ni 'phel rgyas btang yas kyi de 'dras kyi a ni dmigs yul byas byas {nas }da lta 'dug ze a ni ri mo bton dang bton bzhin pa red/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147515,
+   "start": "55.054",
+   "end": "64.140",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ཨ་ནི་་་ད་དེང་དུས་ཀྱི་རི་མོ་ཟེར་ཡས་འདི་ད་དེང་དུས་ཀྱི་སྒྱུ་རྩལ་གཙོ་བོ་དེ་ད་ག་རེ་རེད་ཟེར་ན་ད།",
+    "ts_content_wylie": "a ni da deng dus kyi ri mo zer yas 'di da deng dus kyi sgyu rtsal gtso bo de da ga re red zer na da/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147516,
+   "start": "64.164",
+   "end": "80.589",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ང་རང་གི་བསམ་ཚུལ་བྱས་པ་ཡིན་ན། ཨ་ནི་་་གཅིག་ནས་ཡིན་ན་རི་མོ་བྲི་ཉན་༿མཁན་༾གྱི་ཁོར་ཡུག་སོ་སོའི་འཚོ་བ་བསྐྱལ་སའི་འཁོར་ཡུག་དེ་ཨ་ནི་་་དོ་སྣང་བྱེད་དགོས་ཡས་གཅིག་དང་རི་མོ་རང་གི་བརྩམས་ཉན་༿མཁན་༾གྱི་ཨ་ནི་་་ཁོ་རང་རང་གི་ཁོར་ཡུག་དེའི་ནང་འཚོ་བ་བསྐྱལ་དུས་ཀྱི་ཨ་ནི་་་་།",
+    "ts_content_wylie": "nga rang gi bsam tshul byas pa yin na/_a ni gcig nas yin na ri mo bri nyan {mkhan }gyi khor yug so so'i 'tsho ba bskyal sa'i 'khor yug de a ni do snang byed dgos yas gcig dang ri mo rang gi brtsams nyan {mkhan }gyi a ni kho rang rang gi khor yug de'i nang 'tsho ba bskyal dus kyi a ni /"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147517,
+   "start": "80.674",
+   "end": "101.635",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "འཚོ་བ་བསྐྱལ་པའི་ནང་གི་ཨ་ནི་་་ད་གཅིག་སོ་སོ་ལ་བསམ་ཚུལ་ཡིན་ནའི་རེད། མྱོང་ཚོར་ཡིན་ནའི་རེད་དེ་གྱད་༿དེ་ཚོ་༾དེ་ཨ་ནི་་་གསལ་པོ་གཅིག་གི་ད་ཨ་ནི་་་ཧ་ཅང་གི་ད་གཅིག་གི་ད་ག་རེ་ཟེ་ཟེར་དགོས་རེད། རྫུན་མ་མ་ཡིན་པའི་སྒང་ནས་ཧ་ཅང་གི་ད་སེམས་ནང་ག་རེ་བསམ་པ་དེ་སེམས་ནང་ག་རེ་འཚོར་བ་དེ། ཨ་ནི་་་རང་གི་སྒྱུ་རྩལ་གྱི་བརྩམས་བྱའི་ནང་ལ་བཏོན་ཡས་དེ་གལ་ཆེན་པོ་ཞེ་དྲག་རེད་བསམ་གྱི་འདུག",
+    "ts_content_wylie": "'tsho ba bskyal pa'i nang gi a ni da gcig so so la bsam tshul yin na'i red/_myong tshor yin na'i red de gyad {de tsho }de a ni gsal po gcig gi da a ni ha cang gi da gcig gi da ga re ze zer dgos red/_rdzun ma ma yin pa'i sgang nas ha cang gi da sems nang ga re bsam pa de sems nang ga re 'tshor ba de/_a ni rang gi sgyu rtsal gyi brtsams bya'i nang la bton yas de gal chen po zhe drag red bsam gyi 'dug"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147518,
+   "start": "101.660",
+   "end": "111.219",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "གལ་སྲིད་འདུག་ཟེ་བཏོན་པ་ཡིན་ན་ཨ་ནི་་་དེང་དུས་ཀྱི་ཨ་ནི་་་སྒྱུ་རྩལ་ཟེར་ཡས་དེ་ཨ་ནི་་་དངོས་སུ་ད་གཅིག་གི་སྒྲུབ་གྱི་རེད་བསམ་གྱི་འདུག",
+    "ts_content_wylie": "gal srid 'dug ze bton pa yin na a ni deng dus kyi a ni sgyu rtsal zer yas de a ni dngos su da gcig gi sgrub gyi red bsam gyi 'dug"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147519,
+   "start": "111.286",
+   "end": "123.613",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "གལ་སྲིད་འདུག་ཟེ་མ་བྱས་པ་བྱས་ཕྱི་རོལ་གྱི་ད་ག་རེ་ཟེར་དགོས་རེད། ཡུལ་སྐོར་སྤྲོ་འཆམ་བྱེད་ཉན་༿མཁན་༾ཡིན་ནའི་རེད་ཕྱི་རོལ་གྱི་གཅིག་ཨ་ནི་་་མི་ཚང་མའི་གཅིག་ག་རེ་ཟེར་དགོས་རེད། བོད་ལ་བལྟ་ཕྱོགས་མ་འདྲ་ཡོའོ་༿ཡོད་༾རེད།",
+    "ts_content_wylie": "gal srid 'dug ze ma byas pa byas phyi rol gyi da ga re zer dgos red/_yul skor spro 'cham byed nyan {mkhan }yin na'i red phyi rol gyi gcig a ni mi tshang ma'i gcig ga re zer dgos red/_bod la blta phyogs ma 'dra yo'o {yod }red/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147520,
+   "start": "123.692",
+   "end": "142.574",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "དེ་འདྲས་ཀྱི་གཅིག་གོར་༿གཅིག་པུར་༾ལ་གཅིག་ཁོ་ཚོའི་ཨའོ་་་རེ་བ་དང་དེ་འདྲས་བསྟུན་བྱས་ཨ་ནི་་་གཅིག་གི་བོད་དེ་ག་རེ་ཟེར་དགོས་རེད། དངོས་གནས་དང་མ་འདྲ་བའི་ཨ་ནི་་་གཅིག་གི་ད་གཅིག་གི་ཁྱད་མཚར་པོ་གཅིག་དང་གཅིག་ཡ་མཚན་ཅན་ར་༿འདྲ་༾གཅིག་གི་དེ་འདྲས་གཅིག་བཟོས་བྱས་བྱེད་ཀྱི་ཡིན་ན་ད་ཕལ་ཆེར་ཁྲོམ་རྭ་གཅིག་ཡོད་ཀྱི་རེད།",
+    "ts_content_wylie": "de 'dras kyi gcig gor {gcig pur }la gcig kho tsho'i a'o re ba dang de 'dras bstun byas a ni gcig gi bod de ga re zer dgos red/_dngos gnas dang ma 'dra ba'i a ni gcig gi da gcig gi khyad mtshar po gcig dang gcig ya mtshan can ra {'dra }gcig gi de 'dras gcig bzos byas byed kyi yin na da phal cher khrom rwa gcig yod kyi red/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147521,
+   "start": "142.661",
+   "end": "148.436",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ག་རེ་ཟེར་དགོས་རེད། འདི་མི་ཁག་གཅིག་ལ་ད་དེ་ཁོ་རང་ཚོ་གཅིག་གི་དེ་འདྲས་གཅིག་གི་ཁྲོམ་དེ་འདྲས་གཅིག་གི་ད་གཅིག་གི་དགོས་འཁོ་གཅིག་ཡོའོ་རེད༿ཡོད་རེད་༾།",
+    "ts_content_wylie": "ga re zer dgos red/_'di mi khag gcig la da de kho rang tsho gcig gi de 'dras gcig gi khrom de 'dras gcig gi da gcig gi dgos 'kho gcig yo'o red{yod red }/"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147522,
+   "start": "148.460",
+   "end": "166.956",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "content_bod": "ད་ཡིན་ནའི་བོད་རང་གི་དེང་དུས་ཀྱི་རི་མོ་ཟེར་བ་འདི་ད་དེང་དུས་ཀྱི་སྒྱུ་རྩལ་ཟེར་བ་འདི་ད་དངོས་གནས་བརྩམས་དགོས་ཡོད་ན། དེང་དུས་རང་གི་ད་ད་ག་རང་ལ་བསྡད་པའི་མིའི་ཁོ་རང་རང་གི་སེམས་ནང་གི་ད་གཅིག་བསམ་ཚུལ་དང་དེ་བཏོན་ན་ཨ་ནི་་་དེང་དུས་ཀྱི་རི་མོ་ཟེར་ཡས་འདི་དེང་དུས་ཀྱི་སྒྱུ་རྩལ་ཟེར་བ་འདི་ཨ་ནི་་་ངའི་བསམ་པར་སྒྲུབ་ཀྱི་རེད་ཟེ་འདི་འདྲས་བསམ་གྱི་འདུག",
+    "ts_content_wylie": "da yin na'i bod rang gi deng dus kyi ri mo zer ba 'di da deng dus kyi sgyu rtsal zer ba 'di da dngos gnas brtsams dgos yod na/_deng dus rang gi da da ga rang la bsdad pa'i mi'i kho rang rang gi sems nang gi da gcig bsam tshul dang de bton na a ni deng dus kyi ri mo zer yas 'di deng dus kyi sgyu rtsal zer ba 'di a ni nga'i bsam par sgrub kyi red ze 'di 'dras bsam gyi 'dug"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  },
+  {
+   "id": 147523,
+   "start": "0.000",
+   "end": "0.000",
+   "end_original": null,
+   "timecode_status": "zero_length_other",
+   "tiers": {
+    "content_bod": "་"
+   },
+   "speakers": {
+    "ss_speaker_bod": "ཀ"
+   }
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/147512",
+   "entity_id": 147512,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 6.492,
+   "fts_end": 17.867,
+   "fts_duration": 11.375,
+   "content_bod": "ད་དགེ་འདུན་ཆོས་འཕེལ་གྱི་རི་མོའི་ཚོགས་པ་དེ་ཆིག་སྟོང་དེ་ཉིས་སྟོང་ཨའོ་་་གསུམ་ལོ་ལ་ཨ་ནི་་་ལྷ་ས་བར་སྐོར་ནང་ལ་བཙུགས་པ་རེད།",
+   "ts_content_wylie": "da dge 'dun chos 'phel gyi ri mo'i tshogs pa de chig stong de nyis stong a'o gsum lo la a ni lha sa bar skor nang la btsugs pa red/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147513",
+   "entity_id": 147513,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 17.892,
+   "fts_end": 37.724,
+   "fts_duration": 19.832,
+   "content_bod": "ད་དེ་གཙོ་བོའི་དེ་དམིགས་ཡུལ་དེ་ག་རད་ཟེ་ན་༿ག་རེ་རེད་ཟེར་ན་༾ཚོགས་པ་དང་དེའི་རི་མོ་རི་མོའི་བཤམས་སྟོན་ཁང་དེ་བརྒྱུད་ནས་ཨ་ནི་་་བོད་ཀྱི་ད་དེང་རབས་ཀྱི་དེང་དུས་ཀྱི་རི་མོ་ཕར་ཕྱི་རོལ་ལ་ཕར་ངོ་སྤྲོད་བྱེད་ཡས་དང་ཨ་ནི་་་དེང་རབས་དེང་དུས་ཀྱི་རི་མོ་དེ་ཨ་ནི་་་ད་ང་ཚོ་གཅིག་ག་རེ་ཟེར་དགོས་རེད།",
+   "ts_content_wylie": "da de gtso bo'i de dmigs yul de ga rad ze na {ga re red zer na }tshogs pa dang de'i ri mo ri mo'i bshams ston khang de brgyud nas a ni bod kyi da deng rabs kyi deng dus kyi ri mo phar phyi rol la phar ngo sprod byed yas dang a ni deng rabs deng dus kyi ri mo de a ni da nga tsho gcig ga re zer dgos red/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147514",
+   "entity_id": 147514,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 37.748,
+   "fts_end": 55.03,
+   "fts_duration": 17.282,
+   "content_bod": "ཕར་ཚུར་ཨོང་་་ཉམས་མྱོང་བརྗ་རེས་བྱེད་ཡག་དང་རི་མོ་བྲིས་པའི་བརྩམས་བྱ་ཕར་ཚུར་ཨ་ནི་་་བསྟན་རེས་དེ་འདྲས་བྱས་བྱས༿ནས་༾། བོད་རང་གི་ཨ་ནི་་་དེང་དུས་ཀྱི་ཨ་ནི་་་རི་མོ་དེ་ཨ་ནི་་་འཕེལ་རྒྱས་བཏང་ཡས་ཀྱི་དེ་འདྲས་ཀྱི་ཨ་ནི་་་དམིགས་ཡུལ་བྱས་བྱས་༿ནས་༾ད་ལྟ་འདུག་ཟེ་ཨ་ནི་་་རི་མོ་བཏོན་དང་བཏོན་བཞིན་པ་རེད།",
+   "ts_content_wylie": "phar tshur ong nyams myong brja res byed yag dang ri mo bris pa'i brtsams bya phar tshur a ni bstan res de 'dras byas byas{nas }/_bod rang gi a ni deng dus kyi a ni ri mo de a ni 'phel rgyas btang yas kyi de 'dras kyi a ni dmigs yul byas byas {nas }da lta 'dug ze a ni ri mo bton dang bton bzhin pa red/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147515",
+   "entity_id": 147515,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 55.054,
+   "fts_end": 64.14,
+   "fts_duration": 9.086,
+   "content_bod": "ཨ་ནི་་་ད་དེང་དུས་ཀྱི་རི་མོ་ཟེར་ཡས་འདི་ད་དེང་དུས་ཀྱི་སྒྱུ་རྩལ་གཙོ་བོ་དེ་ད་ག་རེ་རེད་ཟེར་ན་ད།",
+   "ts_content_wylie": "a ni da deng dus kyi ri mo zer yas 'di da deng dus kyi sgyu rtsal gtso bo de da ga re red zer na da/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147516",
+   "entity_id": 147516,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 64.164,
+   "fts_end": 80.589,
+   "fts_duration": 16.425,
+   "content_bod": "ང་རང་གི་བསམ་ཚུལ་བྱས་པ་ཡིན་ན། ཨ་ནི་་་གཅིག་ནས་ཡིན་ན་རི་མོ་བྲི་ཉན་༿མཁན་༾གྱི་ཁོར་ཡུག་སོ་སོའི་འཚོ་བ་བསྐྱལ་སའི་འཁོར་ཡུག་དེ་ཨ་ནི་་་དོ་སྣང་བྱེད་དགོས་ཡས་གཅིག་དང་རི་མོ་རང་གི་བརྩམས་ཉན་༿མཁན་༾གྱི་ཨ་ནི་་་ཁོ་རང་རང་གི་ཁོར་ཡུག་དེའི་ནང་འཚོ་བ་བསྐྱལ་དུས་ཀྱི་ཨ་ནི་་་་།",
+   "ts_content_wylie": "nga rang gi bsam tshul byas pa yin na/_a ni gcig nas yin na ri mo bri nyan {mkhan }gyi khor yug so so'i 'tsho ba bskyal sa'i 'khor yug de a ni do snang byed dgos yas gcig dang ri mo rang gi brtsams nyan {mkhan }gyi a ni kho rang rang gi khor yug de'i nang 'tsho ba bskyal dus kyi a ni /",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147517",
+   "entity_id": 147517,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 80.674,
+   "fts_end": 101.635,
+   "fts_duration": 20.961,
+   "content_bod": "འཚོ་བ་བསྐྱལ་པའི་ནང་གི་ཨ་ནི་་་ད་གཅིག་སོ་སོ་ལ་བསམ་ཚུལ་ཡིན་ནའི་རེད། མྱོང་ཚོར་ཡིན་ནའི་རེད་དེ་གྱད་༿དེ་ཚོ་༾དེ་ཨ་ནི་་་གསལ་པོ་གཅིག་གི་ད་ཨ་ནི་་་ཧ་ཅང་གི་ད་གཅིག་གི་ད་ག་རེ་ཟེ་ཟེར་དགོས་རེད། རྫུན་མ་མ་ཡིན་པའི་སྒང་ནས་ཧ་ཅང་གི་ད་སེམས་ནང་ག་རེ་བསམ་པ་དེ་སེམས་ནང་ག་རེ་འཚོར་བ་དེ། ཨ་ནི་་་རང་གི་སྒྱུ་རྩལ་གྱི་བརྩམས་བྱའི་ནང་ལ་བཏོན་ཡས་དེ་གལ་ཆེན་པོ་ཞེ་དྲག་རེད་བསམ་གྱི་འདུག",
+   "ts_content_wylie": "'tsho ba bskyal pa'i nang gi a ni da gcig so so la bsam tshul yin na'i red/_myong tshor yin na'i red de gyad {de tsho }de a ni gsal po gcig gi da a ni ha cang gi da gcig gi da ga re ze zer dgos red/_rdzun ma ma yin pa'i sgang nas ha cang gi da sems nang ga re bsam pa de sems nang ga re 'tshor ba de/_a ni rang gi sgyu rtsal gyi brtsams bya'i nang la bton yas de gal chen po zhe drag red bsam gyi 'dug",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147518",
+   "entity_id": 147518,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 101.66,
+   "fts_end": 111.219,
+   "fts_duration": 9.559,
+   "content_bod": "གལ་སྲིད་འདུག་ཟེ་བཏོན་པ་ཡིན་ན་ཨ་ནི་་་དེང་དུས་ཀྱི་ཨ་ནི་་་སྒྱུ་རྩལ་ཟེར་ཡས་དེ་ཨ་ནི་་་དངོས་སུ་ད་གཅིག་གི་སྒྲུབ་གྱི་རེད་བསམ་གྱི་འདུག",
+   "ts_content_wylie": "gal srid 'dug ze bton pa yin na a ni deng dus kyi a ni sgyu rtsal zer yas de a ni dngos su da gcig gi sgrub gyi red bsam gyi 'dug",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147519",
+   "entity_id": 147519,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 111.286,
+   "fts_end": 123.613,
+   "fts_duration": 12.327,
+   "content_bod": "གལ་སྲིད་འདུག་ཟེ་མ་བྱས་པ་བྱས་ཕྱི་རོལ་གྱི་ད་ག་རེ་ཟེར་དགོས་རེད། ཡུལ་སྐོར་སྤྲོ་འཆམ་བྱེད་ཉན་༿མཁན་༾ཡིན་ནའི་རེད་ཕྱི་རོལ་གྱི་གཅིག་ཨ་ནི་་་མི་ཚང་མའི་གཅིག་ག་རེ་ཟེར་དགོས་རེད། བོད་ལ་བལྟ་ཕྱོགས་མ་འདྲ་ཡོའོ་༿ཡོད་༾རེད།",
+   "ts_content_wylie": "gal srid 'dug ze ma byas pa byas phyi rol gyi da ga re zer dgos red/_yul skor spro 'cham byed nyan {mkhan }yin na'i red phyi rol gyi gcig a ni mi tshang ma'i gcig ga re zer dgos red/_bod la blta phyogs ma 'dra yo'o {yod }red/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147520",
+   "entity_id": 147520,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 123.692,
+   "fts_end": 142.574,
+   "fts_duration": 18.882,
+   "content_bod": "དེ་འདྲས་ཀྱི་གཅིག་གོར་༿གཅིག་པུར་༾ལ་གཅིག་ཁོ་ཚོའི་ཨའོ་་་རེ་བ་དང་དེ་འདྲས་བསྟུན་བྱས་ཨ་ནི་་་གཅིག་གི་བོད་དེ་ག་རེ་ཟེར་དགོས་རེད། དངོས་གནས་དང་མ་འདྲ་བའི་ཨ་ནི་་་གཅིག་གི་ད་གཅིག་གི་ཁྱད་མཚར་པོ་གཅིག་དང་གཅིག་ཡ་མཚན་ཅན་ར་༿འདྲ་༾གཅིག་གི་དེ་འདྲས་གཅིག་བཟོས་བྱས་བྱེད་ཀྱི་ཡིན་ན་ད་ཕལ་ཆེར་ཁྲོམ་རྭ་གཅིག་ཡོད་ཀྱི་རེད།",
+   "ts_content_wylie": "de 'dras kyi gcig gor {gcig pur }la gcig kho tsho'i a'o re ba dang de 'dras bstun byas a ni gcig gi bod de ga re zer dgos red/_dngos gnas dang ma 'dra ba'i a ni gcig gi da gcig gi khyad mtshar po gcig dang gcig ya mtshan can ra {'dra }gcig gi de 'dras gcig bzos byas byed kyi yin na da phal cher khrom rwa gcig yod kyi red/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147521",
+   "entity_id": 147521,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 142.661,
+   "fts_end": 148.436,
+   "fts_duration": 5.775,
+   "content_bod": "ག་རེ་ཟེར་དགོས་རེད། འདི་མི་ཁག་གཅིག་ལ་ད་དེ་ཁོ་རང་ཚོ་གཅིག་གི་དེ་འདྲས་གཅིག་གི་ཁྲོམ་དེ་འདྲས་གཅིག་གི་ད་གཅིག་གི་དགོས་འཁོ་གཅིག་ཡོའོ་རེད༿ཡོད་རེད་༾།",
+   "ts_content_wylie": "ga re zer dgos red/_'di mi khag gcig la da de kho rang tsho gcig gi de 'dras gcig gi khrom de 'dras gcig gi da gcig gi dgos 'kho gcig yo'o red{yod red }/",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147522",
+   "entity_id": 147522,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 148.46,
+   "fts_end": 166.956,
+   "fts_duration": 18.496,
+   "content_bod": "ད་ཡིན་ནའི་བོད་རང་གི་དེང་དུས་ཀྱི་རི་མོ་ཟེར་བ་འདི་ད་དེང་དུས་ཀྱི་སྒྱུ་རྩལ་ཟེར་བ་འདི་ད་དངོས་གནས་བརྩམས་དགོས་ཡོད་ན། དེང་དུས་རང་གི་ད་ད་ག་རང་ལ་བསྡད་པའི་མིའི་ཁོ་རང་རང་གི་སེམས་ནང་གི་ད་གཅིག་བསམ་ཚུལ་དང་དེ་བཏོན་ན་ཨ་ནི་་་དེང་དུས་ཀྱི་རི་མོ་ཟེར་ཡས་འདི་དེང་དུས་ཀྱི་སྒྱུ་རྩལ་ཟེར་བ་འདི་ཨ་ནི་་་ངའི་བསམ་པར་སྒྲུབ་ཀྱི་རེད་ཟེ་འདི་འདྲས་བསམ་གྱི་འདུག",
+   "ts_content_wylie": "da yin na'i bod rang gi deng dus kyi ri mo zer ba 'di da deng dus kyi sgyu rtsal zer ba 'di da dngos gnas brtsams dgos yod na/_deng dus rang gi da da ga rang la bsdad pa'i mi'i kho rang rang gi sems nang gi da gcig bsam tshul dang de bton na a ni deng dus kyi ri mo zer yas 'di deng dus kyi sgyu rtsal zer ba 'di a ni nga'i bsam par sgrub kyi red ze 'di 'dras bsam gyi 'dug",
+   "ss_speaker_bod": "ཀ"
+  },
+  {
+   "id": "f96eqj/tcu/147523",
+   "entity_id": 147523,
+   "ss_language": "und",
+   "is_trid": 2435,
+   "fts_start": 0.0,
+   "fts_end": 0.0,
+   "fts_duration": 0.0,
+   "content_bod": "་",
+   "ss_speaker_bod": "ཀ"
+  }
+ ]
+}

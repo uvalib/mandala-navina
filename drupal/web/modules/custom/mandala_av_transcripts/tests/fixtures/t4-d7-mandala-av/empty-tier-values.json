@@ -1,0 +1,64 @@
+{
+ "_about": "T4 phase 1 (2026-12-11): the two shapes of empty tier value. D7 indexed an empty tier as an empty string field, so D11 must too. Units from public transcripts 1605 and 2562 (kmassets visibility public). D11 rows from a dev-0 copy; D7 docs from the live mandala-av core, trimmed as in the trid-*.json fixtures.",
+ "cases": [
+  {
+   "transcript_tiers": [
+    "content_bod"
+   ],
+   "unit": {
+    "id": 101467,
+    "end": "378.399",
+    "start": "375.905",
+    "tiers": {
+     "content_bod": ""
+    },
+    "speakers": {},
+    "transcript": 1605,
+    "end_original": null,
+    "timecode_status": "ok"
+   },
+   "d7_doc": {
+    "id": "f96eqj/tcu/101467",
+    "entity_id": 101467,
+    "ss_language": "und",
+    "is_trid": 1605,
+    "fts_start": 375.905,
+    "fts_end": 378.399,
+    "fts_duration": 2.494,
+    "content_bod": ""
+   }
+  },
+  {
+   "transcript_tiers": [
+    "content_bod",
+    "ts_content_wylie",
+    "ts_content_eng"
+   ],
+   "unit": {
+    "id": 155618,
+    "end": "0.000",
+    "start": "0.000",
+    "tiers": {
+     "content_bod": ""
+    },
+    "speakers": {
+     "ss_speaker_bod": "བློ་བསྟན་ལགས"
+    },
+    "transcript": 2562,
+    "end_original": null,
+    "timecode_status": "zero_length_other"
+   },
+   "d7_doc": {
+    "id": "f96eqj/tcu/155618",
+    "entity_id": 155618,
+    "ss_language": "und",
+    "is_trid": 2562,
+    "fts_start": 0.0,
+    "fts_end": 0.0,
+    "fts_duration": 0.0,
+    "content_bod": "",
+    "ss_speaker_bod": "བློ་བསྟན་ལགས"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # T4 plan: index transcript units into `mandala-av-transcripts`
 
-**Status:** plan; decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phases
-1-6 not started. Sprint 4 task T4.
+**Status:** decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phase 1 built
+2026-12-11 (see "Phase 1 findings"); phases 2-6 not started. Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -76,7 +76,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 | # | Phase | Estimate | What |
 |---|---|---|---|
 | 0 | Capture D7's real output | ~1 h | **Done 2026-12-02**, see "Phase 0 findings". Read-only: fetch the live `mandala-av` unit documents for 5-10 transcripts (one per source format, Tibetan, Dzongkha, a bad-timecode case, an edited one) and save them as test fixtures. Settles what the schema comments do not: what `ss_language` holds, how `fts_duration` is computed, what D7 wrote for a null or inverted `end`, and whether any other field reaches the client. Spike 11 called for this diff; it has not been done. Fixtures must hold no personal data (speaker names are content, but check). |
-| 1 | Document builder | 2-3 h | `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
+| 1 | Document builder | 2-3 h | **Built 2026-12-11**, see "Phase 1 findings". `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
 | 2 | Sink, setting, drush | 2-3 h | `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
 | 3 | Event subscriber | 2-3 h | `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
 | 4 | Retry queue | 2-3 h | Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
@@ -143,11 +143,40 @@ dev-0. Whole-core checks used Solr facets and function-range filters on the same
 and D7's `sm_has_tier`) in `mandala_av_transcripts/tests/fixtures/t4-d7-mandala-av/`. They are committed with the
 phase 1 code, not with this plan, because a change under `drupal/` triggers a deploy.
 
+## Phase 1 findings (2026-12-11)
+
+`Drupal\mandala_av_transcripts\Index\TranscriptDocBuilder`, with `TranscriptDocBuilderTest` (Unit). It takes plain
+unit rows in `TranscriptRead`'s unit shape, so phase 3 can feed it either the reader or its own bulk query; it does no
+loads and no access checks. Soft-deleted rows are the caller's to filter out.
+
+- **Every fixture unit matches D7** for every field the client reads (ids, timecodes at float32 precision, language,
+  tier and speaker text after NFC), and `sm_has_tier` matches D7's facet values for all nine transcripts. A deliberate
+  bug in the duration (sign dropped) failed 6 tests, so the comparison does catch drift.
+- **Run over all 243,005 live units** of a local copy of dev-0 (2026-12-11): every unit builds. The first run found the
+  case below; nothing else.
+- **Empty tier values.** 215 live units hold an empty value: 161 in a tier (e.g. `{"content_bod": ""}`), 65 in a
+  speaker field. D7 indexed those as empty
+  string fields, so the builder writes them as stored. Fixture: `empty-tier-values.json` (units 101467, 155618).
+- **Legacy speaker name `speaker_bod`.** 1,249 units in 21 transcripts (trids 8906-9326) store their Tibetan speaker
+  as `speaker_bod`, not `ss_speaker_bod`; none of them also has `ss_speaker_bod`. D7 indexed it under that name (1,249
+  D7 documents carry `speaker_bod`), a Tibetan text field the React client does not read, so the viewer has never
+  shown those speakers. The builder keeps D7's behaviour and accepts that one name. Fixture: `legacy-speaker-bod.json`
+  (unit 672101, trid 8906). Whether to rename it to `ss_speaker_bod`, which would make those speakers appear in the
+  React viewer, is a content question for Than (open question 3).
+- **Field names are checked.** Tier names must match `ts_*` or `*_bod`, speaker names `ss_speaker`, `ss_speaker_*` or
+  `speaker_bod`; anything else throws, so a stray key cannot land in an arbitrary Solr field. Names in use (2026-12-11): 17 tiers
+  (`content_bod`, `dzo_bod`, and `ts_content_` `eng`, `gloss`, `gvr`, `gyal`, `kjz`, `kte`, `nep`, `nmm`, `npa`, `tsj`,
+  `tsum`, `und`, `wylie`, `xkf`, `zho`) and 13 speaker fields (`ss_speaker`, and `ss_speaker_` `bod`, `dzo`, `eng`,
+  `kjz`, `neh`, `nep`, `phon`, `tsj`, `und`, `wylie`, `xkf`, `zho`), besides `speaker_bod`.
+- **A NULL `end`** is indexed as 0, matching how T5 stored D7's 66 "no end" units; no live unit has a NULL end today.
+
 ## Open questions
 
 1. Batch size and `commitWithin`: start at 500 and 1,000 ms; tune in phase 6.
 2. The 1,000-row cap in the React client (see phase 0 findings): who owns the fix, and whether it is wanted before
    cutover.
+3. `speaker_bod` on 1,249 units (see phase 1 findings): keep as D7 had it (current), or rename to `ss_speaker_bod` in
+   the data so the React viewer shows those speakers. For Than.
 
 ## Out of scope for T4, needed at cutover
 

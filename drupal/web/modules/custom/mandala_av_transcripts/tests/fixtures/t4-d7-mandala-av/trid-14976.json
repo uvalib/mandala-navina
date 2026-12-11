@@ -1,0 +1,214 @@
+{
+ "_about": "T4 phase 0 (2026-12-02): D11 av_transcript/av_tcu rows from dev-0 (input) and the live D7 mandala-av unit documents for the same transcript (expected), fetched with the React client query is_trid:<trid>, rows=1000. D7 docs trimmed to the fields the client reads plus ids. Public transcript (kmassets visibility public). See docs/planning/t4-transcript-core-indexing-plan.md.",
+ "transcript": {
+  "id": 14976,
+  "source_format": "vtt",
+  "has_edits": false,
+  "tiers": [
+   "dzo_bod",
+   "ts_content_eng"
+  ]
+ },
+ "d7_node_sm_has_tier": [
+  "dzo_bod",
+  "ts_content_eng"
+ ],
+ "units": [
+  {
+   "id": 875506,
+   "start": "13.125",
+   "end": "44.460",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཤར་གྱི་པདྨ་སྟོང་ལྡན། །ཡ་ལ་ དགའ་ལྡན་མཚོ་ལ་ཤར་ཡོད། །ཡ་ལ་ དགའ་ལྡན་མཚོ་ལ་ཤར་ཡོད། །",
+    "ts_content_eng": "Thousands of eastern lotus blooms from a glorious lake"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  },
+  {
+   "id": 875516,
+   "start": "44.460",
+   "end": "75.993",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "སངས་རྒྱས་སྟོང་ལྡན་ཙམ་ཡང་། །ཡ་ལ་ འགྲོ་དོན་ལ་འབྱོན་པའི་ལུང་བསྟན། །ཡ་ལ་ འགྲོ་དོན་ལ་འབྱོན་པའི་ལུང་བསྟན། །",
+    "ts_content_eng": "All Buddha saints has come for the well being of sentient beings as prophecies."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  },
+  {
+   "id": 875526,
+   "start": "75.993",
+   "end": "106.610",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "གཡས་སུ་གཡས་ལ་བཞུགས་མཁན། །ཡ་ལ་ ལྷ་ལྕམ་མནྡ་ར་བ། །ཡ་ལ་ ལྷ་ལྕམ་མནྡ་ར་བ། །",
+    "ts_content_eng": "To the extreme right resides Lhacham Mandarawa."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  },
+  {
+   "id": 875536,
+   "start": "106.610",
+   "end": "136.072",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "གཡོན་སུ་(དུ་)གཡོན་ལ་བཞུགས་མཁན། །ཡ་ལ་ མཁའ་འགྲོ་ཡེ་ཤེས་མཚོ་རྒྱལ། །ཡ་ལ་ མཁའ་འགྲོ་ཡེ་ཤེས་མཚོ་རྒྱལ། །",
+    "ts_content_eng": "To the extreme left resides dakini Yeshi Tshogyel."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  },
+  {
+   "id": 875546,
+   "start": "136.072",
+   "end": "165.765",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "སྦུག་སུ་སྦུག་ལ་(དབུས་སུ་དབུས་ལ་)བཞུགས་མཁན། །ཡ་ལ་ བླ་མ་ཨོ་རྒྱན་གུ་རུ། །ཡ་ལ་ བླ་མ་ཨོ་རྒྱན་གུ་རུ། །",
+    "ts_content_eng": "In the center resides Ugyen guru."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  },
+  {
+   "id": 875556,
+   "start": "165.765",
+   "end": "195.522",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "འདི་ལ་ཞབས་ཏོག་ཞུ་མཁན། །ཡ་ལ་ ཞབས་དྲུང་ངག་དབང་རྣམ་རྒྱལ། །ཡ་ལ་ ཞབས་དྲུང་ཞབས་ངག་དབང་རྣམ་རྒྱལ། །",
+    "ts_content_eng": "Zhabdrung Ngawang Namgyel was the servicer."
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  },
+  {
+   "id": 875561,
+   "start": "195.522",
+   "end": "225.190",
+   "end_original": null,
+   "timecode_status": "ok",
+   "tiers": {
+    "dzo_bod": "ཡ་ལགས་སོ། ང་བཅས་གཡུས་ཁ་བླ་མ་དང་ཨ་ནཱི་འདི་ཚུ་བྱོནམ་ད་ཕུལ་ནི་གི་ ཕྱག་མཇལ་ཨིན་ལགས་ཨ་ནཱི།།   །།"
+   },
+   "speakers": {
+    "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+    "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+   }
+  }
+ ],
+ "d7_docs": [
+  {
+   "id": "f96eqj/tcu/875506",
+   "entity_id": 875506,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 13.125,
+   "fts_end": 44.46,
+   "fts_duration": 31.335,
+   "dzo_bod": "ཤར་གྱི་པདྨ་སྟོང་ལྡན། །ཡ་ལ་ དགའ་ལྡན་མཚོ་ལ་ཤར་ཡོད། །ཡ་ལ་ དགའ་ལྡན་མཚོ་ལ་ཤར་ཡོད། །",
+   "ts_content_eng": "Thousands of eastern lotus blooms from a glorious lake",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  },
+  {
+   "id": "f96eqj/tcu/875516",
+   "entity_id": 875516,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 44.46,
+   "fts_end": 75.993,
+   "fts_duration": 31.533,
+   "dzo_bod": "སངས་རྒྱས་སྟོང་ལྡན་ཙམ་ཡང་། །ཡ་ལ་ འགྲོ་དོན་ལ་འབྱོན་པའི་ལུང་བསྟན། །ཡ་ལ་ འགྲོ་དོན་ལ་འབྱོན་པའི་ལུང་བསྟན། །",
+   "ts_content_eng": "All Buddha saints has come for the well being of sentient beings as prophecies.",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  },
+  {
+   "id": "f96eqj/tcu/875526",
+   "entity_id": 875526,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 75.993,
+   "fts_end": 106.61,
+   "fts_duration": 30.617,
+   "dzo_bod": "གཡས་སུ་གཡས་ལ་བཞུགས་མཁན། །ཡ་ལ་ ལྷ་ལྕམ་མནྡ་ར་བ། །ཡ་ལ་ ལྷ་ལྕམ་མནྡ་ར་བ། །",
+   "ts_content_eng": "To the extreme right resides Lhacham Mandarawa.",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  },
+  {
+   "id": "f96eqj/tcu/875536",
+   "entity_id": 875536,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 106.61,
+   "fts_end": 136.072,
+   "fts_duration": 29.462,
+   "dzo_bod": "གཡོན་སུ་(དུ་)གཡོན་ལ་བཞུགས་མཁན། །ཡ་ལ་ མཁའ་འགྲོ་ཡེ་ཤེས་མཚོ་རྒྱལ། །ཡ་ལ་ མཁའ་འགྲོ་ཡེ་ཤེས་མཚོ་རྒྱལ། །",
+   "ts_content_eng": "To the extreme left resides dakini Yeshi Tshogyel.",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  },
+  {
+   "id": "f96eqj/tcu/875546",
+   "entity_id": 875546,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 136.072,
+   "fts_end": 165.765,
+   "fts_duration": 29.693,
+   "dzo_bod": "སྦུག་སུ་སྦུག་ལ་(དབུས་སུ་དབུས་ལ་)བཞུགས་མཁན། །ཡ་ལ་ བླ་མ་ཨོ་རྒྱན་གུ་རུ། །ཡ་ལ་ བླ་མ་ཨོ་རྒྱན་གུ་རུ། །",
+   "ts_content_eng": "In the center resides Ugyen guru.",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  },
+  {
+   "id": "f96eqj/tcu/875556",
+   "entity_id": 875556,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 165.765,
+   "fts_end": 195.522,
+   "fts_duration": 29.757,
+   "dzo_bod": "འདི་ལ་ཞབས་ཏོག་ཞུ་མཁན། །ཡ་ལ་ ཞབས་དྲུང་ངག་དབང་རྣམ་རྒྱལ། །ཡ་ལ་ ཞབས་དྲུང་ཞབས་ངག་དབང་རྣམ་རྒྱལ། །",
+   "ts_content_eng": "Zhabdrung Ngawang Namgyel was the servicer.",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  },
+  {
+   "id": "f96eqj/tcu/875561",
+   "entity_id": 875561,
+   "ss_language": "und",
+   "is_trid": 14976,
+   "fts_start": 195.522,
+   "fts_end": 225.19,
+   "fts_duration": 29.668,
+   "dzo_bod": "ཡ་ལགས་སོ། ང་བཅས་གཡུས་ཁ་བླ་མ་དང་ཨ་ནཱི་འདི་ཚུ་བྱོནམ་ད་ཕུལ་ནི་གི་ ཕྱག་མཇལ་ཨིན་ལགས་ཨ་ནཱི།།   །།",
+   "ss_speaker_dzo": "བསོད་ནམས་དཔལ་སྒྲོན་དང་ལྷ་མཆོག་བཟང་མོ་",
+   "ss_speaker_eng": "Sonam Peldron & Lhachog Zangmo"
+  }
+ ]
+}
