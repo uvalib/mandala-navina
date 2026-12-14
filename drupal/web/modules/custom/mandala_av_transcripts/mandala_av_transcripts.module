@@ -66,3 +66,19 @@ function mandala_av_transcripts_form_alter(array &$form, FormStateInterface $for
     ],
   ];
 }
+
+/**
+ * Implements hook_cron().
+ *
+ * Retries transcript-core writes that failed (T4 phase 4). Does nothing when
+ * no core URL is set. A failure here is logged, never thrown, so it cannot
+ * stop other modules' cron work.
+ */
+function mandala_av_transcripts_cron(): void {
+  try {
+    \Drupal::service('mandala_av_transcripts.index_retry')->processDue();
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('mandala_av_transcripts')->error('Transcript-core retry run failed: @message', ['@message' => $e->getMessage()]);
+  }
+}

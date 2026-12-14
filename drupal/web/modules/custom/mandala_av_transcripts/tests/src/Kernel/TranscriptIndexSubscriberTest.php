@@ -8,6 +8,7 @@ use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\mandala_av_transcripts\Entity\AvTcu;
 use Drupal\mandala_av_transcripts\Entity\AvTranscript;
+use Drupal\mandala_av_transcripts\Index\TranscriptIndexRetry;
 use Drupal\mandala_av_transcripts\Index\TranscriptIndexSubscriber;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
@@ -34,7 +35,7 @@ class TranscriptIndexSubscriberTest extends KernelTestBase {
   protected static $modules = ['system', 'user', 'field', 'file', 'node', 'text', 'options', 'mandala_av_transcripts'];
 
   /**
-   * Error messages logged, after placeholder substitution.
+   * Warning and error messages logged, after placeholder substitution.
    */
   private \ArrayObject $errors;
 
@@ -57,6 +58,7 @@ class TranscriptIndexSubscriberTest extends KernelTestBase {
     $this->installEntitySchema('av_transcript');
     $this->installEntitySchema('av_tcu');
     $this->installSchema('node', ['node_access']);
+    $this->installSchema('mandala_av_transcripts', [TranscriptIndexRetry::TABLE]);
     $this->installConfig(['node']);
     NodeType::create(['type' => 'video', 'name' => 'Video'])->save();
 
@@ -72,8 +74,8 @@ class TranscriptIndexSubscriberTest extends KernelTestBase {
        * {@inheritdoc}
        */
       public function log($level, string|\Stringable $message, array $context = []): void {
-        // The channel hands loggers RFC levels (3 = error).
-        if ($level === 'error' || $level === 3) {
+        // The channel hands loggers RFC levels (3 = error, 4 = warning).
+        if (in_array($level, ['error', 'warning', 3, 4], TRUE)) {
           $placeholders = array_filter($context, fn ($value, $key) => is_scalar($value) && str_starts_with((string) $key, '@'), ARRAY_FILTER_USE_BOTH);
           $this->errors[] = strtr((string) $message, $placeholders);
         }
@@ -240,15 +242,51 @@ class TranscriptIndexSubscriberTest extends KernelTestBase {
   }
 
   /**
-   * A failed write is logged with the repair command and the save stands.
+   * A failed write is queued for retry and logged, and the save stands.
    */
-  public function testFailedWriteIsLoggedAndTheSaveStands(): void {
+  public function testFailedWriteIsQueuedAndTheSaveStands(): void {
     RecordingSolrSink::$fail = 'Solr is down';
     $this->unit(10, 103, 2, ['content_bod' => 'c']);
     $this->assertNotNull($this->load('av_tcu', 103), 'The unit was saved.');
     $this->assertCount(1, $this->errors);
     $this->assertStringContainsString('Solr is down', $this->errors[0]);
-    $this->assertStringContainsString('drush av-transcripts:index 10', $this->errors[0]);
+    $this->assertStringContainsString('Queued for retry', $this->errors[0]);
+
+    $rows = $this->container->get('mandala_av_transcripts.index_retry')->rows();
+    $this->assertCount(1, $rows);
+    $this->assertSame(10, (int) $rows[0]['transcript_id']);
+    $this->assertSame(0, (int) $rows[0]['failed']);
+    $this->assertSame('Solr is down', $rows[0]['last_error']);
+
+    // A second failure for the same transcript keeps the one row.
+    $this->unit(10, 104, 3, ['content_bod' => 'd']);
+    $this->assertCount(1, $this->container->get('mandala_av_transcripts.index_retry')->rows());
+  }
+
+  /**
+   * A successful whole-transcript write clears its retry row.
+   *
+   * A unit write does not: the rest of the transcript may still be stale.
+   */
+  public function testWholeTranscriptSuccessClearsTheRetryRow(): void {
+    $retry = $this->container->get('mandala_av_transcripts.index_retry');
+    $retry->enqueue(10, 'earlier failure');
+    $this->unit(10, 103, 2, ['content_bod' => 'c']);
+    $this->assertCount(1, $retry->rows(), 'A unit write leaves the row.');
+    $this->load('av_transcript', 10)->save();
+    $this->assertSame([], $retry->rows(), 'A transcript write clears it.');
+  }
+
+  /**
+   * A transcript rolled back with its save leaves no retry row behind.
+   */
+  public function testRolledBackSaveLeavesNoRetryRow(): void {
+    RecordingSolrSink::$fail = 'Solr is down';
+    $transaction = $this->container->get('database')->startTransaction();
+    $this->unit(10, 103, 2, ['content_bod' => 'c']);
+    $transaction->rollBack();
+    unset($transaction);
+    $this->assertSame([], $this->container->get('mandala_av_transcripts.index_retry')->rows());
   }
 
 }

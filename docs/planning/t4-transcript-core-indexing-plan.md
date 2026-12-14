@@ -2,7 +2,7 @@
 
 **Status:** decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phase 1 built
 2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings", merged #466 2026-12-14); phase 3 built 2026-12-14 (see
-"Phase 3 findings"); phases 4-6 not started. Sprint 4 task T4.
+"Phase 3 findings", merged #470); phase 4 built 2026-12-14 (see "Phase 4 findings"); phases 5-6 not started. Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -80,7 +80,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 | 1 | Document builder | 2-3 h | **Built 2026-12-11**, see "Phase 1 findings". `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
 | 2 | Sink, setting, drush | 2-3 h | **Built 2026-12-11**, see "Phase 2 findings". `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
 | 3 | Event subscriber | 2-3 h | **Built 2026-12-14**, see "Phase 3 findings". `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
-| 4 | Retry queue | 2-3 h | Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
+| 4 | Retry queue | 2-3 h | **Built 2026-12-14 as a retry table, not the Queue API**, see "Phase 4 findings". Planned as: Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
 | 5 | Audit and reconcile | ~2 h | `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
 | 6 | dev-0 run and checks | ~half a day | See "Verification on dev-0". |
 
@@ -263,6 +263,60 @@ Kernel test and the `mandala_kmassets_sync` suite. phpcs is clean on the new fil
 - The core total stayed at 243,005.
 - One trap: after changing `services.yml`, run `drush cr` first, or the subscriber is not registered and nothing is
   written.
+
+## Phase 4 findings (2026-12-14)
+
+**A retry table, not Drupal's Queue API** (decided 2026-12-14, Yuji). The core queue cannot do three things this
+needs:
+
+- keep one entry per transcript (during an outage, every edit to the same transcript would add an item)
+- change an item's attempt count (delaying an item keeps its data as it was)
+- list entries that gave up
+
+`{mandala_av_transcripts_index_retry}` is keyed by transcript id, with `failed`, `attempts`, `next_attempt`,
+`first_failed`, `last_failed` and `last_error`. It is created by `update_10005`.
+
+Built in `mandala_av_transcripts`:
+
+- **`Index\TranscriptIndexRetry`:**
+  - `enqueue()` adds a pending row, due at once. A pending row keeps its backoff; a failed row starts again.
+  - `processDue()` re-indexes whole transcripts, oldest due first. A success removes the row. A failure counts an
+    attempt and pushes the row back 15 min, then 30 min, 1 h, 2 h and 3 h. After 5 failed retries the row is marked
+    failed. A run stops at its first failure, so an outage costs one timeout per run, not one per row.
+  - `retry()` re-queues every failed row, or named transcripts, adding them if absent.
+  - `summary()` and `rows()` feed the status command.
+- **Subscriber:** a failed write now goes onto the table, with a warning in the log. A whole-transcript write that
+  succeeds clears the transcript's row. The row is written inside the save's transaction, so a rolled-back save
+  leaves none.
+- **Cron** (`hook_cron`) runs `processDue()`, at most 50 rows. dev-0's automated cron runs every 3 hours, so in
+  practice a row is retried once per cron run and is marked failed after about 15 hours. Shortening the cron
+  interval is a site-wide change, so it was left alone.
+- **Drush:** `av-transcripts:queue-status`, `av-transcripts:queue-run [--limit]`,
+  `av-transcripts:queue-retry <trids> | --all-failed`.
+- **Runbook:** [howto-transcript-index-retry.md](../dev-notes/howto-transcript-index-retry.md).
+
+This covers points 1, 2 and 5 of the [queue triage note](../deferred/transcript-index-queue-triage.md), and the
+manual re-queue in point 4. The reconcile command (point 4) is phase 5, and alerting (point 3) stays deferred.
+
+**Tests:**
+
+- `TranscriptIndexRetryTest` (Kernel, 9 tests, on a test clock): the backoff schedule, a successful retry, a
+  failure that backs off and stops the run, giving up after 5, enqueue on pending and on failed rows, re-queueing,
+  unconfigured, a deleted transcript's retry deleting, and cron.
+- `TranscriptIndexSubscriberTest` gains three tests: a failure queued once per transcript, a whole-transcript
+  success clearing the row, and a rolled-back save leaving no row.
+- The module's whole suite passes (220 tests). phpcs is clean on the changed files; `OrphanCommands` still has two
+  long-line errors from before this change.
+
+**Real run on DDEV** (after `updb` 10005), on transcript 1605, using an unused port to stand in for an outage and
+the local Solr 7.7.3 for recovery:
+
+- An edit made while Solr was "down" was saved and queued (pending, 0/5), and Solr was unchanged.
+- `queue-run` while still down counted 1/5 and set the next try 15 minutes later. With Solr back, `queue-run`
+  found nothing due (backoff), as designed.
+- `queue-retry 1605`, then `queue-run`, wrote the transcript. The edit was in Solr, and the table was empty.
+- In a repeat with the row due at once, one `queue-run` after recovery wrote the edit.
+- Reverting the edit with Solr up went straight through. The core total stayed at 243,005.
 
 ## Open questions
 
