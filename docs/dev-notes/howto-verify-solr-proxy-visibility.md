@@ -180,6 +180,37 @@ not run.
 refuses to write parents if any other kmassets document already uses a `trid_i` in the
 reserved range.
 
+## Transcript core on real units (`--real-transcripts`, T4 phase 6)
+
+Once `av-transcripts:index-all` has filled the core, sections 9 and 10 check the same join on
+**real** units, with no test data to load or clean up. Added 2026-12-14. The fixtures were
+chosen from the dev kmassets index that day:
+
+| trid | kmassets parent | Anonymous | uid 600 |
+|---|---|---|---|
+| 1605 | public (`visibility_i=1`) | every unit | every unit |
+| 3302 | semi-private (`visibility_i=3`, any logged-in user) | hidden | **every unit** ← positive discriminator |
+| 3311 | private, collection `audio-video-11-193` (not uid 600's) | hidden | **hidden** ← negative discriminator |
+
+uid 600 has **no private transcript** in its collections (its AV collections are
+`audio-video-11-292`, `-301` and `-389`), so on real data the positive case is semi-private.
+The collection path is covered by the synthetic units above.
+
+The script reads the expected unit counts straight from the master (`--t-master`, read-only)
+and fails if a fixture has none. Override the fixtures with `--t-public`, `--t-semi` and
+`--t-other`.
+
+```bash
+python3 scripts/verify-solr-proxy-visibility.py --real-transcripts
+```
+
+Section 9 also sends the React viewer's own request (JSONP, `json.wrf`, 1,000 rows) and checks
+that the callback wraps the answer **exactly once**. On 2026-12-14 that check failed: the D11
+proxy answered `cb(cb({...}))` for every core, because it forwards `json.wrf` to Solr as well
+as wrapping the answer itself. The legacy proxy fixed this on 2026-10-30 (shanti-uva
+`mandala-solr-proxy` `0bbe260`, skip `json.wrf`/`json_wrf` in `setParams()`); the D11 fork
+predates that fix. See the T4 plan, phase 6 findings.
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -190,6 +221,7 @@ reserved range.
 | `SETUP: proxy /auth returned no sid` | The OAuth2 chain is broken | Run `scripts/verify-oauth2-userinfo.sh` first; it isolates that layer |
 | Everything returns 0 | Wrong core path | The map is `/solr/kmassets` and `/solr/kmterms`; the transcript core is `/solr/mandala-av-transcripts` (via `JOIN_ACCESS`) |
 | Section 8 "THEIR collection" returns 0 but section 7 passes | Parent's `collection_uid_s` is not in uid 600's token, or the token is missing | Re-check `--mine-collection` against the token's collection list; then the Redis token as above |
+| `JSONP callback applied exactly once` fails, body starts `cb(cb(` | The proxy forwards `json.wrf` to Solr and wraps again | Port the legacy fix: skip `json.wrf`/`json_wrf` in `Searcher::setParams()` |
 | Join error mentioning `docValues` or `bytesPerDim` | kmassets `trid_i` lacks docValues, or `is_trid` type mismatch | See `solr/mandala-av-transcripts/README.md` (join prototype findings) |
 
 ## Related

@@ -3,7 +3,8 @@
 **Status:** decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phase 1 built
 2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings", merged #466 2026-12-14); phase 3 built 2026-12-14 (see
 "Phase 3 findings", merged #470); phase 4 built 2026-12-14 (see "Phase 4 findings", merged #471); phase 5 built 2026-12-14
-(see "Phase 5 findings"); phase 6 not started. Sprint 4 task T4.
+(see "Phase 5 findings", merged #472); phase 6 run on dev-0 2026-12-14 (see "Phase 6 findings"). **T4 is done.**
+One defect found, in `solr-proxy`, not T4: JSONP is wrapped twice (see phase 6 findings). Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -83,7 +84,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 | 3 | Event subscriber | 2-3 h | **Built 2026-12-14**, see "Phase 3 findings". `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
 | 4 | Retry queue | 2-3 h | **Built 2026-12-14 as a retry table, not the Queue API**, see "Phase 4 findings". Planned as: Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
 | 5 | Audit and reconcile | ~2 h | **Built 2026-12-14**, see "Phase 5 findings". Planned as: `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
-| 6 | dev-0 run and checks | ~half a day | See "Verification on dev-0". |
+| 6 | dev-0 run and checks | ~half a day | **Done 2026-12-14**, see "Phase 6 findings". See "Verification on dev-0". |
 
 Build time about 2-3 days, plus the dev-0 run. Phases 1-5 need DDEV and Kernel tests; phase 0 does not.
 
@@ -374,9 +375,54 @@ Built in `mandala_av_transcripts`:
 - `--deep --fix` re-indexed the 5 transcripts (4,257 unit documents, 5 requests) and deleted the stray document. A
   second deep audit was clean, and the core was back to 243,005 documents.
 
+## Phase 6 findings (2026-12-14)
+
+Run on dev-0 after #472 deployed (exec `7f4b5843`). The staging master and dev replica cores were empty beforehand
+(generation 19). dev-0 held 5,343 live transcripts and 243,005 live units, the same as at T5.
+
+1. **`index-all`:** 5,343 transcripts, 243,005 units, 526 requests, one commit, **30.2 s** (about 8,000 units a
+   second), exit 0. Started under `nohup` on the host so an SSH drop could not stop it. Earlier guesses of 5-15
+   minutes were far too high: the bulk path reads the database directly and posts 500 units per request, unlike the
+   kmassets reindex (34 min for 11,582 node documents, one entity load and one request per node).
+2. **Counts:** the master held 243,005 documents and 5,343 distinct `is_trid` at the commit.
+   `av-transcripts:audit` was in step (0.7 s) and so was `--deep` (4.7 s). The retry table was empty.
+3. **Shape:** 110 transcripts compared with the live D7 `mandala-av` core: the nine phase 0 fixtures, 8906
+   (`speaker_bod`) and 100 at random. That is 6,206 units, with **0 differences** in unit ids or in any field D7
+   carries, except D7's ten Drupal framework fields (`bundle`, `bundle_name`, `entity_type`, `hash`, `label`, `path`,
+   `site`, `spell`, `timestamp`, `url`). The client reads none of those, so phase 0 left them out on purpose. Floats
+   compared at float32 precision, text after NFC.
+4. **Access on real units**, through the dev proxy with `scripts/verify-solr-proxy-visibility.py --real-transcripts`
+   (new mode, see the [howto](../dev-notes/howto-verify-solr-proxy-visibility.md)): 20 of 21 checks pass.
+   - Anonymous users see all 446 units of public 1605, none of semi-private 3302, and none of private 3311. An
+     injected visibility `fq` has no effect. Anonymous users see 229,846 of the 243,005 units.
+   - uid 600 sees all 1605 units and all 29 units of 3302 (the positive case), and none of 3311. A forged `sid`
+     falls back to anonymous.
+   - uid 600 has no private transcript in its collections, so on real data the positive case is semi-private. The
+     collection path stays covered by the synthetic units (T9).
+   - **Failed: JSONP.** The React viewer's own request (`json.wrf`) comes back as `cb(cb({...}))`, which hands the
+     browser's handler `undefined`. This is the D11 proxy, for **every core** (kmassets too), not T4. The proxy
+     forwards `json.wrf` to Solr, which wraps the answer, and then wraps it again itself. The legacy proxy fixed this
+     on 2026-10-30 (shanti-uva `mandala-solr-proxy` `0bbe260`: skip `json.wrf`/`json_wrf` in `setParams()`); the
+     D11 fork (`solr-proxy/`) was taken before that. Nothing reads the D11 proxy with JSONP yet, but the React
+     client will at cutover.
+5. **Replica:** it served all 243,005 between 31 and 42 s after the commit, one 30 s poll plus the fetch of the
+   whole index. Recorded in the [replica lag note](../deferred/transcript-core-replica-lag-review.md).
+6. **Edit path on dev-0**, through the entity API, on transcript 1605:
+   - a unit edit reached the core in about 1 s, and so did its revert
+   - a lifecycle soft-delete removed all 446 documents
+   - the restore brought all 446 back within about 1 s
+   - nothing was queued for retry
+   - afterwards the transcript was live with 446 units, the marker was gone, and the deep audit was clean
+   - the check left new revisions on unit 101379 and transcript 1605
+7. **Facet:** `sm_has_tier` over `unique(is_trid)` equals the database's per-tier transcript counts for all 17
+   tiers (`content_bod` 2,892, `ts_content_eng` 2,095, `dzo_bod` 1,787, `ts_content_wylie` 611,
+   `ts_content_und` 483, `ts_content_nep` 146, `ts_content_zho` 80, and ten smaller ones). These match D7's live
+   counts from Spike 11, except `content_bod` 2,892 against 2,891, which phase 2 already explained.
+
 ## Open questions
 
-1. Batch size and `commitWithin`: start at 500 and 1,000 ms; tune in phase 6.
+1. ~~Batch size and `commitWithin`~~ Settled in phase 6: 500 units and 1,000 ms stay. `index-all` takes 30 s on
+   dev-0 and event writes are visible within about a second, so nothing needs tuning.
 2. The 1,000-row cap in the React client (see phase 0 findings): who owns the fix, and whether it is wanted before
    cutover.
 3. `speaker_bod` on 1,249 units (see phase 1 findings): keep as D7 had it (current), or rename to `ss_speaker_bod` in
@@ -384,6 +430,8 @@ Built in `mandala_av_transcripts`:
 
 ## Out of scope for T4, needed at cutover
 
+- **Fix JSONP in `solr-proxy`** before the React client reads the new core through it: the D11 proxy wraps the
+  callback twice (phase 6 findings). The fix exists in the legacy proxy and needs porting.
 - **Point the React client at the new core:** `REACT_APP_SOLR_TRANSCRIPTS` changes to the proxy's
   `/solr/mandala-av-transcripts`. A mandala-om change; owner to be agreed (probably Than).
 - **Create the core in production.** Creation on production is not yet confirmed (Spike 11, question 6).
