@@ -1,8 +1,8 @@
 # T4 plan: index transcript units into `mandala-av-transcripts`
 
 **Status:** decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phase 1 built
-2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings"); phases 3-6 not
-started. Sprint 4 task T4.
+2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings", merged #466 2026-12-14); phase 3 built 2026-12-14 (see
+"Phase 3 findings"); phases 4-6 not started. Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -79,7 +79,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 | 0 | Capture D7's real output | ~1 h | **Done 2026-12-02**, see "Phase 0 findings". Read-only: fetch the live `mandala-av` unit documents for 5-10 transcripts (one per source format, Tibetan, Dzongkha, a bad-timecode case, an edited one) and save them as test fixtures. Settles what the schema comments do not: what `ss_language` holds, how `fts_duration` is computed, what D7 wrote for a null or inverted `end`, and whether any other field reaches the client. Spike 11 called for this diff; it has not been done. Fixtures must hold no personal data (speaker names are content, but check). |
 | 1 | Document builder | 2-3 h | **Built 2026-12-11**, see "Phase 1 findings". `TranscriptDocBuilder`: a pure function from a unit plus its transcript's tier list and node id to a Solr document. A soft-deleted unit gives no document. Unit tests against the phase 0 fixtures. |
 | 2 | Sink, setting, drush | 2-3 h | **Built 2026-12-11**, see "Phase 2 findings". `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
-| 3 | Event subscriber | 2-3 h | `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
+| 3 | Event subscriber | 2-3 h | **Built 2026-12-14**, see "Phase 3 findings". `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
 | 4 | Retry queue | 2-3 h | Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
 | 5 | Audit and reconcile | ~2 h | `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
 | 6 | dev-0 run and checks | ~half a day | See "Verification on dev-0". |
@@ -212,6 +212,57 @@ from DDEV opted in with `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL`, over the local copy
   (Spike 11), except `content_bod` 2,892 against 2,891, in line with D7's 5,342 node documents for 5,343 transcripts.
 - `delete` then `index` of one transcript (76 units) removed and restored exactly its documents; indexing it twice left
   the count unchanged; indexing an unknown id wrote nothing.
+
+## Phase 3 findings (2026-12-14)
+
+Built in `mandala_av_transcripts`:
+
+- **`Index\TranscriptIndexSubscriber`**, on the module's transcript events:
+  - `UNIT_SAVED` and `UNIT_DELETED` call the new `TranscriptIndexer::indexUnit()`. It reads the unit back from the
+    database: if the unit and its transcript are live it writes that one document, otherwise it deletes it by `id`.
+    Soft-delete and restore of a single unit therefore need no special case.
+  - `TRANSCRIPT_SAVED` and `UNITS_REPLACED` re-index the whole transcript (one request, as in phase 2). That covers a
+    tier-list change, a move to another node (documents carry `nid`), a restore, and bulk unit work done inside the
+    notifier's `suppressed()`, which arrives as one `UNITS_REPLACED`.
+  - `TRANSCRIPT_DELETED` (soft or hard) deletes the transcript's documents.
+  - Event writes carry `commitWithin` 1,000 ms (open question 1).
+- **Off while a migration runs.** The subscriber counts migrate imports and rollbacks in this process, starting
+  before any other `PRE_*` handler (priority 1000) and ending after every other `POST_*` handler (priority -1000).
+  So it also skips the one `UNITS_REPLACED` per transcript that the T5 migration subscriber releases on
+  `POST_IMPORT`. As for kmassets, index after a migration with `av-transcripts:index-all`, or with the audit
+  (phase 5). The migrate events are named by string, so the module still does not depend on `migrate`.
+- **Off when the URL is blank** (DDEV unless opted in, CI).
+- **A failed write never reaches the save.** It is logged on the `mandala_av_transcripts` channel with the repair
+  command (`drush av-transcripts:index <trid>`). Phase 4 replaces that with the retry queue.
+- **Sink:** `addDocuments()` and `deleteDocuments()` for the single-unit path.
+
+**Not done, by design:**
+
+- Writes happen during the save, inside the storage transaction, as the kmassets node hooks do. If the save then
+  rolls back, Solr is ahead of the database until the next write or the audit. Deferring writes until after the
+  commit was considered and left out to keep phase 3 small. Raise it again if phase 6 or the audit shows real drift.
+- A restore writes the transcript twice (its save, then the lifecycle's `UNITS_REPLACED`). The second write is
+  redundant and harmless.
+- **Once deployed, dev-0 writes on every transcript change.** `config/sync` points dev-0 at the staging master's
+  transcript core, which is still empty until phase 6's `index-all`. Until then each edit writes just its own
+  documents.
+
+**Tests.** `TranscriptIndexSubscriberTest` (Kernel, 8 tests): real entity saves, notifier, indexer and subscriber,
+with a recording sink (`RecordingSolrSink`) in place of Solr. It covers unit add, edit, soft-delete, restore and
+delete; transcript save; lifecycle soft-delete and restore; `suppressed()` bulk work becoming one write; nothing
+written during overlapping migrations, including the release at `POST_IMPORT`; nothing when unconfigured; and a
+failed write logged while the save stands. The module's whole suite passes (209 tests), as do the T5 migration
+Kernel test and the `mandala_kmassets_sync` suite. phpcs is clean on the new files.
+
+**Real run** from DDEV against the throwaway local Solr 7.7.3 (holding the phase 2 index), on transcript 1605
+(446 units), through the entity API:
+
+- A unit edit was visible in Solr within 2 s, and the revert removed it.
+- Soft-deleting the unit removed only its document (446 to 445), and restoring it brought it back.
+- Soft-deleting the transcript removed all 446 documents, and restoring it brought them back.
+- The core total stayed at 243,005.
+- One trap: after changing `services.yml`, run `drush cr` first, or the subscriber is not registered and nothing is
+  written.
 
 ## Open questions
 

@@ -87,6 +87,43 @@ class TranscriptSolrSink {
   }
 
   /**
+   * Adds (or overwrites, by `id`) the given documents.
+   *
+   * For a single unit edit (the event subscriber). Whole transcripts go
+   * through replaceTranscript(), which also clears units that are gone.
+   *
+   * @param array<int, array<string, mixed>> $docs
+   *   Unit documents (TranscriptDocBuilder output).
+   * @param int|null $commitWithin
+   *   As for replaceTranscript().
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error, or a Solr error response.
+   */
+  public function addDocuments(array $docs, ?int $commitWithin = NULL): void {
+    if ($docs) {
+      $this->update(self::replacePayload([], $docs), $commitWithin);
+    }
+  }
+
+  /**
+   * Deletes documents by `id` (for a single unit that was deleted).
+   *
+   * @param string[] $ids
+   *   Solr document ids (`tcu-11-{unit id}`).
+   * @param int|null $commitWithin
+   *   As for replaceTranscript().
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error, or a Solr error response.
+   */
+  public function deleteDocuments(array $ids, ?int $commitWithin = NULL): void {
+    if ($ids) {
+      $this->update(json_encode(['delete' => array_values($ids)], JSON_THROW_ON_ERROR), $commitWithin);
+    }
+  }
+
+  /**
    * Deletes every document in the core.
    *
    * @throws \RuntimeException
