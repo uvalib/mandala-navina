@@ -183,4 +183,16 @@ class LegacyHostRedirectTest extends KernelTestBase {
     $this->assertTrue($this->container->get('current_user')->hasPermission('bypass node access'));
   }
 
+
+  public function testNodeThumbRedirectsToGenericIconWithoutLookup(): void {
+    // No node carries D7 nid 45: D7 answered every nid with the same icon.
+    $response = $this->handle('texts.mandala.library.virginia.edu', '/shanti_texts/node_thumb/45');
+    $this->assertSame(302, $response->getStatusCode());
+    $this->assertSame(
+      'https://mandala.library.virginia.edu/modules/custom/mandala_texts/images/generic-texts-icon.png',
+      $response->getTargetUrl(),
+    );
+    $this->assertNull($this->handle('images.mandala.library.virginia.edu', '/shanti_texts/node_thumb/45'));
+  }
+
 }

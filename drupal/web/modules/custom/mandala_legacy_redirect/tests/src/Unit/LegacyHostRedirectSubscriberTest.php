@@ -48,7 +48,7 @@ class LegacyHostRedirectSubscriberTest extends UnitTestCase {
       ['/shanti_texts/node_ajax_text/12', ['12', 'texts', 'mandala_texts.text']],
       ['/shanti_texts/voyant/12', ['12', 'texts', 'mandala_texts.voyant']],
       ['/book_pubreader/12', ['12', 'texts', 'mandala_texts.pubreader']],
-      ['/shanti_texts/node_thumb/12', NULL],
+      ['/shanti_texts/node_thumb/12', ['12', 'texts', 'file:mandala_texts/images/generic-texts-icon.png']],
       ['/shanti_texts/node_json/abc', NULL],
       ['/shanti_texts/node_json/12/extra', NULL],
       ['/book_pubreader', NULL],

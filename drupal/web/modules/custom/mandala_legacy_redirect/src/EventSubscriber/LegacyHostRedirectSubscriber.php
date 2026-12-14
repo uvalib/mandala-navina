@@ -5,6 +5,7 @@ namespace Drupal\mandala_legacy_redirect\EventSubscriber;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ExtensionPathResolver;
 use Drupal\Core\Routing\TrustedRedirectResponse;
 use Drupal\Core\Session\AccountSwitcherInterface;
 use Drupal\Core\Session\AnonymousUserSession;
@@ -38,8 +39,9 @@ class LegacyHostRedirectSubscriber implements EventSubscriberInterface {
    *
    * Regex (group 1 = the D7 nid) => [site token the shape belongs to, or NULL
    * for every legacy site; D11 node route taking {node}, or NULL for the
-   * entity's canonical URL]. A shape scoped to a site is left alone on the
-   * other sites' hosts.
+   * entity's canonical URL, or 'file:{module}/{path}' for a fixed file that
+   * needs no lookup]. A shape scoped to a site is left alone on the other
+   * sites' hosts.
    */
   const LEGACY_PATHS = [
     '#^/node/([1-9][0-9]*)/?$#' => [NULL, NULL],
@@ -50,6 +52,8 @@ class LegacyHostRedirectSubscriber implements EventSubscriberInterface {
     '#^/shanti_texts/node_ajax_text/([1-9][0-9]*)/?$#' => ['texts', 'mandala_texts.text'],
     '#^/shanti_texts/voyant/([1-9][0-9]*)/?$#' => ['texts', 'mandala_texts.voyant'],
     '#^/book_pubreader/([1-9][0-9]*)/?$#' => ['texts', 'mandala_texts.pubreader'],
+    // D7 sent every nid, real or not, to one generic icon.
+    '#^/shanti_texts/node_thumb/([1-9][0-9]*)/?$#' => ['texts', 'file:mandala_texts/images/generic-texts-icon.png'],
   ];
 
   /**
@@ -65,6 +69,7 @@ class LegacyHostRedirectSubscriber implements EventSubscriberInterface {
     protected EntityTypeManagerInterface $entityTypeManager,
     protected LoggerInterface $logger,
     protected AccountSwitcherInterface $accountSwitcher,
+    protected ExtensionPathResolver $extensionPathResolver,
   ) {}
 
   /**
@@ -135,6 +140,17 @@ class LegacyHostRedirectSubscriber implements EventSubscriberInterface {
     if ($site === NULL || ($shapeSite !== NULL && $shapeSite !== $site)) {
       return;
     }
+    $base = rtrim((string) $config->get('canonical_base_url'), '/');
+
+    if ($route !== NULL && str_starts_with($route, 'file:')) {
+      [$module, $file] = explode('/', substr($route, 5), 2);
+      $path = '/' . $this->extensionPathResolver->getPath('module', $module) . '/' . $file;
+      // 302 as D7's drupal_goto, so a later per-book thumbnail can replace it.
+      $response = new TrustedRedirectResponse($base . $path, 302);
+      $response->addCacheableDependency($config);
+      $event->setResponse($response);
+      return;
+    }
 
     // JSONP targets render as anonymous (BookJson::callback), so resolve as
     // anonymous too: a cross-site script tag carries the visitor's cookies,
@@ -165,7 +181,6 @@ class LegacyHostRedirectSubscriber implements EventSubscriberInterface {
       // Keep the query: D7's formats read ?nostyle, ?callback and json_wrf.
       $url = Url::fromRoute($route, ['node' => $entity->id()], ['query' => $request->query->all()])->toString();
     }
-    $base = rtrim((string) $config->get('canonical_base_url'), '/');
     // Trusted: the target comes from site config, not from the request.
     $response = new TrustedRedirectResponse($base . $url, 301);
     // The page cache keeps anonymous redirects; drop them when the entity or

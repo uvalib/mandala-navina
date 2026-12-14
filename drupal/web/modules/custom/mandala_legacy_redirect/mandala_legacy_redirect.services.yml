@@ -1,7 +1,7 @@
 services:
   mandala_legacy_redirect.subscriber:
     class: Drupal\mandala_legacy_redirect\EventSubscriber\LegacyHostRedirectSubscriber
-    arguments: ['@config.factory', '@entity_type.manager', '@logger.channel.mandala_legacy_redirect', '@account_switcher']
+    arguments: ['@config.factory', '@entity_type.manager', '@logger.channel.mandala_legacy_redirect', '@account_switcher', '@extension.path.resolver']
     tags:
       - { name: event_subscriber }
   logger.channel.mandala_legacy_redirect:
