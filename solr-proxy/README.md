@@ -33,6 +33,11 @@ Likewise `Searcher::search()` must return Solr's UTF-8 body untouched: never use
 Tibetan responses). Guarded by `tests/utf8-response.php` (smoke test 8) — see
 [`docs/deferred/solr-proxy-utf8-response-double-encoding.md`](../docs/deferred/solr-proxy-utf8-response-double-encoding.md).
 
+And `Searcher::setParams()` must not forward `json.wrf`/`json_wrf` to Solr: `jsonp()` applies the
+callback itself, so forwarding it gave `cb(cb({...}))` and the client's handler received
+`undefined` (found by T4 phase 6, 2026-12-14, on every core; the legacy proxy fixed it
+2026-10-30). Guarded by `tests/jsonp-once.php` (smoke test 9).
+
 Solr authentication proxy for the D11 platform. Forked from
 [`shanti-uva/mandala-solr-proxy`](https://github.com/shanti-uva/mandala-solr-proxy)
 (vendored at `../` history via the D7 monorepo migration) per
