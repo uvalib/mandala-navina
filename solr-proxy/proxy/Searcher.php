@@ -155,6 +155,12 @@ class Searcher {
             $ppts = explode('=', $qpt);
             if (count($ppts) === 2) {
                 list($k, $v) = $ppts;
+                // The JSONP callback is applied once, by jsonp(). Forwarding it makes Solr wrap its answer too,
+                // giving cb(cb({...})): the inner call returns undefined, so the browser's handler gets undefined.
+                // Ported from the legacy proxy (shanti-uva/mandala-solr-proxy 0bbe260, 2026-10-30).
+                if ($k === 'json.wrf' || $k === 'json_wrf') {
+                    continue;
+                }
                 if ($k === 'fq') {
                     $this->params['fq'][] = $v;
                 } else {
