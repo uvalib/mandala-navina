@@ -61,7 +61,7 @@ Code: `mandala_av_transcripts/src/Index/TranscriptIndexRetry.php`. Design: the
    drush av-transcripts:queue-retry --all-failed
    drush av-transcripts:queue-run
    ```
-   To queue particular transcripts, for example ones the audit (phase 5) reports, name them:
+   To queue particular transcripts, name them:
    `drush av-transcripts:queue-retry 2375,2380`. A transcript not in the table is added.
 5. For a single transcript you can also skip the table. This writes and commits at once:
    `drush av-transcripts:index <trid>`.
@@ -90,5 +90,7 @@ Log messages are on the `mandala_av_transcripts` channel:
 ## Related
 
 - [T4 plan](../planning/t4-transcript-core-indexing-plan.md), phases 3 and 4
+- [Audit runbook](howto-transcript-index-audit.md): compare the whole core with the database, and repair it
 - [Transcript index queue triage](../deferred/transcript-index-queue-triage.md). This covers its points 1, 2 and 5,
-  and the manual re-queue in point 4. The reconcile command is phase 5, and alerting (point 3) stays deferred.
+  and the manual re-queue in point 4. The reconcile command is the audit (phase 5), and alerting (point 3) stays
+  deferred.

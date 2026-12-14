@@ -123,7 +123,69 @@ class TranscriptIndexer {
        LEFT JOIN {av_tcu} u ON u.transcript = t.id AND u.deleted = 0
        WHERE t.deleted = 0 GROUP BY t.id ORDER BY t.id'
     )->fetchAllKeyed();
+    $totals = $this->replaceInBatches($counts, $batchSize, $progress);
+    $this->sink->commit();
+    return $totals;
+  }
 
+  /**
+   * Re-indexes the given transcripts in batches, then commits once.
+   *
+   * For the audit's repair: each ends up matching the database, so one that
+   * is soft-deleted or gone has its documents deleted.
+   *
+   * @param int[] $transcriptIds
+   *   Transcripts to re-index.
+   * @param int $batchSize
+   *   As for indexAll().
+   * @param callable|null $progress
+   *   As for indexAll().
+   *
+   * @return array{transcripts: int, units: int, requests: int}
+   *   Totals; `transcripts` counts every id sent, including deletions.
+   *
+   * @throws \RuntimeException
+   *   As for indexAll().
+   */
+  public function indexTranscripts(array $transcriptIds, int $batchSize = self::BATCH_SIZE, ?callable $progress = NULL): array {
+    $ids = array_values(array_unique(array_map('intval', $transcriptIds)));
+    sort($ids);
+    if (!$ids) {
+      return ['transcripts' => 0, 'units' => 0, 'requests' => 0];
+    }
+    $counts = array_fill_keys($ids, 0);
+    foreach (array_chunk($ids, 1000) as $chunk) {
+      $live = $this->database->query(
+        'SELECT t.id, COUNT(u.id) AS n FROM {av_transcript} t
+         LEFT JOIN {av_tcu} u ON u.transcript = t.id AND u.deleted = 0
+         WHERE t.deleted = 0 AND t.id IN (:ids[]) GROUP BY t.id',
+        [':ids[]' => $chunk]
+      )->fetchAllKeyed();
+      foreach ($live as $id => $n) {
+        $counts[(int) $id] = (int) $n;
+      }
+    }
+    $totals = $this->replaceInBatches($counts, $batchSize, $progress);
+    $this->sink->commit();
+    return $totals;
+  }
+
+  /**
+   * Replaces transcripts in requests of about $batchSize units.
+   *
+   * A transcript is never split across requests.
+   *
+   * @param array<int, int> $counts
+   *   Transcript id => its live unit count, in the order to send.
+   * @param int $batchSize
+   *   Units per request.
+   * @param callable|null $progress
+   *   Called after each request with the running totals: transcripts, units.
+   *
+   * @return array{transcripts: int, units: int, requests: int}
+   *   Totals.
+   */
+  private function replaceInBatches(array $counts, int $batchSize, ?callable $progress): array {
     $totals = ['transcripts' => 0, 'units' => 0, 'requests' => 0];
     $batch = [];
     $pending = 0;
@@ -150,7 +212,6 @@ class TranscriptIndexer {
       $pending += (int) $n;
     }
     $flush();
-    $this->sink->commit();
     return $totals;
   }
 

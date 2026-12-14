@@ -12,6 +12,7 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Query;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -85,6 +86,58 @@ class TranscriptSolrSinkTest extends UnitTestCase {
   public function testDeleteTranscript(): void {
     $this->sink([new Response(200, [], self::OK)])->deleteTranscript(12);
     $this->assertSame('{"delete":{"query":"is_trid:(12)"}}', (string) $this->history[0]['request']->getBody());
+  }
+
+  /**
+   * Counts per transcript come from one is_trid facet, as integers.
+   */
+  public function testTranscriptCounts(): void {
+    $body = '{"response":{"numFound":6,"docs":[]},"facet_counts":{"facet_fields":{"is_trid":{"7":3,"12":2}}}}';
+    $counts = $this->sink([new Response(200, [], $body)])->transcriptCounts();
+    $this->assertSame(['total' => 6, 'counts' => [7 => 3, 12 => 2]], $counts);
+    $query = Query::parse($this->history[0]['request']->getUri()->getQuery());
+    $this->assertSame('is_trid', $query['facet.field']);
+    $this->assertSame('-1', $query['facet.limit']);
+    $this->assertSame('map', $query['json.nl']);
+    $this->assertSame('0', $query['rows']);
+  }
+
+  /**
+   * A count response without numFound throws rather than reading as empty.
+   */
+  public function testTranscriptCountsRejectsAnEmptyAnswer(): void {
+    $this->expectException(\RuntimeException::class);
+    $this->sink([new Response(200, [], '{}')])->transcriptCounts();
+  }
+
+  /**
+   * The cursor follows nextCursorMark until it repeats.
+   */
+  public function testDocumentCursorPages(): void {
+    $sink = $this->sink([
+      new Response(200, [], '{"response":{"docs":[{"id":"a"},{"id":"b"}]},"nextCursorMark":"m1"}'),
+      new Response(200, [], '{"response":{"docs":[{"id":"c"}]},"nextCursorMark":"m2"}'),
+      new Response(200, [], '{"response":{"docs":[]},"nextCursorMark":"m2"}'),
+    ]);
+    $ids = array_column(iterator_to_array($sink->documentCursor(['id', 'is_trid'], 2), FALSE), 'id');
+    $this->assertSame(['a', 'b', 'c'], $ids);
+    $this->assertCount(3, $this->history);
+    $marks = [];
+    foreach ($this->history as $entry) {
+      $query = Query::parse($entry['request']->getUri()->getQuery());
+      $this->assertSame('id asc', $query['sort']);
+      $this->assertSame('id,is_trid', $query['fl']);
+      $marks[] = $query['cursorMark'];
+    }
+    $this->assertSame(['*', 'm1', 'm2'], $marks);
+  }
+
+  /**
+   * Unattached documents are deleted by a query on a missing is_trid.
+   */
+  public function testDeleteUnattached(): void {
+    $this->sink([new Response(200, [], self::OK)])->deleteUnattached();
+    $this->assertSame('{"delete":{"query":"*:* -is_trid:[* TO *]"}}', (string) $this->history[0]['request']->getBody());
   }
 
   /**

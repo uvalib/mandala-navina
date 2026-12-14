@@ -93,6 +93,17 @@ services:
   Drupal\mandala_av_transcripts\Index\TranscriptIndexRetry:
     alias: mandala_av_transcripts.index_retry
     public: true
+  # Compares the transcript core with the database, and repairs it (T4 phase 5).
+  mandala_av_transcripts.index_auditor:
+    class: Drupal\mandala_av_transcripts\Index\TranscriptIndexAuditor
+    arguments:
+      - '@database'
+      - '@mandala_av_transcripts.indexer'
+      - '@mandala_av_transcripts.solr_sink'
+      - '@mandala_av_transcripts.index_retry'
+  Drupal\mandala_av_transcripts\Index\TranscriptIndexAuditor:
+    alias: mandala_av_transcripts.index_auditor
+    public: true
 
   logger.channel.mandala_av_transcripts:
     parent: logger.channel_base
