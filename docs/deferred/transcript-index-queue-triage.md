@@ -4,6 +4,7 @@
 **Raised during:** Spike 11, write-path discussion 2026-10-02
 **Jira:** (add when available)
 **Priority:** Medium. Needed before production, not before the core is built.
+**Issue:** none
 **Owner:** unassigned
 
 ## What is deferred
@@ -25,6 +26,23 @@ support is deferred; nothing is built yet.
 5. Document the runbook beside the other dev-notes.
 
 **Owner:** unassigned.
+
+## Status 2026-12-14
+
+T4 phase 4 built the queue as a retry table, and covers:
+
+- **point 1:** `drush av-transcripts:queue-status`
+- **point 2:** 5 attempts with backoff, then a visible failed state
+- **point 5:** [the runbook](../dev-notes/howto-transcript-index-retry.md)
+- **the manual re-queue in point 4:** `av-transcripts:queue-retry`
+
+Still open:
+
+- the reconcile command in point 4 (T4 phase 5, `av-transcripts:audit`)
+- the alert in point 3, which needs an on-call route
+- an admin-page status line (point 1 suggested one; drush only for now)
+
+See the [T4 plan](../planning/t4-transcript-core-indexing-plan.md), phase 4.
 
 ## Related
 

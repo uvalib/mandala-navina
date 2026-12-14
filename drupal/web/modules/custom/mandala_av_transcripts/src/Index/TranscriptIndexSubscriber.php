@@ -33,8 +33,10 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * subscriber releases on POST_IMPORT: suppression starts before any other
  * PRE_* handler and ends after every other POST_* handler.
  *
- * A failed write never reaches the save that caused it: it is logged with the
- * command that repairs it. Phase 4 replaces that with a retry queue.
+ * A failed write never reaches the save that caused it: the transcript goes
+ * onto the retry table (TranscriptIndexRetry, T4 phase 4), which cron retries
+ * as a whole-transcript re-index. A whole-transcript write that succeeds clears
+ * the transcript's retry row, since its documents are then current.
  *
  * Migrate events are named by string, not MigrateEvents::*, so this module does
  * not need the migrate module (Kernel tests run without it).
@@ -57,6 +59,7 @@ class TranscriptIndexSubscriber implements EventSubscriberInterface {
 
   public function __construct(
     private readonly TranscriptIndexer $indexer,
+    private readonly TranscriptIndexRetry $retry,
     private readonly LoggerInterface $logger,
   ) {}
 
@@ -94,7 +97,7 @@ class TranscriptIndexSubscriber implements EventSubscriberInterface {
     if (!$this->active()) {
       return;
     }
-    $this->attempt($event, 'transcript', fn () => $this->indexer->indexTranscript($event->transcriptId, self::COMMIT_WITHIN));
+    $this->attempt($event, 'transcript', fn () => $this->indexer->indexTranscript($event->transcriptId, self::COMMIT_WITHIN), TRUE);
   }
 
   /**
@@ -104,7 +107,7 @@ class TranscriptIndexSubscriber implements EventSubscriberInterface {
     if (!$this->active()) {
       return;
     }
-    $this->attempt($event, 'transcript delete', fn () => $this->indexer->deleteTranscript($event->transcriptId, self::COMMIT_WITHIN));
+    $this->attempt($event, 'transcript delete', fn () => $this->indexer->deleteTranscript($event->transcriptId, self::COMMIT_WITHIN), TRUE);
   }
 
   /**
@@ -136,20 +139,68 @@ class TranscriptIndexSubscriber implements EventSubscriberInterface {
   }
 
   /**
-   * Runs one write; a failure is logged, never thrown.
+   * Runs one write; a failure is queued for retry, never thrown.
    *
    * The events come from postSave()/postDelete() inside the storage
-   * transaction, and the notifier already catches what escapes; catching here
-   * as well means the log names the transcript and how to repair it.
+   * transaction, so the retry row is written in the same transaction as the
+   * save: if the save rolls back, so does the row, and there is nothing to
+   * retry. The notifier already catches what escapes; catching here as well
+   * means the failure is queued and the log names the transcript.
+   *
+   * @param \Drupal\mandala_av_transcripts\Event\TranscriptEvent $event
+   *   The event being handled.
+   * @param string $what
+   *   What was written, for the log.
+   * @param callable $write
+   *   The write.
+   * @param bool $wholeTranscript
+   *   Whether the write covered the whole transcript, so success makes any
+   *   pending retry of it unnecessary.
    */
-  private function attempt(TranscriptEvent $event, string $what, callable $write): void {
+  private function attempt(TranscriptEvent $event, string $what, callable $write, bool $wholeTranscript = FALSE): void {
     try {
       $write();
     }
     catch (\Throwable $e) {
-      $this->logger->error('Transcript core write failed (@what) for transcript @trid: @message. Repair with: drush av-transcripts:index @trid', [
+      $this->logger->warning('Transcript core write failed (@what) for transcript @trid: @message. Queued for retry.', [
         '@what' => $what,
         '@trid' => $event->transcriptId,
+        '@message' => $e->getMessage(),
+      ]);
+      $this->queue($event->transcriptId, $e->getMessage());
+      return;
+    }
+    if ($wholeTranscript) {
+      $this->forget($event->transcriptId);
+    }
+  }
+
+  /**
+   * Queues a transcript for retry; if even that fails, logs the repair command.
+   */
+  private function queue(int $transcriptId, string $error): void {
+    try {
+      $this->retry->enqueue($transcriptId, $error);
+    }
+    catch (\Throwable $e) {
+      $this->logger->error('Could not queue transcript @trid for a transcript-core retry: @message. Repair with: drush av-transcripts:index @trid', [
+        '@trid' => $transcriptId,
+        '@message' => $e->getMessage(),
+      ]);
+    }
+  }
+
+  /**
+   * Drops a transcript's retry row after a successful whole-transcript write.
+   */
+  private function forget(int $transcriptId): void {
+    try {
+      $this->retry->resolve($transcriptId);
+    }
+    catch (\Throwable $e) {
+      // Harmless: the retry re-indexes the same documents later.
+      $this->logger->notice('Could not clear the transcript-core retry row for transcript @trid: @message', [
+        '@trid' => $transcriptId,
         '@message' => $e->getMessage(),
       ]);
     }

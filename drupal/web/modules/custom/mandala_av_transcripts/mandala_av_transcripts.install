@@ -8,6 +8,7 @@
 use Drupal\mandala_av_transcripts\AvTranscriptIdSequence;
 use Drupal\mandala_av_transcripts\Entity\AvTcu;
 use Drupal\mandala_av_transcripts\Entity\AvTranscript;
+use Drupal\mandala_av_transcripts\Index\TranscriptIndexRetry;
 
 /**
  * Implements hook_install().
@@ -15,6 +16,73 @@ use Drupal\mandala_av_transcripts\Entity\AvTranscript;
 function mandala_av_transcripts_install(): void {
   (new AvTranscriptIdSequence(\Drupal::database()))->reserve('av_transcript', AvTranscript::ID_FLOOR);
   (new AvTranscriptIdSequence(\Drupal::database()))->reserve('av_tcu', AvTcu::ID_FLOOR);
+}
+
+/**
+ * Implements hook_schema().
+ */
+function mandala_av_transcripts_schema(): array {
+  return [
+    TranscriptIndexRetry::TABLE => _mandala_av_transcripts_index_retry_schema(),
+  ];
+}
+
+/**
+ * The transcript-core retry table (T4 phase 4); see TranscriptIndexRetry.
+ */
+function _mandala_av_transcripts_index_retry_schema(): array {
+  return [
+    'description' => 'Transcripts whose transcript-core Solr write failed, retried with backoff.',
+    'fields' => [
+      'transcript_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'The av_transcript id.',
+      ],
+      'failed' => [
+        'type' => 'int',
+        'size' => 'tiny',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => '1 once retries gave up; 0 while pending.',
+      ],
+      'attempts' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Failed retries so far (the original failure not counted).',
+      ],
+      'next_attempt' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix time the next retry is due.',
+      ],
+      'first_failed' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix time the row was created.',
+      ],
+      'last_failed' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Unix time of the latest failure.',
+      ],
+      'last_error' => [
+        'type' => 'text',
+        'size' => 'normal',
+        'not null' => FALSE,
+        'description' => 'The latest error message, truncated.',
+      ],
+    ],
+    'primary key' => ['transcript_id'],
+    'indexes' => [
+      'due' => ['failed', 'next_attempt'],
+    ],
+  ];
 }
 
 /**
@@ -66,5 +134,15 @@ function mandala_av_transcripts_update_10004(): void {
   $config = \Drupal::configFactory()->getEditable('mandala_av_transcripts.settings');
   if ($config->isNew()) {
     $config->set('solr_master_url', '')->save(TRUE);
+  }
+}
+
+/**
+ * Creates the transcript-core retry table (T4 phase 4).
+ */
+function mandala_av_transcripts_update_10005(): void {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists(TranscriptIndexRetry::TABLE)) {
+    $schema->createTable(TranscriptIndexRetry::TABLE, _mandala_av_transcripts_index_retry_schema());
   }
 }

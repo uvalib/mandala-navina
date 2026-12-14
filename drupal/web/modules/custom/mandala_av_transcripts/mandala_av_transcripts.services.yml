@@ -74,12 +74,24 @@ services:
     class: Drupal\mandala_av_transcripts\Index\TranscriptIndexSubscriber
     arguments:
       - '@mandala_av_transcripts.indexer'
+      - '@mandala_av_transcripts.index_retry'
       - '@logger.channel.mandala_av_transcripts'
     tags:
       - { name: event_subscriber }
   # Class-name alias so AutowireTrait (Drush 13) can resolve it by type hint.
   Drupal\mandala_av_transcripts\Index\TranscriptIndexer:
     alias: mandala_av_transcripts.indexer
+    public: true
+  # Failed transcript-core writes, retried with backoff by cron (T4 phase 4).
+  mandala_av_transcripts.index_retry:
+    class: Drupal\mandala_av_transcripts\Index\TranscriptIndexRetry
+    arguments:
+      - '@database'
+      - '@mandala_av_transcripts.indexer'
+      - '@datetime.time'
+      - '@logger.channel.mandala_av_transcripts'
+  Drupal\mandala_av_transcripts\Index\TranscriptIndexRetry:
+    alias: mandala_av_transcripts.index_retry
     public: true
 
   logger.channel.mandala_av_transcripts:
