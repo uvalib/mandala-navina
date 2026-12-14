@@ -1159,15 +1159,14 @@ display: block;
       box-shadow: none;
       border-top: 2px solid #888;
     }
+    /* The active tab differs from the others only in its white background
+       (Than, 2026-12-14): D7's top offset, larger font and letter-spacing
+       are dropped, so its text sits level with the inactive tabs'. */
     .page-node-type-book .nav-tabs.nav-justified>li:has(> .active)>a{
       color: #555;
       box-shadow: none;
       display: block;
-      font-size: 0.93em;
-      position:relative;
-      top:.4rem;
       background-color: #fff !important;
-      letter-spacing: -0.013rem;
     }
     .page-node-type-book .nav-tabs.nav-justified>li:has(> .active)>a:focus,
     .page-node-type-book .nav-tabs.nav-justified>li:has(> .active)>a:hover{

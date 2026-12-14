@@ -184,22 +184,25 @@ class BookRenderer {
    *
    * D7's labels, titles and order (PubReader, Voyant, raw text), each opening
    * in a new tab; the raw-text link is absolute, as D7's. Targets are the
-   * ADR 021 decision 6 routes (TX23), not D7's paths. Markup is Views 7's
-   * unformatted list with no field wrappers.
+   * ADR 021 decision 6 routes (TX23), not D7's paths. Markup is live D7's:
+   * the shanti_sarvaka_texts theme's record table (see BookMeta), one
+   * colspan=2 row per link, classed by the view's field ids nothing,
+   * nothing_1 and nothing_3.
    */
   public static function viewsLinks(int $bid): string {
     $links = [
-      ['pubreader', 'View in PubReader', 'View book in NIH PubReader', FALSE],
-      ['voyant', 'View in Voyant', 'View book in Voyant tools', FALSE],
-      ['text', 'View as raw text', NULL, TRUE],
+      ['nothing', 'pubreader', 'View in PubReader', 'View book in NIH PubReader', FALSE],
+      ['nothing_1', 'voyant', 'View in Voyant', 'View book in Voyant tools', FALSE],
+      ['nothing_3', 'text', 'View as raw text', NULL, TRUE],
     ];
     $out = '';
-    foreach ($links as [$format, $label, $title, $absolute]) {
+    foreach ($links as [$id, $format, $label, $title, $absolute]) {
       $url = Url::fromUserInput('/texts/' . $bid . '/' . $format, ['absolute' => $absolute])->toString();
-      $out .= '<a href="' . Html::escape($url) . '"' . ($title ? ' title="' . $title . '"' : '') . ' target="_blank">' . $label . '</a>';
+      $out .= '<tr class="shanti-texts-field ' . $id . '"><td colspan="2" class="shanti-texts-field-content">'
+        . '<a href="' . Html::escape($url) . '"' . ($title ? ' title="' . $title . '"' : '') . ' target="_blank">' . $label . '</a>'
+        . '</td></tr>';
     }
-    return '<div class="view view-single-text-views view-id-single_text_views view-display-id-panel_pane_default">'
-      . '<div class="view-content"><div>' . $out . '</div></div></div>';
+    return '<div><table class="shanti-texts-record-table table"><tbody>' . $out . '</tbody></table></div>';
   }
 
   /**
