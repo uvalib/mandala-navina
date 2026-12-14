@@ -1,0 +1,34 @@
+mandala_node_api.node_json:
+  path: '/api/json/{node}'
+  defaults:
+    _controller: '\Drupal\system\Controller\Http4xxController::on404'
+  requirements:
+    _access: 'TRUE'
+
+mandala_texts.embed:
+  path: '/texts/{node}/embed'
+  defaults:
+    _controller: '\Drupal\system\Controller\Http4xxController::on404'
+  requirements:
+    _access: 'TRUE'
+
+mandala_texts.text:
+  path: '/texts/{node}/text'
+  defaults:
+    _controller: '\Drupal\system\Controller\Http4xxController::on404'
+  requirements:
+    _access: 'TRUE'
+
+mandala_texts.voyant:
+  path: '/texts/{node}/voyant'
+  defaults:
+    _controller: '\Drupal\system\Controller\Http4xxController::on404'
+  requirements:
+    _access: 'TRUE'
+
+mandala_texts.pubreader:
+  path: '/texts/{node}/pubreader'
+  defaults:
+    _controller: '\Drupal\system\Controller\Http4xxController::on404'
+  requirements:
+    _access: 'TRUE'

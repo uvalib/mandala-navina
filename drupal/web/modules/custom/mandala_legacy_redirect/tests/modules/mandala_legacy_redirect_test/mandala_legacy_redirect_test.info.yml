@@ -1,0 +1,6 @@
+name: 'Mandala Legacy Redirect test routes'
+type: module
+description: 'Stand-ins for the D11 routes LegacyHostRedirectSubscriber::LEGACY_PATHS targets, so the kernel test needs neither mandala_texts nor mandala_node_api.'
+package: Testing
+core_version_requirement: ^10 || ^11
+hidden: true

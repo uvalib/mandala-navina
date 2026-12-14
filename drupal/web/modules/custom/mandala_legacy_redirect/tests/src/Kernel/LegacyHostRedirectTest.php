@@ -11,6 +11,7 @@ use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\user\Entity\Role;
 use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\Tests\user\Traits\UserCreationTrait;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -25,12 +26,14 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 #[RunTestsInSeparateProcesses]
 class LegacyHostRedirectTest extends KernelTestBase {
 
+  use UserCreationTrait;
+
   /**
    * {@inheritdoc}
    */
   protected static $modules = [
     'system', 'user', 'node', 'field', 'text', 'options', 'filter',
-    'mandala_legacy_redirect',
+    'mandala_legacy_redirect', 'mandala_legacy_redirect_test',
   ];
 
   protected function setUp(): void {
@@ -56,6 +59,7 @@ class LegacyHostRedirectTest extends KernelTestBase {
     // Anonymous (uid 0) may see published content, and nothing else.
     Role::create(['id' => 'anonymous', 'label' => 'Anonymous'])->save();
     user_role_grant_permissions('anonymous', ['access content']);
+    $this->container->get('router.builder')->rebuild();
   }
 
   protected function node(string $site, int $nid, bool $published = TRUE): Node {
@@ -117,6 +121,66 @@ class LegacyHostRedirectTest extends KernelTestBase {
     $this->assertNull($this->handle('mandala.ddev.site', '/node/151'));
     $this->assertNull($this->handle('images.mandala.library.virginia.edu', '/node/151/edit'));
     $this->assertNull($this->handle('images.mandala.library.virginia.edu', '/image/some-slug'));
+  }
+
+
+  /**
+   * @dataProvider texts_formats
+   */
+  public function testTextsFormatPathsRedirectToD11Routes(string $path, string $target, bool $cors): void {
+    $this->node('images', 42);
+    $texts = $this->node('texts', 42);
+    $response = $this->handle('texts.mandala.library.virginia.edu', $path);
+    $this->assertInstanceOf(TrustedRedirectResponse::class, $response);
+    $this->assertSame(301, $response->getStatusCode());
+    $this->assertSame('https://mandala.library.virginia.edu' . sprintf($target, $texts->id()), $response->getTargetUrl());
+    $this->assertSame($cors ? '*' : NULL, $response->headers->get('Access-Control-Allow-Origin'));
+    $this->assertContains('node:' . $texts->id(), $response->getCacheableMetadata()->getCacheTags());
+  }
+
+  public static function texts_formats(): array {
+    return [
+      'node_json' => ['/shanti_texts/node_json/42', '/api/json/%d', TRUE],
+      'node_embed keeps query' => ['/shanti_texts/node_embed/42?nostyle=1', '/texts/%d/embed?nostyle=1', TRUE],
+      'node_ajax is node_embed' => ['/shanti_texts/node_ajax/42/', '/texts/%d/embed', TRUE],
+      'node_ajax_text' => ['/shanti_texts/node_ajax_text/42', '/texts/%d/text', FALSE],
+      'voyant' => ['/shanti_texts/voyant/42', '/texts/%d/voyant', FALSE],
+      'book_pubreader' => ['/book_pubreader/42', '/texts/%d/pubreader', FALSE],
+    ];
+  }
+
+  public function testTextsFormatPathsAreTextsHostOnly(): void {
+    $this->node('images', 42);
+    $this->node('texts', 42);
+    $this->assertNull($this->handle('images.mandala.library.virginia.edu', '/shanti_texts/node_json/42'));
+    $this->assertNull($this->handle('mandala.library.virginia.edu', '/book_pubreader/42'));
+  }
+
+  public function testUnresolvedTextsFormatPathIs404(): void {
+    $node = $this->node('images', 43);
+    $this->expectException(NotFoundHttpException::class);
+    $this->handle('texts.mandala.library.virginia.edu', '/shanti_texts/node_embed/' . $node->id());
+  }
+
+  public function testJsonpResolvesAsAnonymous(): void {
+    // Uid 1 bypasses every check, so take it before the real test user.
+    $this->createUser();
+    $this->setUpCurrentUser([], ['access content', 'bypass node access']);
+    $hidden = $this->node('texts', 44, FALSE);
+
+    // The signed-in editor is redirected to a page only they can see...
+    $response = $this->handle('texts.mandala.library.virginia.edu', '/shanti_texts/node_embed/44');
+    $this->assertSame('https://mandala.library.virginia.edu/texts/' . $hidden->id() . '/embed', $response->getTargetUrl());
+
+    // ...but a JSONP request, answered as anonymous by the target, is a 404
+    // here too, and the editor's session is restored afterwards.
+    try {
+      $this->handle('texts.mandala.library.virginia.edu', '/shanti_texts/node_json/44?callback=cb');
+      $this->fail('JSONP for a hidden page must be a 404.');
+    }
+    catch (NotFoundHttpException) {
+    }
+    $this->assertTrue($this->container->get('current_user')->hasPermission('bypass node access'));
   }
 
 }
