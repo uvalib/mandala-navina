@@ -23,10 +23,15 @@ use Drupal\node\NodeInterface;
  * Journal Title/Volume/Issue, Pages, PDF, Rights and the Creative Commons
  * licence (no label). An empty field is left out, except UID and DOI.
  *
- * Deviation (ADR 008, display only): D7's Views printed each label as bare
- * text against the field's own markup; here each field is a
- * div.views-field with its label in span.views-label, so the theme can style
- * it. Values come from D11's own field formatters.
+ * Markup is D7's as served (book page, node_json bibl_summary and
+ * node_embed alike): the shanti_sarvaka_texts theme overrode the view's
+ * templates by its "SHANTI Texts" tag, so views-view--shanti-texts printed
+ * only the rows and views-view-fields--shanti-texts made them a
+ * table.shanti-texts-record-table, one tr.shanti-texts-field.<field id> per
+ * field (the view's field id), a label cell and a content cell, or one
+ * colspan=2 content cell when the label is empty. The theme's CSS styles that
+ * table (bold uppercase label left, value right, a rule between rows).
+ * Values come from D11's own field formatters.
  */
 class BookMeta {
 
@@ -53,14 +58,14 @@ class BookMeta {
     $lead = $this->field($root, 'field_general_featured_image', 'image', ['image_style' => 'medium'], $cache)
       . $this->field($root, 'field_dc_description', 'text_default', [], $cache);
     if ($lead !== '') {
-      $rows[] = $this->row('dc-description', '', $lead);
+      $rows[] = $this->row('field_dc_description', '', $lead);
     }
 
     $collection = $this->collection($root, $cache);
     if ($collection !== NULL) {
-      $rows[] = $this->row('og-collection-ref', 'Collection', '<a href="' . Html::escape($collection->toUrl()->toString()) . '">' . Html::escape((string) $collection->label()) . '</a>');
+      $rows[] = $this->row('field_og_collection_ref', 'Collection', '<a href="' . Html::escape($collection->toUrl()->toString()) . '">' . Html::escape((string) $collection->label()) . '</a>');
     }
-    $rows[] = $this->row('group-content-access', 'Visibility', Html::escape($this->visibility($root, $collection)));
+    $rows[] = $this->row('group_content_access', 'Visibility', Html::escape($this->visibility($root, $collection)));
 
     foreach ([
       'field_book_author' => 'Author',
@@ -87,7 +92,7 @@ class BookMeta {
     // D7 printed its own nid here; the D11 nid takes its place.
     $rows[] = $this->row('nid', 'UID', 'mandala-texts-' . $root->id());
     $doi = $this->value($root, 'field_doi');
-    $rows[] = $this->row('doi', 'DOI', $doi === NULL ? '' : '<a href="' . Html::escape($doi) . '" target="_blank">' . Html::escape($doi) . '</a>');
+    $rows[] = $this->row('field_doi', 'DOI', $doi === NULL ? '' : '<a href="' . Html::escape($doi) . '" target="_blank">' . Html::escape($doi) . '</a>');
 
     foreach ([
       'field_journal_title' => 'Journal Title',
@@ -102,8 +107,8 @@ class BookMeta {
     $this->add($rows, 'field_dc_rights_general', 'Rights', $this->field($root, 'field_dc_rights_general', 'text_default', [], $cache));
     $this->add($rows, 'field_dc_rights_creativecommons', '', $this->field($root, 'field_dc_rights_creativecommons', 'list_default', [], $cache));
 
-    return '<div class="view view-single-text-meta view-id-single_text_meta view-display-id-panel_pane_default">'
-      . '<div class="view-content"><div>' . implode('', $rows) . '</div></div></div>';
+    return '<div><table class="shanti-texts-record-table table"><tbody>'
+      . implode('', $rows) . '</tbody></table></div>';
   }
 
   /**
@@ -111,17 +116,18 @@ class BookMeta {
    */
   protected function add(array &$rows, string $field, string $label, string $content): void {
     if (trim($content) !== '') {
-      $rows[] = $this->row(str_replace(['field_', '_'], ['', '-'], $field), $label, $content);
+      $rows[] = $this->row($field, $label, $content);
     }
   }
 
   /**
-   * One field's row.
+   * One field's row: D7's views-view-fields--shanti-texts template.
    */
-  protected function row(string $name, string $label, string $content): string {
-    return '<div class="views-field views-field-' . $name . '">'
-      . ($label !== '' ? '<span class="views-label">' . Html::escape($label) . '</span> ' : '')
-      . '<div class="field-content">' . $content . '</div></div>';
+  protected function row(string $id, string $label, string $content): string {
+    $cells = $label !== ''
+      ? '<td class="shanti-texts-field-label">' . Html::escape($label) . '</td><td class="shanti-texts-field-content">' . $content . '</td>'
+      : '<td colspan="2" class="shanti-texts-field-content">' . $content . '</td>';
+    return '<tr class="shanti-texts-field ' . $id . '">' . $cells . '</tr>';
   }
 
   /**
