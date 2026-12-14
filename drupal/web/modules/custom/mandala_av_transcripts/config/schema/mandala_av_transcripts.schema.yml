@@ -1,0 +1,7 @@
+mandala_av_transcripts.settings:
+  type: config_object
+  label: 'Mandala AV Transcripts settings'
+  mapping:
+    solr_master_url:
+      type: string
+      label: 'mandala-av-transcripts Solr master core URL (no trailing slash; empty = indexing off)'

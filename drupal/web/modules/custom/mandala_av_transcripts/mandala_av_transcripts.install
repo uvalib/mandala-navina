@@ -56,3 +56,15 @@ function mandala_av_transcripts_update_10003(): void {
     }
   }
 }
+
+/**
+ * Creates mandala_av_transcripts.settings, the transcript-core URL (T4).
+ *
+ * Created empty: indexing stays off until config import sets the URL.
+ */
+function mandala_av_transcripts_update_10004(): void {
+  $config = \Drupal::configFactory()->getEditable('mandala_av_transcripts.settings');
+  if ($config->isNew()) {
+    $config->set('solr_master_url', '')->save(TRUE);
+  }
+}

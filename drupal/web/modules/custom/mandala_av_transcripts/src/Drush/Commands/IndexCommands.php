@@ -1,0 +1,98 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\mandala_av_transcripts\Drush\Commands;
+
+use Drupal\mandala_av_transcripts\Index\TranscriptIndexer;
+use Drush\Attributes as CLI;
+use Drush\Commands\AutowireTrait;
+use Drush\Commands\DrushCommands;
+
+/**
+ * Writes transcripts to the `mandala-av-transcripts` Solr core (Sprint 4 T4).
+ *
+ * Targets mandala_av_transcripts.settings:solr_master_url. On DDEV that is
+ * blank unless MANDALA_DDEV_TRANSCRIPTS_SOLR_URL is set, and these commands
+ * then fail instead of writing anywhere (see settings.php).
+ */
+class IndexCommands extends DrushCommands {
+
+  use AutowireTrait;
+
+  public function __construct(
+    private readonly TranscriptIndexer $indexer,
+  ) {
+    parent::__construct();
+  }
+
+  /**
+   * Re-index one transcript (or remove it, if it is soft-deleted or gone).
+   */
+  #[CLI\Command(name: 'av-transcripts:index', aliases: ['avt-index'])]
+  #[CLI\Argument(name: 'trid', description: 'Transcript id (D7 trid).')]
+  #[CLI\Usage(name: 'drush av-transcripts:index 2375', description: 'Re-index 2375 and commit.')]
+  public function index(int $trid): void {
+    $this->requireConfigured();
+    $count = $this->indexer->indexTranscript($trid);
+    $this->indexer->commit();
+    $this->logger()->success(dt('Transcript @trid: @count unit documents written and committed.', [
+      '@trid' => $trid,
+      '@count' => $count,
+    ]));
+  }
+
+  /**
+   * Re-index every live transcript, then commit once.
+   */
+  #[CLI\Command(name: 'av-transcripts:index-all', aliases: ['avt-index-all'])]
+  #[CLI\Option(name: 'batch-size', description: 'Units per update request.')]
+  #[CLI\Option(name: 'clear', description: 'Delete every document in the core first.')]
+  #[CLI\Usage(name: 'drush av-transcripts:index-all', description: 'Index all live transcripts.')]
+  #[CLI\Usage(name: 'drush av-transcripts:index-all --clear', description: 'Empty the core, then index all.')]
+  public function indexAll(array $options = ['batch-size' => TranscriptIndexer::BATCH_SIZE, 'clear' => FALSE]): void {
+    $this->requireConfigured();
+    $batchSize = max(1, (int) $options['batch-size']);
+    $started = microtime(TRUE);
+    $lastReport = 0;
+    $totals = $this->indexer->indexAll($batchSize, (bool) $options['clear'], function (int $transcripts, int $units) use (&$lastReport, $started): void {
+      if ($units - $lastReport >= 10000) {
+        $lastReport = $units;
+        $this->logger()->notice(dt('@t transcripts, @u units (@s s)', [
+          '@t' => $transcripts,
+          '@u' => $units,
+          '@s' => round(microtime(TRUE) - $started),
+        ]));
+      }
+    });
+    $this->logger()->success(dt('Indexed @t transcripts, @u units in @r requests, committed (@s s).', [
+      '@t' => $totals['transcripts'],
+      '@u' => $totals['units'],
+      '@r' => $totals['requests'],
+      '@s' => round(microtime(TRUE) - $started, 1),
+    ]));
+  }
+
+  /**
+   * Remove one transcript's documents from the core.
+   */
+  #[CLI\Command(name: 'av-transcripts:delete', aliases: ['avt-delete'])]
+  #[CLI\Argument(name: 'trid', description: 'Transcript id (D7 trid).')]
+  #[CLI\Usage(name: 'drush av-transcripts:delete 2375', description: 'Delete transcript 2375\'s documents and commit.')]
+  public function delete(int $trid): void {
+    $this->requireConfigured();
+    $this->indexer->deleteTranscript($trid);
+    $this->indexer->commit();
+    $this->logger()->success(dt('Transcript @trid: documents deleted and committed.', ['@trid' => $trid]));
+  }
+
+  /**
+   * Stops with a clear message when no core URL is set.
+   */
+  private function requireConfigured(): void {
+    if (!$this->indexer->isConfigured()) {
+      throw new \RuntimeException(dt('mandala_av_transcripts.settings:solr_master_url is not set here, so transcript indexing is off. On DDEV, set MANDALA_DDEV_TRANSCRIPTS_SOLR_URL to a local Solr.'));
+    }
+  }
+
+}
