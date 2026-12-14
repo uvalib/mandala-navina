@@ -11,7 +11,7 @@ migration_tags:
   - 'Mandala Texts'
   - 'Sprint 5 TX10'
 migration_group: mandala_texts
-label: 'Texts: D7 book nodes -> D11 book nodes (scalar fields; files, KMaps, outline, body transform in later migrations)'
+label: 'Texts: D7 book nodes -> D11 book nodes (scalar and KMaps fields; files, outline, body transform in later migrations)'
 source:
   plugin: d7_texts_node
   node_type: book
@@ -133,6 +133,78 @@ process:
           5: '5'
           6: '6'
         default_value: null
+  field_kmap_term:
+    plugin: sub_process
+    source: field_kmap_term
+    process:
+      id: id
+      header: header
+      domain: domain
+      path: path
+      defids: defids
+      raw:
+        plugin: concat
+        delimiter: '|'
+        source:
+          - id
+          - header
+          - domain
+          - path
+          - defids
+  field_kmap_places:
+    plugin: sub_process
+    source: field_kmap_places
+    process:
+      id: id
+      header: header
+      domain: domain
+      path: path
+      defids: defids
+      raw:
+        plugin: concat
+        delimiter: '|'
+        source:
+          - id
+          - header
+          - domain
+          - path
+          - defids
+  field_kmap_terms:
+    plugin: sub_process
+    source: field_kmap_terms
+    process:
+      id: id
+      header: header
+      domain: domain
+      path: path
+      defids: defids
+      raw:
+        plugin: concat
+        delimiter: '|'
+        source:
+          - id
+          - header
+          - domain
+          - path
+          - defids
+  field_language_kmap:
+    plugin: sub_process
+    source: field_language_kmap
+    process:
+      id: id
+      header: header
+      domain: domain
+      path: path
+      defids: defids
+      raw:
+        plugin: concat
+        delimiter: '|'
+        source:
+          - id
+          - header
+          - domain
+          - path
+          - defids
 destination:
   plugin: 'entity:node'
   default_bundle: book
