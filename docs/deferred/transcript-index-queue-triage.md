@@ -36,13 +36,15 @@ T4 phase 4 built the queue as a retry table, and covers:
 - **point 5:** [the runbook](../dev-notes/howto-transcript-index-retry.md)
 - **the manual re-queue in point 4:** `av-transcripts:queue-retry`
 
+T4 phase 5 (2026-12-14) adds the reconcile command in point 4: `drush av-transcripts:audit [--deep] [--fix]`
+([runbook](../dev-notes/howto-transcript-index-audit.md)).
+
 Still open:
 
-- the reconcile command in point 4 (T4 phase 5, `av-transcripts:audit`)
 - the alert in point 3, which needs an on-call route
 - an admin-page status line (point 1 suggested one; drush only for now)
 
-See the [T4 plan](../planning/t4-transcript-core-indexing-plan.md), phase 4.
+See the [T4 plan](../planning/t4-transcript-core-indexing-plan.md), phases 4 and 5.
 
 ## Related
 

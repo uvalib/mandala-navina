@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\mandala_av_transcripts\Drush\Commands;
 
+use Drupal\mandala_av_transcripts\Index\TranscriptIndexAuditor;
 use Drupal\mandala_av_transcripts\Index\TranscriptIndexer;
 use Drupal\mandala_av_transcripts\Index\TranscriptIndexRetry;
 use Drush\Attributes as CLI;
@@ -24,6 +25,7 @@ class IndexCommands extends DrushCommands {
   public function __construct(
     private readonly TranscriptIndexer $indexer,
     private readonly TranscriptIndexRetry $retry,
+    private readonly TranscriptIndexAuditor $auditor,
   ) {
     parent::__construct();
   }
@@ -154,6 +156,88 @@ class IndexCommands extends DrushCommands {
     }
     $count = $this->retry->retry($options['all-failed'] ? NULL : $ids);
     $this->logger()->success(dt('@n transcripts queued; they run on the next cron or av-transcripts:queue-run.', ['@n' => $count]));
+  }
+
+  /**
+   * Compare the core with the database; with --fix, repair what differs.
+   *
+   * Exits nonzero when drift is found and not fixed.
+   */
+  #[CLI\Command(name: 'av-transcripts:audit', aliases: ['avt-audit'])]
+  #[CLI\Option(name: 'deep', description: 'Also compare every document id, transcript and node with the live units (pages through the whole core).')]
+  #[CLI\Option(name: 'fix', description: 'Re-index every transcript reported, delete documents with no is_trid, and clear those transcripts\' retry rows.')]
+  #[CLI\Option(name: 'limit', description: 'Transcripts to list per class.')]
+  #[CLI\Usage(name: 'drush av-transcripts:audit', description: 'Compare unit counts per transcript (one query each side).')]
+  #[CLI\Usage(name: 'drush av-transcripts:audit --deep', description: 'Also find wrong units and stale node ids where counts agree.')]
+  #[CLI\Usage(name: 'drush av-transcripts:audit --deep --fix', description: 'Report, then re-index what differs, and commit.')]
+  public function audit(array $options = ['deep' => FALSE, 'fix' => FALSE, 'limit' => 20]): int {
+    $this->requireConfigured();
+    $started = microtime(TRUE);
+    $deep = (bool) $options['deep'];
+    $fix = (bool) $options['fix'];
+    $limit = max(1, (int) $options['limit']);
+    $report = $this->auditor->audit($deep, $fix);
+
+    $this->output()->writeln(dt('Database: @t live transcripts, @u live units. Core: @d documents. (@s s)', [
+      '@t' => $report['transcripts'],
+      '@u' => $report['units'],
+      '@d' => $report['documents'],
+      '@s' => round(microtime(TRUE) - $started, 1),
+    ]));
+    $this->reportClass(dt('Missing (live, no documents)'), $report['missing'], $limit, static fn(int $n): string => dt('@n units', ['@n' => $n]));
+    $this->reportClass(dt('Extra (soft-deleted or gone, still indexed)'), $report['extra'], $limit, static fn(int $n): string => dt('@n documents', ['@n' => $n]));
+    $this->reportClass(dt('Mismatched (unit counts differ)'), $report['mismatched'], $limit, static fn(array $c): string => dt('database @d, core @s', [
+      '@d' => $c['database'],
+      '@s' => $c['solr'],
+    ]));
+    if ($deep) {
+      $this->reportClass(dt('Differs (counts agree, documents do not)'), $report['differs'], $limit, static fn(array $c): string => dt('@m missing, @e extra, @w with a stale node id', [
+        '@m' => $c['missing_units'],
+        '@e' => $c['extra_units'],
+        '@w' => $c['wrong_node'],
+      ]));
+    }
+    if ($report['unattached'] > 0) {
+      $this->logger()->warning(dt('Documents with no is_trid: @n.', ['@n' => $report['unattached']]));
+    }
+
+    if (!TranscriptIndexAuditor::hasDrift($report)) {
+      $this->logger()->success($deep ? dt('In step (deep check).') : dt('In step (counts). The deep check (--deep) also compares each document.'));
+      return self::EXIT_SUCCESS;
+    }
+    if ($report['fixed'] !== NULL) {
+      $this->logger()->success(dt('Repaired: @t transcripts re-indexed (@u unit documents, @r requests), @x unattached documents deleted, committed.', [
+        '@t' => $report['fixed']['transcripts'],
+        '@u' => $report['fixed']['units'],
+        '@r' => $report['fixed']['requests'],
+        '@x' => $report['fixed']['unattached_deleted'],
+      ]));
+      return self::EXIT_SUCCESS;
+    }
+    $this->logger()->warning(dt('Drift found. Re-run with --fix to re-index those transcripts.'));
+    return self::EXIT_FAILURE;
+  }
+
+  /**
+   * Prints one audit class: its count, then up to $limit transcripts.
+   *
+   * @param string $label
+   *   The class.
+   * @param array<int, mixed> $items
+   *   Transcript id => detail.
+   * @param int $limit
+   *   Transcripts to list.
+   * @param callable $describe
+   *   Turns a detail into text.
+   */
+  private function reportClass(string $label, array $items, int $limit, callable $describe): void {
+    $this->output()->writeln(sprintf('%s: %d', $label, count($items)));
+    foreach (array_slice($items, 0, $limit, TRUE) as $trid => $detail) {
+      $this->output()->writeln(sprintf('  %d  %s', $trid, $describe($detail)));
+    }
+    if (count($items) > $limit) {
+      $this->output()->writeln('  ' . dt('... @n more (--limit)', ['@n' => count($items) - $limit]));
+    }
   }
 
   /**

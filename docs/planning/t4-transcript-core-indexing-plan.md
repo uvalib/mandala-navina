@@ -2,7 +2,8 @@
 
 **Status:** decisions 1-4 taken 2026-12-02 (Yuji). Phase 0 done 2026-12-02 (see "Phase 0 findings"); phase 1 built
 2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings", merged #466 2026-12-14); phase 3 built 2026-12-14 (see
-"Phase 3 findings", merged #470); phase 4 built 2026-12-14 (see "Phase 4 findings"); phases 5-6 not started. Sprint 4 task T4.
+"Phase 3 findings", merged #470); phase 4 built 2026-12-14 (see "Phase 4 findings", merged #471); phase 5 built 2026-12-14
+(see "Phase 5 findings"); phase 6 not started. Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -81,7 +82,7 @@ The core is empty today. The Drupal-side viewer (T3) reads the database and does
 | 2 | Sink, setting, drush | 2-3 h | **Built 2026-12-11**, see "Phase 2 findings". `TranscriptSolrSink` (post, delete by `is_trid`, select). New config `mandala_av_transcripts.settings.solr_master_url`, exported from a live Drupal, pointing at the staging master's `mandala-av-transcripts` core for dev-0. DDEV blanks it unless `MANDALA_DDEV_TRANSCRIPTS_SOLR_URL` is set, the same guard as kmassets (see `settings.php` and the 2026-09-18 incident). Drush: `av-transcripts:index <trid>`, `av-transcripts:index-all`, `av-transcripts:delete <trid>`. |
 | 3 | Event subscriber | 2-3 h | **Built 2026-12-14**, see "Phase 3 findings". `UNIT_SAVED` writes one unit (`commitWithin`). `UNIT_DELETED` deletes one document. `UNITS_REPLACED` and `TRANSCRIPT_SAVED` delete by `is_trid` and re-add the transcript's live units. `TRANSCRIPT_DELETED` deletes by `is_trid`. Skipped while a migration runs (as the kmassets `MigrateSyncSubscriber` does), and when the URL is blank. Never throws into the save. A failed write goes to the queue (phase 4). |
 | 4 | Retry queue | 2-3 h | **Built 2026-12-14 as a retry table, not the Queue API**, see "Phase 4 findings". Planned as: Drupal Queue API, one item per transcript id (re-index the whole transcript; simpler and idempotent). Cron worker. Bounded attempts with backoff, then a visible failed state, not endless retry. `av-transcripts:queue-status` (depth, oldest item, failures with the error). |
-| 5 | Audit and reconcile | ~2 h | `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
+| 5 | Audit and reconcile | ~2 h | **Built 2026-12-14**, see "Phase 5 findings". Planned as: `av-transcripts:audit [--fix]`, modelled on `KmassetAuditor`: compare live unit counts per transcript in the database with Solr (`is_trid` facet), report missing, extra and orphaned transcripts, and re-index or delete with `--fix`. Runbook in `docs/dev-notes/`. |
 | 6 | dev-0 run and checks | ~half a day | See "Verification on dev-0". |
 
 Build time about 2-3 days, plus the dev-0 run. Phases 1-5 need DDEV and Kernel tests; phase 0 does not.
@@ -317,6 +318,61 @@ the local Solr 7.7.3 for recovery:
 - `queue-retry 1605`, then `queue-run`, wrote the transcript. The edit was in Solr, and the table was empty.
 - In a repeat with the row due at once, one `queue-run` after recovery wrote the edit.
 - Reverting the edit with Solr up went straight through. The core total stayed at 243,005.
+
+## Phase 5 findings (2026-12-14)
+
+Built in `mandala_av_transcripts`:
+
+- **`Index\TranscriptIndexAuditor`**, run by `drush av-transcripts:audit [--deep] [--fix] [--limit=N]`.
+  - **Quick check:** live unit counts per transcript in the database against one `is_trid` facet on the core. It
+    reports transcripts that are *missing* (live, no documents), *extra* (soft-deleted or gone, still indexed) and
+    *mismatched* (different counts), and counts documents with no `is_trid`.
+  - **Deep check** (`--deep`): pages through every document's `id`, `is_trid` and `nid` with a cursor and compares
+    each with the live units. Reports *differs* for transcripts whose counts agree but whose documents do not: a
+    unit missing and a stale one present, a unit filed under the wrong transcript, or a stale `nid` after a node
+    move. It holds two integer maps (about 20 MB at 243,005 units).
+  - **Neither compares unit text.** A lost text edit on its own is found by neither; `index <trid>` or `index-all`
+    repairs it. Comparing text would mean rebuilding every document, about what `index-all` costs.
+  - **Repair** (`--fix`): one call to the new `TranscriptIndexer::indexTranscripts()`, which re-indexes the reported
+    transcripts in batches from the database (so a soft-deleted or missing one has its documents deleted) and
+    commits once. It also deletes documents with no `is_trid` and clears the repaired transcripts' retry rows.
+  - The command exits 1 when it finds drift it did not fix, so it can be scripted.
+- **Not KmassetAuditor's shape.** kmassets has one document per node, so that auditor checks ids. A transcript has
+  many units, so counts per transcript come first and the per-document check is opt-in.
+- **Sink:** `transcriptCounts()` (facet), `documentCursor()` (cursorMark on `id`), `deleteUnattached()`.
+- **Indexer:** `indexAll()` and the new `indexTranscripts()` share one batching routine.
+- **Edits during an audit** can show as drift, because the database is read before Solr. Repairing a false positive
+  is harmless (it re-reads the database).
+
+**Tests.**
+
+- `TranscriptIndexAuditorTest` (Kernel, 8 tests) runs on an in-memory core (`InMemorySolrSink`). It covers:
+  - a full index being in step
+  - each class reported, with nothing written
+  - drift with equal counts found only by the deep check
+  - a unit under the wrong transcript
+  - the repair, quick and deep
+  - retry rows cleared for repaired transcripts only
+  - refusing when unconfigured
+- Breaking the node-id comparison fails two of them.
+- `TranscriptSolrSinkTest` gains four tests for the new sink methods.
+- The module's whole suite passes (232 tests). phpcs is clean on the changed files.
+
+**Real run on DDEV** against the local Solr 7.7.3 (243,005 documents):
+
+- The core was in step. The quick check took 0.3 s, the deep check 2 s. These are DDEV numbers; dev-0 will differ.
+- Drift was then made by hand in Solr:
+  - transcript 1605's 446 documents deleted
+  - one document of 2507 deleted
+  - one document of 7206 swapped for a unit that does not exist
+  - a document added for a transcript id that does not exist
+  - a document with no `is_trid` added
+  - one document of 8401 given a wrong `nid`
+- The quick check reported 1605 missing, 2507 mismatched, the unknown transcript extra, and one document with no
+  `is_trid`. It exited 1.
+- The deep check also reported 7206 (1 missing, 1 extra) and 8401 (1 stale node id).
+- `--deep --fix` re-indexed the 5 transcripts (4,257 unit documents, 5 requests) and deleted the stray document. A
+  second deep audit was clean, and the core was back to 243,005 documents.
 
 ## Open questions
 
