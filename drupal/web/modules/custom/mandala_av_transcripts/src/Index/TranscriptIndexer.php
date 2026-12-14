@@ -61,6 +61,38 @@ class TranscriptIndexer {
   }
 
   /**
+   * Re-indexes one unit: its document ends up matching the database.
+   *
+   * The unit's document is written if the unit and its transcript are live,
+   * and deleted otherwise (soft-deleted, gone, or its transcript is).
+   *
+   * @param int $unitId
+   *   The unit.
+   * @param int|null $commitWithin
+   *   As for TranscriptSolrSink::replaceTranscript().
+   *
+   * @return int
+   *   1 if a document was written, 0 if it was deleted.
+   *
+   * @throws \RuntimeException
+   *   When the Solr write fails.
+   */
+  public function indexUnit(int $unitId, ?int $commitWithin = NULL): int {
+    $trid = $this->database->select('av_tcu', 'u')
+      ->fields('u', ['transcript'])
+      ->condition('u.id', $unitId)
+      ->execute()
+      ->fetchField();
+    $docs = ($trid === FALSE || $trid === NULL) ? [] : $this->documents([(int) $trid], [$unitId]);
+    if ($docs) {
+      $this->sink->addDocuments($docs, $commitWithin);
+      return 1;
+    }
+    $this->sink->deleteDocuments([TranscriptDocBuilder::ID_PREFIX . $unitId], $commitWithin);
+    return 0;
+  }
+
+  /**
    * Re-indexes every live transcript, then commits once.
    *
    * Transcripts are packed into update requests of about $batchSize units;
@@ -149,11 +181,16 @@ class TranscriptIndexer {
    *
    * @param int[] $transcriptIds
    *   Transcripts to read.
+   * @param int[]|null $unitIds
+   *   Only these units of them, or NULL for all.
    *
    * @return array<int, array<string, mixed>>
    *   Documents, grouped by transcript, units in sequence order.
    */
-  public function documents(array $transcriptIds): array {
+  public function documents(array $transcriptIds, ?array $unitIds = NULL): array {
+    if ($unitIds === []) {
+      return [];
+    }
     if (!$transcriptIds) {
       return [];
     }
@@ -166,10 +203,14 @@ class TranscriptIndexer {
     if (!$transcripts) {
       return [];
     }
-    $rows = $this->database->select('av_tcu', 'u')
+    $query = $this->database->select('av_tcu', 'u')
       ->fields('u', ['id', 'transcript', 'start', 'end', 'tiers', 'speakers'])
       ->condition('u.transcript', array_keys($transcripts), 'IN')
-      ->condition('u.deleted', 0)
+      ->condition('u.deleted', 0);
+    if ($unitIds !== NULL) {
+      $query->condition('u.id', $unitIds, 'IN');
+    }
+    $rows = $query
       ->orderBy('u.transcript')
       ->orderBy('u.sequence')
       ->orderBy('u.id')

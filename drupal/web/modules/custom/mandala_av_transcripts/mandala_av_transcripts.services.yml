@@ -68,6 +68,15 @@ services:
       - '@database'
       - '@mandala_av_transcripts.doc_builder'
       - '@mandala_av_transcripts.solr_sink'
+  # Writes transcript and unit changes to the core as they happen (T4 phase
+  # 3). Off when the URL is blank and while a migration runs; see the class.
+  mandala_av_transcripts.index_subscriber:
+    class: Drupal\mandala_av_transcripts\Index\TranscriptIndexSubscriber
+    arguments:
+      - '@mandala_av_transcripts.indexer'
+      - '@logger.channel.mandala_av_transcripts'
+    tags:
+      - { name: event_subscriber }
   # Class-name alias so AutowireTrait (Drush 13) can resolve it by type hint.
   Drupal\mandala_av_transcripts\Index\TranscriptIndexer:
     alias: mandala_av_transcripts.indexer
