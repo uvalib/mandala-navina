@@ -209,7 +209,8 @@ that the callback wraps the answer **exactly once**. On 2026-12-14 that check fa
 proxy answered `cb(cb({...}))` for every core, because it forwards `json.wrf` to Solr as well
 as wrapping the answer itself. The legacy proxy fixed this on 2026-10-30 (shanti-uva
 `mandala-solr-proxy` `0bbe260`, skip `json.wrf`/`json_wrf` in `setParams()`); the D11 fork
-predates that fix. See the T4 plan, phase 6 findings.
+predated that fix. #474 ported it the same day, with smoke test 9 (`solr-proxy/tests/jsonp-once.php`).
+After it was deployed to dev-0, all 21 checks passed. See the T4 plan, phase 6 findings.
 
 ## Troubleshooting
 
@@ -221,7 +222,7 @@ predates that fix. See the T4 plan, phase 6 findings.
 | `SETUP: proxy /auth returned no sid` | The OAuth2 chain is broken | Run `scripts/verify-oauth2-userinfo.sh` first; it isolates that layer |
 | Everything returns 0 | Wrong core path | The map is `/solr/kmassets` and `/solr/kmterms`; the transcript core is `/solr/mandala-av-transcripts` (via `JOIN_ACCESS`) |
 | Section 8 "THEIR collection" returns 0 but section 7 passes | Parent's `collection_uid_s` is not in uid 600's token, or the token is missing | Re-check `--mine-collection` against the token's collection list; then the Redis token as above |
-| `JSONP callback applied exactly once` fails, body starts `cb(cb(` | The proxy forwards `json.wrf` to Solr and wraps again | Port the legacy fix: skip `json.wrf`/`json_wrf` in `Searcher::setParams()` |
+| `JSONP callback applied exactly once` fails, body starts `cb(cb(` | The proxy forwards `json.wrf` to Solr and wraps again | The fix (#474) is missing from the running image: `Searcher::setParams()` must skip `json.wrf`/`json_wrf`. Check the proxy image tag on the node and redeploy |
 | Join error mentioning `docValues` or `bytesPerDim` | kmassets `trid_i` lacks docValues, or `is_trid` type mismatch | See `solr/mandala-av-transcripts/README.md` (join prototype findings) |
 
 ## Related

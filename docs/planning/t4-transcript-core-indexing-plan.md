@@ -4,7 +4,8 @@
 2026-12-11 (see "Phase 1 findings", merged #465); phase 2 built 2026-12-11 (see "Phase 2 findings", merged #466 2026-12-14); phase 3 built 2026-12-14 (see
 "Phase 3 findings", merged #470); phase 4 built 2026-12-14 (see "Phase 4 findings", merged #471); phase 5 built 2026-12-14
 (see "Phase 5 findings", merged #472); phase 6 run on dev-0 2026-12-14 (see "Phase 6 findings"). **T4 is done.**
-One defect found, in `solr-proxy`, not T4: JSONP is wrapped twice (see phase 6 findings). Sprint 4 task T4.
+One defect found, in `solr-proxy`, not T4: JSONP was wrapped twice. Fixed by #474 and deployed to dev-0 on
+2026-12-14 (see phase 6 findings). Sprint 4 task T4.
 **Owner:** Yuji.
 **Depends on:** T2 (entities and change events; built, in `main`), T5 (units migrated on dev-0, 2026-11-16),
 T9 (the `trid_i` writer and the proxy's join filter; done, [#290](https://github.com/uvalib/mandala-navina/issues/290)).
@@ -405,6 +406,10 @@ Run on dev-0 after #472 deployed (exec `7f4b5843`). The staging master and dev r
      on 2026-10-30 (shanti-uva `mandala-solr-proxy` `0bbe260`: skip `json.wrf`/`json_wrf` in `setParams()`); the
      D11 fork (`solr-proxy/`) was taken before that. Nothing reads the D11 proxy with JSONP yet, but the React
      client will at cutover.
+   - **Fixed the same day:** #474 ported the legacy fix, with a new smoke test (`solr-proxy/tests/jsonp-once.php`,
+     test 9) that fails on the old code. The solr-proxy build ran it green, and a hand-started drupal pipeline run
+     deployed the image to dev-0. A rerun of `verify-solr-proxy-visibility.py --real-transcripts` then passed all
+     21 checks, and JSONP comes back wrapped once on kmassets and on the transcript core.
 5. **Replica:** it served all 243,005 between 31 and 42 s after the commit, one 30 s poll plus the fetch of the
    whole index. Recorded in the [replica lag note](../deferred/transcript-core-replica-lag-review.md).
 6. **Edit path on dev-0**, through the entity API, on transcript 1605:
@@ -430,8 +435,6 @@ Run on dev-0 after #472 deployed (exec `7f4b5843`). The staging master and dev r
 
 ## Out of scope for T4, needed at cutover
 
-- **Fix JSONP in `solr-proxy`** before the React client reads the new core through it: the D11 proxy wraps the
-  callback twice (phase 6 findings). The fix exists in the legacy proxy and needs porting.
 - **Point the React client at the new core:** `REACT_APP_SOLR_TRANSCRIPTS` changes to the proxy's
   `/solr/mandala-av-transcripts`. A mandala-om change; owner to be agreed (probably Than).
 - **Create the core in production.** Creation on production is not yet confirmed (Spike 11, question 6).
