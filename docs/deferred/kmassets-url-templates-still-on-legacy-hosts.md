@@ -2,7 +2,7 @@
 
 **Category:** migration-images, solr-search, migration-general
 **Raised during:** Session 2026-12-14 (Than, solo), Sprint 5 TX23 step d
-**Issue:** none
+**Issue:** #480
 **Priority:** Medium — nothing breaks while the legacy hosts still serve D7; must land before the Images (and AV) hosts are pointed at D11
 **Owner:** unassigned
 
