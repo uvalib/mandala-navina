@@ -36,6 +36,15 @@ dev-0 reads and writes the staging Solr, so this is the lag dev-0 sees.
 - **Not measured:** lag under a bulk load (a migration or reindex), or while the replica is
   fetching a large segment set. The test index had 8 units.
 
+## Measured 2026-12-14 (bulk load, T4 phase 6)
+
+`drush av-transcripts:index-all` on dev-0 wrote all 243,005 units (5,343 transcripts) to the
+empty staging master in 30 s, with one commit at the end (22:19:27 UTC). A monitor polled
+master and replica counts every 10 s. The replica still served 0 documents 31 s after the
+commit, and all 243,005 at 42 s. Under a full rebuild of the core the lag is therefore
+**31-42 s**: one 30 s poll plus the fetch of the whole new index. That is close to the
+small-write figure; the bulk fetch adds seconds, not minutes.
+
 ## What closes it
 
 1. ~~Measure the master-to-replica lag~~ Done, see above.
@@ -43,7 +52,7 @@ dev-0 reads and writes the staging Solr, so this is the lag dev-0 sees.
 3. Decide whether a lag of up to about 30 s matters for the React client after a staff edit
    (Sprint 4 T6: editor saves must reach the index), and if so whether to shorten the interval
    or tell staff. Staff in the Drupal editor are not affected, since they read the database.
-4. Re-measure under a bulk load once the migration (T5) exists.
+4. ~~Re-measure under a bulk load~~ Done 2026-12-14: 31-42 s, see above.
 
 **Owner:** unassigned.
 

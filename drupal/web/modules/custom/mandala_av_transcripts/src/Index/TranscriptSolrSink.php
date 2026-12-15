@@ -87,6 +87,43 @@ class TranscriptSolrSink {
   }
 
   /**
+   * Adds (or overwrites, by `id`) the given documents.
+   *
+   * For a single unit edit (the event subscriber). Whole transcripts go
+   * through replaceTranscript(), which also clears units that are gone.
+   *
+   * @param array<int, array<string, mixed>> $docs
+   *   Unit documents (TranscriptDocBuilder output).
+   * @param int|null $commitWithin
+   *   As for replaceTranscript().
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error, or a Solr error response.
+   */
+  public function addDocuments(array $docs, ?int $commitWithin = NULL): void {
+    if ($docs) {
+      $this->update(self::replacePayload([], $docs), $commitWithin);
+    }
+  }
+
+  /**
+   * Deletes documents by `id` (for a single unit that was deleted).
+   *
+   * @param string[] $ids
+   *   Solr document ids (`tcu-11-{unit id}`).
+   * @param int|null $commitWithin
+   *   As for replaceTranscript().
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error, or a Solr error response.
+   */
+  public function deleteDocuments(array $ids, ?int $commitWithin = NULL): void {
+    if ($ids) {
+      $this->update(json_encode(['delete' => array_values($ids)], JSON_THROW_ON_ERROR), $commitWithin);
+    }
+  }
+
+  /**
    * Deletes every document in the core.
    *
    * @throws \RuntimeException
@@ -125,6 +162,86 @@ class TranscriptSolrSink {
       throw new \RuntimeException('Transcript core query failed: ' . $e->getMessage(), 0, $e);
     }
     return json_decode((string) $response->getBody(), TRUE) ?? [];
+  }
+
+  /**
+   * Counts the core's documents, per transcript (for the audit).
+   *
+   * One facet query on `is_trid`. Documents without an `is_trid` are counted
+   * in `total` only, so `total` minus the sum of `counts` is how many there
+   * are.
+   *
+   * @return array{total: int, counts: array<int, int>}
+   *   The core's document count, and transcript id => its document count.
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error.
+   */
+  public function transcriptCounts(): array {
+    $response = $this->select([
+      'q' => '*:*',
+      'rows' => 0,
+      'facet' => 'true',
+      'facet.field' => 'is_trid',
+      'facet.limit' => -1,
+      'facet.mincount' => 1,
+      'json.nl' => 'map',
+    ]);
+    if (!isset($response['response']['numFound'])) {
+      throw new \RuntimeException('Transcript core count query returned no result.');
+    }
+    $counts = [];
+    foreach ($response['facet_counts']['facet_fields']['is_trid'] ?? [] as $trid => $n) {
+      $counts[(int) $trid] = (int) $n;
+    }
+    return ['total' => (int) $response['response']['numFound'], 'counts' => $counts];
+  }
+
+  /**
+   * Pages through every document in the core, sorted by `id` (for the audit).
+   *
+   * Uses cursorMark, which is stable while the core changes underneath.
+   *
+   * @param string[] $fields
+   *   Stored fields to return.
+   * @param int $rows
+   *   Documents per request.
+   *
+   * @return \Generator<array<string, mixed>>
+   *   Each document.
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error.
+   */
+  public function documentCursor(array $fields, int $rows = 5000): \Generator {
+    $cursor = '*';
+    do {
+      $response = $this->select([
+        'q' => '*:*',
+        'fl' => implode(',', $fields),
+        'rows' => $rows,
+        'sort' => 'id asc',
+        'cursorMark' => $cursor,
+      ]);
+      if (!isset($response['nextCursorMark'])) {
+        throw new \RuntimeException('Transcript core cursor query returned no cursor.');
+      }
+      foreach ($response['response']['docs'] ?? [] as $doc) {
+        yield $doc;
+      }
+      $done = $response['nextCursorMark'] === $cursor;
+      $cursor = $response['nextCursorMark'];
+    } while (!$done);
+  }
+
+  /**
+   * Deletes documents that carry no `is_trid` (for the audit's repair).
+   *
+   * @throws \RuntimeException
+   *   On an HTTP error, or a Solr error response.
+   */
+  public function deleteUnattached(?int $commitWithin = NULL): void {
+    $this->update(json_encode(['delete' => ['query' => '*:* -is_trid:[* TO *]']], JSON_THROW_ON_ERROR), $commitWithin);
   }
 
   /**

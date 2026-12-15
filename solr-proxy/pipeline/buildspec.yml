@@ -166,6 +166,17 @@ phases:
           -e SOLRPROXY_REDIRECT_URI=https://smoke.invalid/auth \
           -v "$PWD/solr-proxy/tests:/tests:ro" \
           $CONTAINER_IMAGE:latest php /tests/utf8-response.php
+      # 9. A JSONP answer must be wrapped in the callback exactly once. The proxy
+      #    forwarded json.wrf to Solr, which wrapped its answer, and then wrapped it
+      #    again: cb(cb({...})), so the client's handler got undefined (found by T4
+      #    phase 6, 2026-12-14; the legacy proxy fixed it 2026-10-30). Verified to
+      #    FAIL against the pre-fix Searcher.php.
+      - |
+        docker run --rm \
+          -e SOLR_BASEURL=http://smoke.invalid:8080 \
+          -e DEFAULT_RETURL=https://smoke.invalid/home \
+          -v "$PWD/solr-proxy/tests:/tests:ro" \
+          $CONTAINER_IMAGE:latest php /tests/jsonp-once.php
       - echo All smoke tests passed.
       # ---- end smoke tests ------------------------------------------------
 

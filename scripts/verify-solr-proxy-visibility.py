@@ -53,6 +53,11 @@ TRANSCRIPT CORE (--transcripts, #327)
     discovered fixtures, because no real kmassets document carries trid_i yet. Run the loader
     first; run it with --cleanup afterwards.
 
+REAL TRANSCRIPT UNITS (--real-transcripts, T4 phase 6)
+    Sections 9-10 repeat the join check on real units written by av-transcripts:index-all,
+    with fixtures --t-public / --t-semi / --t-other (expected counts read from --t-master),
+    and check that the React viewer's JSONP request is wrapped exactly once.
+
 EXIT CODES
     0  PASS   1  FAIL (a real visibility defect)   3  SETUP (could not test)
 """
@@ -93,6 +98,14 @@ p.add_argument("--transcripts", action="store_true",
                help="also check the mandala-av-transcripts join filter (needs the core and "
                     "scripts/load-transcript-test-units.py data loaded; see #327)")
 p.add_argument("--transcripts-core", default="/solr/mandala-av-transcripts")
+p.add_argument("--real-transcripts", action="store_true",
+               help="check the transcript core on REAL units (T4 phase 6): sections 9-10")
+p.add_argument("--t-master", default="http://mandala-solr-master-staging-private.internal.lib.virginia.edu:8080"
+               "/solr/mandala-av-transcripts",
+               help="unfiltered transcript core, for the expected unit counts (read-only)")
+p.add_argument("--t-public", default="1605", help="trid whose node is public (visibility_i=1)")
+p.add_argument("--t-semi", default="3302", help="trid whose node is semi-private (visibility_i=3)")
+p.add_argument("--t-other", default="3311", help="trid whose node is private, outside the test user's collections")
 p.add_argument("--discover", action="store_true",
                help="print the queries that regenerate the fixture set, then exit")
 ARGS = p.parse_args()
@@ -288,6 +301,49 @@ try:
         check("orphan unit STILL HIDDEN", 0, units(990004, sid=sid))
         check("forged sid falls back to anonymous", 0,
               units(990002, sid="deadbeefdeadbeefdeadbeef00000000"))
+
+    if ARGS.real_transcripts:
+        # Real units written by av-transcripts:index-all. Fixtures refreshed 2026-12-14 against
+        # the dev kmassets index; uid 600 has no PRIVATE transcript in its collections, so the
+        # positive discriminator is a semi-private one (visibility_i=3: any logged-in user).
+        tc = ARGS.transcripts_core
+
+        def master_count(trid):
+            url = f"{ARGS.t_master}/select?q=is_trid:{trid}&rows=0&wt=json"
+            code, body, _, _ = req(url)
+            return json.loads(body)["response"]["numFound"]
+
+        def units(trid, sid=None, extra=""):
+            return solr(f"is_trid:{trid}", sid=sid, extra=extra, core=tc)
+
+        n_pub, n_semi, n_other = (master_count(t) for t in (ARGS.t_public, ARGS.t_semi, ARGS.t_other))
+        if not (n_pub and n_semi and n_other):
+            raise RuntimeError(f"a fixture transcript has no units in the core ({n_pub}, {n_semi}, {n_other}); "
+                               "run av-transcripts:index-all, or refresh --t-public/--t-semi/--t-other")
+        print(f"\n== 9. transcript core, real units: anonymous ==")
+        print(f"  fixtures: public={ARGS.t_public} ({n_pub} units)  semi={ARGS.t_semi} ({n_semi})  "
+              f"other={ARGS.t_other} ({n_other})")
+        check("public transcript: every unit visible", n_pub, units(ARGS.t_public))
+        check("semi-private transcript HIDDEN", 0, units(ARGS.t_semi))
+        check("private transcript HIDDEN", 0, units(ARGS.t_other))
+        check("fq=visibility_i:2 stripped, no effect", 0, units(ARGS.t_other, extra="&fq=visibility_i:2"))
+        # The React viewer's own request: JSONP, 1,000 rows. The callback must wrap the answer
+        # exactly once; cb(cb({...})) hands the browser's handler undefined.
+        code, body, _, _ = req(f"{ARGS.proxy}{tc}/select?q=is_trid:{ARGS.t_public}&rows=1000"
+                               f"&wt=json&json.wrf=cb4t4")
+        body = body.strip()
+        once = body.startswith("cb4t4(") and not body.startswith("cb4t4(cb4t4(") and body.endswith(")")
+        check("JSONP callback applied exactly once", True, once,
+              "" if once else f"  (starts {body[:16]!r})")
+
+        print(f"\n== 10. transcript core, real units: authenticated ==")
+        check("public transcript still visible", n_pub, units(ARGS.t_public, sid=sid))
+        check("semi-private transcript NOW VISIBLE", n_semi, units(ARGS.t_semi, sid=sid),
+              "  <- positive discriminator; 0 here means fail-closed")
+        check("private transcript of another collection STILL HIDDEN", 0, units(ARGS.t_other, sid=sid),
+              "  <- negative discriminator")
+        check("forged sid falls back to anonymous", 0,
+              units(ARGS.t_semi, sid="deadbeefdeadbeefdeadbeef00000000"))
 
 except RuntimeError as e:
     print(f"\nSETUP: {e}")

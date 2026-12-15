@@ -61,6 +61,38 @@ class TranscriptIndexer {
   }
 
   /**
+   * Re-indexes one unit: its document ends up matching the database.
+   *
+   * The unit's document is written if the unit and its transcript are live,
+   * and deleted otherwise (soft-deleted, gone, or its transcript is).
+   *
+   * @param int $unitId
+   *   The unit.
+   * @param int|null $commitWithin
+   *   As for TranscriptSolrSink::replaceTranscript().
+   *
+   * @return int
+   *   1 if a document was written, 0 if it was deleted.
+   *
+   * @throws \RuntimeException
+   *   When the Solr write fails.
+   */
+  public function indexUnit(int $unitId, ?int $commitWithin = NULL): int {
+    $trid = $this->database->select('av_tcu', 'u')
+      ->fields('u', ['transcript'])
+      ->condition('u.id', $unitId)
+      ->execute()
+      ->fetchField();
+    $docs = ($trid === FALSE || $trid === NULL) ? [] : $this->documents([(int) $trid], [$unitId]);
+    if ($docs) {
+      $this->sink->addDocuments($docs, $commitWithin);
+      return 1;
+    }
+    $this->sink->deleteDocuments([TranscriptDocBuilder::ID_PREFIX . $unitId], $commitWithin);
+    return 0;
+  }
+
+  /**
    * Re-indexes every live transcript, then commits once.
    *
    * Transcripts are packed into update requests of about $batchSize units;
@@ -91,7 +123,69 @@ class TranscriptIndexer {
        LEFT JOIN {av_tcu} u ON u.transcript = t.id AND u.deleted = 0
        WHERE t.deleted = 0 GROUP BY t.id ORDER BY t.id'
     )->fetchAllKeyed();
+    $totals = $this->replaceInBatches($counts, $batchSize, $progress);
+    $this->sink->commit();
+    return $totals;
+  }
 
+  /**
+   * Re-indexes the given transcripts in batches, then commits once.
+   *
+   * For the audit's repair: each ends up matching the database, so one that
+   * is soft-deleted or gone has its documents deleted.
+   *
+   * @param int[] $transcriptIds
+   *   Transcripts to re-index.
+   * @param int $batchSize
+   *   As for indexAll().
+   * @param callable|null $progress
+   *   As for indexAll().
+   *
+   * @return array{transcripts: int, units: int, requests: int}
+   *   Totals; `transcripts` counts every id sent, including deletions.
+   *
+   * @throws \RuntimeException
+   *   As for indexAll().
+   */
+  public function indexTranscripts(array $transcriptIds, int $batchSize = self::BATCH_SIZE, ?callable $progress = NULL): array {
+    $ids = array_values(array_unique(array_map('intval', $transcriptIds)));
+    sort($ids);
+    if (!$ids) {
+      return ['transcripts' => 0, 'units' => 0, 'requests' => 0];
+    }
+    $counts = array_fill_keys($ids, 0);
+    foreach (array_chunk($ids, 1000) as $chunk) {
+      $live = $this->database->query(
+        'SELECT t.id, COUNT(u.id) AS n FROM {av_transcript} t
+         LEFT JOIN {av_tcu} u ON u.transcript = t.id AND u.deleted = 0
+         WHERE t.deleted = 0 AND t.id IN (:ids[]) GROUP BY t.id',
+        [':ids[]' => $chunk]
+      )->fetchAllKeyed();
+      foreach ($live as $id => $n) {
+        $counts[(int) $id] = (int) $n;
+      }
+    }
+    $totals = $this->replaceInBatches($counts, $batchSize, $progress);
+    $this->sink->commit();
+    return $totals;
+  }
+
+  /**
+   * Replaces transcripts in requests of about $batchSize units.
+   *
+   * A transcript is never split across requests.
+   *
+   * @param array<int, int> $counts
+   *   Transcript id => its live unit count, in the order to send.
+   * @param int $batchSize
+   *   Units per request.
+   * @param callable|null $progress
+   *   Called after each request with the running totals: transcripts, units.
+   *
+   * @return array{transcripts: int, units: int, requests: int}
+   *   Totals.
+   */
+  private function replaceInBatches(array $counts, int $batchSize, ?callable $progress): array {
     $totals = ['transcripts' => 0, 'units' => 0, 'requests' => 0];
     $batch = [];
     $pending = 0;
@@ -118,7 +212,6 @@ class TranscriptIndexer {
       $pending += (int) $n;
     }
     $flush();
-    $this->sink->commit();
     return $totals;
   }
 
@@ -149,11 +242,16 @@ class TranscriptIndexer {
    *
    * @param int[] $transcriptIds
    *   Transcripts to read.
+   * @param int[]|null $unitIds
+   *   Only these units of them, or NULL for all.
    *
    * @return array<int, array<string, mixed>>
    *   Documents, grouped by transcript, units in sequence order.
    */
-  public function documents(array $transcriptIds): array {
+  public function documents(array $transcriptIds, ?array $unitIds = NULL): array {
+    if ($unitIds === []) {
+      return [];
+    }
     if (!$transcriptIds) {
       return [];
     }
@@ -166,10 +264,14 @@ class TranscriptIndexer {
     if (!$transcripts) {
       return [];
     }
-    $rows = $this->database->select('av_tcu', 'u')
+    $query = $this->database->select('av_tcu', 'u')
       ->fields('u', ['id', 'transcript', 'start', 'end', 'tiers', 'speakers'])
       ->condition('u.transcript', array_keys($transcripts), 'IN')
-      ->condition('u.deleted', 0)
+      ->condition('u.deleted', 0);
+    if ($unitIds !== NULL) {
+      $query->condition('u.id', $unitIds, 'IN');
+    }
+    $rows = $query
       ->orderBy('u.transcript')
       ->orderBy('u.sequence')
       ->orderBy('u.id')
