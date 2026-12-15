@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * A book root's page: the whole book plus the Contents / Description / Views
+ * sidebar (Sprint 5 TX20). Port of D7 shanti_sarvaka_texts
+ * node--book.tpl.php; ids and classes kept for D7's CSS and JS, tabs moved
+ * to Bootstrap 5 markup.
+ *
+ * Variables (see \Drupal\mandala_texts\BookPage):
+ * - body: the book's sections (BookRenderer).
+ * - title_markup: the book title, HTML (D7's __x__ italics).
+ * - root_anchor: the root section's anchor id.
+ * - lang: the book's language code, or ''.
+ * - pdf_url, pdf_icon: the root's local PDF and the icon, or pdf_url NULL.
+ * - root_controls, toc, meta, views: HTML for the panes.
+ */
+#}
+<div id="shanti-texts-container" class="row">
+  <div id="shanti-texts-body" class="col-12 col-lg-8">
+    {{ body }}
+  </div>
+  <div id="shanti-texts-sidebar" class="col-12 col-lg-4">
+    <button type="button" class="fullview icon shanticon-expand" title="{{ 'Full view'|t }}" aria-label="{{ 'Full view'|t }}"></button>
+    <ul id="shanti-texts-sidebar-tabs" class="nav nav-tabs nav-justified" role="tablist">
+      <li class="first nav-item" role="presentation">
+        <a class="nav-link active" data-bs-toggle="tab" href="#shanti-texts-toc" role="tab" aria-controls="shanti-texts-toc" aria-selected="true">{{ 'Contents'|t }}</a>
+      </li>
+      <li class="nav-item" role="presentation">
+        <a class="nav-link" data-bs-toggle="tab" href="#shanti-texts-meta" role="tab" aria-controls="shanti-texts-meta" aria-selected="false">{{ 'Description'|t }}</a>
+      </li>
+      <li class="nav-item" role="presentation">
+        <a class="nav-link" data-bs-toggle="tab" href="#shanti-texts-links" role="tab" aria-controls="shanti-texts-links" aria-selected="false">{{ 'Views'|t }}</a>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div id="shanti-texts-toc" class="tab-pane active" role="tabpanel">
+        <div class="shanti-texts-record-title"{% if lang %} lang="{{ lang }}"{% endif %}>
+          {% if pdf_url %}
+            <div class="pdflink"><a href="{{ pdf_url }}" target="_blank"><img src="{{ pdf_icon }}" class="icon" alt="{{ 'PDF'|t }}"></a></div>
+          {% endif %}
+          <a href="#shanti-texts-{{ root_anchor }}">{{ title_markup }}</a>
+          {{ root_controls }}
+        </div>
+        {{ toc }}
+      </div>
+      <div id="shanti-texts-meta" class="tab-pane" role="tabpanel">
+        <div class="shanti-texts-record-title">{{ title_markup }}</div>
+        {{ meta }}
+      </div>
+      <div id="shanti-texts-links" class="links tab-pane" role="tabpanel">
+        <div class="shanti-texts-record-title">{{ title_markup }}</div>
+        <h6>{{ 'Alternative Formats'|t }}</h6>
+        {{ views }}
+      </div>
+    </div>
+  </div>
+</div>

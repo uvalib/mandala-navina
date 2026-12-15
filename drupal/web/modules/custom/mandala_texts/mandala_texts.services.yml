@@ -11,3 +11,11 @@ services:
   mandala_texts.book_meta:
     class: Drupal\mandala_texts\BookMeta
     arguments: ['@entity_type.manager', '@renderer']
+  mandala_texts.book_page:
+    class: Drupal\mandala_texts\BookPage
+    arguments: ['@entity_type.manager', '@mandala_texts.book_renderer', '@mandala_texts.book_meta', '@current_user', '@file_url_generator', '@extension.list.module']
+  mandala_texts.book_page_redirect:
+    class: Drupal\mandala_texts\EventSubscriber\BookPageRedirect
+    arguments: ['@current_route_match', '@entity_type.manager', '@mandala_texts.book_renderer']
+    tags:
+      - { name: event_subscriber }

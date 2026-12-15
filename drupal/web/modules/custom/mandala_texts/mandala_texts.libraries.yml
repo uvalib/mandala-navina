@@ -12,3 +12,12 @@ footnotes:
   dependencies:
     - core/drupal
     - core/once
+book-page:
+  css:
+    theme:
+      css/book-page.css: {}
+  js:
+    js/book-page.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
