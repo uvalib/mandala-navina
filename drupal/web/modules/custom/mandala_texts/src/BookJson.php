@@ -161,9 +161,9 @@ class BookJson {
   }
 
   /**
-   * Runs $fn as the anonymous user.
+   * Runs $fn as the anonymous user (also used by the embed format).
    */
-  protected function asAnonymous(callable $fn): mixed {
+  public function asAnonymous(callable $fn): mixed {
     $this->accountSwitcher->switchTo(new AnonymousUserSession());
     try {
       return $fn();
