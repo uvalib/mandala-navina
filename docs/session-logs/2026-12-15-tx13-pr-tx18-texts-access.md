@@ -176,3 +176,57 @@ Next we could catch the 12-14 docs branch up with main and add the Sprint 5 rows
 let's wrap up this private session as we area bout to starta  group one
 
 ---
+
+## Claude — 2026-12-15 14:53
+
+Now the memory refresh: project state and the task queue.
+
+---
+
+## Claude — 2026-12-15 14:53
+
+The session is wrapped up and ready for the group meeting.
+
+**Opened this session:**
+- **PR #475 (TX13):** on hold for Yuji; it triggers a deploy when merged.
+- **PR #477 (TX18):** only `scripts/` and `docs/`, so you can merge it any time.
+- **PR #478 (docs):** the 12-14 and 12-15 session logs, plus the deferred note on kmassets URL templates still pointing at the legacy hosts. Once #478 merges, the note can be filed as a GitHub issue with `./scripts/promote-deferral.sh`. I held off now because the issue would link to a note that isn't on main yet.
+
+**Still on hold for Yuji:** PR #467 (TX20) and PR #468 (TX23c). Before you merge #467, push the 2 extra local commits on `feat/tx20-book-page`.
+
+**Left unpushed on purpose:** `feat/tx23c-alt-formats` (4 ahead of #468) and `feat/tx23d-legacy-redirects`, which gets its PR after #468. The close check marks `feat/tx23d-legacy-redirects` as a FAIL for being unpushed, but that's intended. The Sprint 5 rows for TX13, TX20 and TX23 wait until those PRs merge.
+
+DDEV is on `feat/tx23d-legacy-redirects`, so the book page works if you want to show it in the group session. My memory notes are updated, including your decision to keep the 4 Hagar of the Pawn-Shop books public.
+
+**For the group:**
+1. When can dev-0 take #467, #468 and #475?
+2. When do the Texts migrations run on dev-0? After that, `verify-texts-access.php` needs a rerun there.
+
+---
+
+## User — 2026-12-15 14:54
+
+for #1 yuji says it's ok now, but I don't want to merge yet because we are starting a group session.
+
+---
+
+## Claude — 2026-12-15 14:54
+
+Understood. I've noted that Yuji has cleared PRs #467, #468 and #475, and that you'll merge after the group session.
+
+When you're ready to merge:
+1. Push `feat/tx20-book-page` first, so #467 includes its last 2 commits.
+2. Merge #467.
+3. Merge #468. GitHub retargets it to main once #467 is in. Push the 4 newer commits on `feat/tx23c-alt-formats` before merging it.
+4. Merge #475. Its order doesn't matter.
+5. Open the TX23d PR.
+
+Each of these merges triggers a deploy, so check that dev-0 is idle first.
+
+---
+
+## User — 2026-12-15 14:54
+
+ok wrap up
+
+---
