@@ -27,6 +27,31 @@ class LegacyHostRedirectSubscriberTest extends UnitTestCase {
       ['/image/village-and-houses-2', NULL],
       ['/nodes/12', NULL],
       ['/', NULL],
+      // Site-scoped shapes are not bare nids.
+      ['/shanti_texts/node_json/12', NULL],
+    ];
+  }
+
+  /**
+   * @dataProvider shapes
+   */
+  public function testMatch(string $path, ?array $expected): void {
+    $this->assertSame($expected, S::match($path));
+  }
+
+  public static function shapes(): array {
+    return [
+      ['/node/7', ['7', NULL, NULL]],
+      ['/shanti_texts/node_json/12', ['12', 'texts', 'mandala_node_api.node_json']],
+      ['/shanti_texts/node_embed/12', ['12', 'texts', 'mandala_texts.embed']],
+      ['/shanti_texts/node_ajax/12/', ['12', 'texts', 'mandala_texts.embed']],
+      ['/shanti_texts/node_ajax_text/12', ['12', 'texts', 'mandala_texts.text']],
+      ['/shanti_texts/voyant/12', ['12', 'texts', 'mandala_texts.voyant']],
+      ['/book_pubreader/12', ['12', 'texts', 'mandala_texts.pubreader']],
+      ['/shanti_texts/node_thumb/12', ['12', 'texts', 'file:mandala_texts/images/generic-texts-icon.png']],
+      ['/shanti_texts/node_json/abc', NULL],
+      ['/shanti_texts/node_json/12/extra', NULL],
+      ['/book_pubreader', NULL],
     ];
   }
 
