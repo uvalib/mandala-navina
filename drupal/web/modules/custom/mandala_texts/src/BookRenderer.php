@@ -80,6 +80,12 @@ class BookRenderer {
   /**
    * Builds the whole book for the current user.
    *
+   * @param int $bid
+   *   The book id.
+   * @param bool $embed
+   *   Use D7's embed row markup (single_text_body panel_pane_embed: the id on
+   *   the section div, no -all wrapper) for the embed format.
+   *
    * @return array
    *   - sections: render array of the page sections (D7 single_text_body).
    *   - contents: render array of the Contents list (D7 single_text_toc).
@@ -89,7 +95,7 @@ class BookRenderer {
    *   - lang: the book's language code ('en' when it has none).
    *   - cache: the CacheableMetadata already applied to both render arrays.
    */
-  public function build(int $bid): array {
+  public function build(int $bid, bool $embed = FALSE): array {
     $rows = $this->database->select('book', 'b')
       ->fields('b', ['nid', 'pid', 'weight', 'depth'])
       ->condition('b.bid', $bid)
@@ -126,7 +132,7 @@ class BookRenderer {
       $lang = self::langCode($node) ?: $bookLang;
       $alias = (string) $nid !== $anchor && !isset($anchors[(string) $nid]) ? (string) $nid : NULL;
       $pages[$nid] = ['anchor' => $anchor, 'depth' => $depth, 'node' => $node, 'lang' => $lang];
-      $sections[$nid] = $this->section($node, $anchor, $depth, $lang, $alias);
+      $sections[$nid] = $this->section($node, $anchor, $depth, $lang, $alias, $embed);
     }
 
     $toc = [];
@@ -178,22 +184,25 @@ class BookRenderer {
    *
    * D7's labels, titles and order (PubReader, Voyant, raw text), each opening
    * in a new tab; the raw-text link is absolute, as D7's. Targets are the
-   * ADR 021 decision 6 routes (TX23), not D7's paths. Markup is Views 7's
-   * unformatted list with no field wrappers.
+   * ADR 021 decision 6 routes (TX23), not D7's paths. Markup is live D7's:
+   * the shanti_sarvaka_texts theme's record table (see BookMeta), one
+   * colspan=2 row per link, classed by the view's field ids nothing,
+   * nothing_1 and nothing_3.
    */
   public static function viewsLinks(int $bid): string {
     $links = [
-      ['pubreader', 'View in PubReader', 'View book in NIH PubReader', FALSE],
-      ['voyant', 'View in Voyant', 'View book in Voyant tools', FALSE],
-      ['text', 'View as raw text', NULL, TRUE],
+      ['nothing', 'pubreader', 'View in PubReader', 'View book in NIH PubReader', FALSE],
+      ['nothing_1', 'voyant', 'View in Voyant', 'View book in Voyant tools', FALSE],
+      ['nothing_3', 'text', 'View as raw text', NULL, TRUE],
     ];
     $out = '';
-    foreach ($links as [$format, $label, $title, $absolute]) {
+    foreach ($links as [$id, $format, $label, $title, $absolute]) {
       $url = Url::fromUserInput('/texts/' . $bid . '/' . $format, ['absolute' => $absolute])->toString();
-      $out .= '<a href="' . Html::escape($url) . '"' . ($title ? ' title="' . $title . '"' : '') . ' target="_blank">' . $label . '</a>';
+      $out .= '<tr class="shanti-texts-field ' . $id . '"><td colspan="2" class="shanti-texts-field-content">'
+        . '<a href="' . Html::escape($url) . '"' . ($title ? ' title="' . $title . '"' : '') . ' target="_blank">' . $label . '</a>'
+        . '</td></tr>';
     }
-    return '<div class="view view-single-text-views view-id-single_text_views view-display-id-panel_pane_default">'
-      . '<div class="view-content"><div>' . $out . '</div></div></div>';
+    return '<div><table class="shanti-texts-record-table table"><tbody>' . $out . '</tbody></table></div>';
   }
 
   /**
@@ -209,17 +218,21 @@ class BookRenderer {
    *   Its language code.
    * @param string|null $alias
    *   A second anchor id (the D11 nid), or NULL for none.
+   * @param bool $embed
+   *   D7's embed row markup instead of the page's.
    */
-  protected function section(NodeInterface $node, string $anchor, int $depth, string $lang, ?string $alias = NULL): array {
+  protected function section(NodeInterface $node, string $anchor, int $depth, string $lang, ?string $alias = NULL, bool $embed = FALSE): array {
     $id = Html::escape($anchor);
+    $langAttr = $lang !== '' ? ' lang="' . Html::escape($lang) . '"' : '';
+    $title = '<div class="shanti-texts-section-title text-level-' . $depth . '">'
+      . Html::escape((string) $node->label()) . "</div>\n";
+    $open = $embed
+      ? '<div id="shanti-texts-' . $id . '" class="shanti-texts-section text-level-' . $depth . '"' . $langAttr . ">\n" . $title
+      : '<div id="shanti-texts-' . $id . '-all" class="shanti-texts-section text-level-' . $depth . '"' . $langAttr . ">\n"
+        . '<div id="shanti-texts-' . $id . '">' . "\n" . $title . "</div>\n";
     $section = [
       '#prefix' => Markup::create("\n" . '<a name="shanti-texts-' . $id . '"></a>'
-        . ($alias !== NULL ? '<a name="shanti-texts-' . Html::escape($alias) . '"></a>' : '') . "\n"
-        . '<div id="shanti-texts-' . $id . '-all" class="shanti-texts-section text-level-' . $depth . '"'
-        . ($lang !== '' ? ' lang="' . Html::escape($lang) . '"' : '') . ">\n"
-        . '<div id="shanti-texts-' . $id . '">' . "\n"
-        . '<div class="shanti-texts-section-title text-level-' . $depth . '">'
-        . Html::escape((string) $node->label()) . "</div>\n</div>\n"),
+        . ($alias !== NULL ? '<a name="shanti-texts-' . Html::escape($alias) . '"></a>' : '') . "\n" . $open),
       '#suffix' => Markup::create("</div>\n"),
       'content' => [
         '#prefix' => Markup::create('<div class="shanti-texts-section-content">'),

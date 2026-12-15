@@ -3,7 +3,8 @@
 /**
  * @file
  * Mandala Texts: the splitter's form action on the book node form, the
- * notes list of D11-made book pages, and the book page (TX20).
+ * notes list of D11-made book pages, the book page (TX20) and its
+ * alternative formats (TX23, routes in BookFormatsController).
  */
 
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
@@ -29,6 +30,16 @@ function mandala_texts_theme(): array {
         'toc' => '',
         'meta' => '',
         'views' => '',
+      ],
+    ],
+    // TX23 PubReader, a whole HTML document served outside the theme.
+    'mandala_texts_pubreader' => [
+      'variables' => [
+        'title' => '',
+        'contents' => [],
+        'pubreader_path' => '',
+        'css_path' => '',
+        'site_name' => '',
       ],
     ],
   ];

@@ -858,6 +858,55 @@ display: block;
   right: 0.2rem;
 }
 
+/* Description table at D7's computed sizes. D7's root font size was 10px and
+   its .table was Bootstrap 3 (8px cells, 1px #ddd rule ABOVE each row); here
+   the root is 16px, so the rem values above come out 1.6x larger, and
+   Bootstrap 5's .table draws a lighter rule BELOW each cell instead. Pixel
+   values measured on live D7 (node 16202), 2026-12-14. */
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 15px;
+}
+
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table > tbody > tr > td {
+  padding: 8px;
+  border-top: 1px solid #ddd;
+  border-bottom: 0;
+}
+
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table > tbody > tr:first-child > td {
+  border-top-color: #fff;
+}
+
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table > tbody > tr > td.shanti-texts-field-label {
+  width: 50%;
+  padding: 5px 1px 5px 5px;
+  font-size: 12.32px;
+  letter-spacing: 0.6px;
+  line-height: 27.104px;
+}
+
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table ul {
+  margin: 0 0 0 -20px;
+  padding: 0 0 0 20px;
+}
+
+/* D11 formatters wrap a value in div.field, which D7's Views output never
+   had; without this, the "#shanti-texts-sidebar .field" rule above draws an
+   extra gray rule and margin under those values only. */
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table .field {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* Rights is formatted text; its last paragraph's margin made the row 16px
+   taller than D7's. */
+#shanti-texts-sidebar #shanti-texts-meta .shanti-texts-record-table td.shanti-texts-field-content p:last-child {
+  margin-bottom: 0;
+}
+
 #shanti-texts-sidebar #shanti-texts-meta .text-visibility-0 .text-val {
   display: none;
 }
@@ -1110,15 +1159,14 @@ display: block;
       box-shadow: none;
       border-top: 2px solid #888;
     }
+    /* The active tab differs from the others only in its white background
+       (Than, 2026-12-14): D7's top offset, larger font and letter-spacing
+       are dropped, so its text sits level with the inactive tabs'. */
     .page-node-type-book .nav-tabs.nav-justified>li:has(> .active)>a{
       color: #555;
       box-shadow: none;
       display: block;
-      font-size: 0.93em;
-      position:relative;
-      top:.4rem;
       background-color: #fff !important;
-      letter-spacing: -0.013rem;
     }
     .page-node-type-book .nav-tabs.nav-justified>li:has(> .active)>a:focus,
     .page-node-type-book .nav-tabs.nav-justified>li:has(> .active)>a:hover{

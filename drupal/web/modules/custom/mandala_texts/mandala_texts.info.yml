@@ -1,6 +1,6 @@
 name: 'Mandala Texts'
 type: module
-description: 'Texts (book) site features: the splitter (one pasted document to a tree of Book pages, port of D7 shanti_texts_splitter, Sprint 5 TX6) and the footnote links filter and dialog (Sprint 5 TX15).'
+description: 'Texts (book) site features: the splitter (one pasted document to a tree of Book pages, port of D7 shanti_texts_splitter, Sprint 5 TX6), the footnote links filter and dialog (Sprint 5 TX15), the book page (TX20) and its raw text, Voyant, PubReader and embed formats (TX23).'
 package: Mandala
 core_version_requirement: ^11
 dependencies:
